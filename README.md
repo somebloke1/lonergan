@@ -13,6 +13,7 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
   - [`docs/METHOD.md`](docs/METHOD.md) — Methodological discipline (descriptive vs. explanatory knowledge, developmental reading, functional differentiation, correlation standards).
   - [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) — File naming, YAML frontmatter schema, canonical citation syntax, and note templates.
   - [`docs/ARCHIVE_INGESTION_STRATEGY.md`](docs/ARCHIVE_INGESTION_STRATEGY.md) — Bernard Lonergan Archive (`bernardlonergan.com`) triage and ingestion strategy.
+  - [`docs/TIER2_OCR_QC_WORKFLOW.md`](docs/TIER2_OCR_QC_WORKFLOW.md) — Proposed Tier 2A/2B proofread and re-OCR workflow for scanned OmniPage archive typescripts ([`docs/ARCHIVE_INGESTION_STRATEGY.md`](docs/ARCHIVE_INGESTION_STRATEGY.md) Waves 4–5).
 - `scripts/` — Deterministic local corpus indexing ([`scripts/index_corpus.py`](scripts/index_corpus.py)), search/citation verification ([`scripts/cite.py`](scripts/cite.py)), and Bernard Lonergan Archive ingestion ([`scripts/ingest_archive.py`](scripts/ingest_archive.py)) utilities (see [`scripts/README.md`](scripts/README.md)).
 - `tests/` — Automated `unittest` suite (`tests/test_corpus_tools.py`) validating corpus structure, SHA-256 integrity, citation CLI behavior, and workspace link/citation/register invariants.
 - `interpretations/` — Close readings, explanatory analyses, and the integration spine:
