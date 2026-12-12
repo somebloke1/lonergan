@@ -25,6 +25,7 @@ import index_corpus  # noqa: E402
 import ingest_archive  # noqa: E402
 
 MANIFEST_PATH = REPO_ROOT / "corpus" / "manifests" / "pilot-v1.json"
+WAVE1_MANIFEST_PATH = REPO_ROOT / "corpus" / "manifests" / "wave-1.json"
 REGISTRY_PATH = REPO_ROOT / "corpus" / "manifests" / "indexed_works.json"
 PILOT_PROMOTED_IDS = (
     "bla-85300dte070-healing-and-creating-in-history",
@@ -176,6 +177,47 @@ class CorpusStructureTests(unittest.TestCase):
         registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
         reg_ids = {w["book_id"] for w in registry["works"]}
         self.assertNotIn("bla-23640dte070-insight-revisited", reg_ids)
+
+    def test_wave1_manifest_hygiene_and_promotion_boundary(self) -> None:
+        self.assertTrue(WAVE1_MANIFEST_PATH.is_file(), f"Missing {WAVE1_MANIFEST_PATH}")
+        manifest_text = WAVE1_MANIFEST_PATH.read_text(encoding="utf-8")
+        # Public-repo copyright hygiene: zero copied Robert M. Doran 2017 description notices
+        self.assertNotIn("Copyright 2017 by Robert M. Doran", manifest_text)
+
+        manifest = json.loads(manifest_text)
+        items = manifest["items"]
+        self.assertEqual(len(items), 24)
+
+        registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+        reg_by_id = {w["book_id"]: w for w in registry["works"]}
+
+        promoted_count = 0
+        non_promoted_count = 0
+        for item in items:
+            cid = item["corpus_id"]
+            status = item["ingest_status"]
+            if status == "promoted":
+                promoted_count += 1
+                self.assertEqual(item["gate_verdict"], "PASS_TIER1A")
+                self.assertIn(cid, reg_by_id, f"Promoted Wave 1 item {cid} missing from indexed_works.json")
+                self.assertIn(cid, self.books_by_id, f"Promoted Wave 1 item {cid} missing from structure.json")
+                self.assertEqual(self.books_by_id[cid]["sha256"], item["text_sha256"])
+            else:
+                non_promoted_count += 1
+                self.assertIn(status, ("held_for_review", "rejected"))
+                self.assertNotEqual(item["gate_verdict"], "PASS_TIER1A")
+                self.assertIsNone(item["rel_path"])
+                self.assertIsNone(item["text_sha256"])
+                self.assertNotIn(cid, reg_by_id, f"Non-promoted Wave 1 item {cid} leaked into indexed_works.json")
+                self.assertNotIn(cid, self.books_by_id, f"Non-promoted Wave 1 item {cid} leaked into structure.json")
+                for folder in ("essays", "lectures", "notes"):
+                    self.assertFalse(
+                        (REPO_ROOT / "corpus" / folder / f"{cid}.txt").exists(),
+                        f"Non-promoted Wave 1 item {cid} leaked into corpus/{folder}/",
+                    )
+
+        self.assertGreater(promoted_count, 0)
+        self.assertGreaterEqual(non_promoted_count, 0)
 
     def test_verbum_body_counts_and_zones(self) -> None:
         book = self.books_by_id["cwl-02-verbum"]
@@ -675,6 +717,77 @@ class ArchiveIngestQualityGateTests(unittest.TestCase):
         self.assertEqual(coll["verdict"], "REJECT_TIER3")
         self.assertGreater(coll["metrics"]["collation_pt_hits"], 0)
         self.assertGreater(coll["metrics"]["collation_ts_hits"], 0)
+
+    def test_split_editorial_header_wave1_inline_and_pdf_patterns(self) -> None:
+        # 1. Inline transcription: A472a reads as follows:
+        sample_472a = (
+            "Transcription by R. Doran, September 10 2011\n\n"
+            "472A0DTE060\n\n"
+            "A472a is a rejected draft page.\n\n"
+            "A472a reads as follows:\n\n"
+            "Presently I shall attempt to sketch the differences."
+        )
+        ed, body = ingest_archive.split_editorial_header(sample_472a, "inline_transcription")
+        self.assertEqual(ed[-1], "A472a reads as follows:")
+        self.assertEqual(body, ["Presently I shall attempt to sketch the differences."])
+
+        # 2. Inline transcription: 52700DTEL60 - transcription by R. Doran
+        sample_527 = (
+            "52700DTEL60 - transcription by R. Doran\n\n"
+            "Two Apprehensions of Man\n\n"
+            "The two apprehensions are the classical and the modern."
+        )
+        ed2, body2 = ingest_archive.split_editorial_header(sample_527, "inline_transcription")
+        self.assertEqual(ed2, ["52700DTEL60 - transcription by R. Doran"])
+        self.assertEqual(body2[0], "Two Apprehensions of Man")
+
+        # 3. PDF Q&A banner before Question: / Questions: / Lonergan:
+        sample_qa = (
+            "Lonergan Workshop 1974 Q&A June 17-24\n"
+            "June 18, Second Q&A, Audio Files 810 A & B\n"
+            "Question: Why do you speak of quasi-operator?\n"
+            "Lonergan: The operators are concerned with vertical finality."
+        )
+        ed3, body3 = ingest_archive.split_editorial_header(sample_qa, "pdf")
+        self.assertEqual(len(ed3), 2)
+        self.assertTrue(body3[0].startswith("Question:"))
+
+        sample_morfin = (
+            "99100A0E080\n"
+            "Morfin Interview Clips on Insight\n"
+            "34:50\n"
+            "Lonergan: He has a plan."
+        )
+        ed4, body4 = ingest_archive.split_editorial_header(sample_morfin, "pdf")
+        self.assertEqual(ed4, ["99100A0E080", "Morfin Interview Clips on Insight", "34:50"])
+        self.assertEqual(body4, ["Lonergan: He has a plan."])
+
+        # 4. PDF lecture delivery banner (814A0DTE070) and Transcription by R. Doran (8730ADTE060)
+        sample_814 = (
+            "Sacralization and Secularization 814 A&B\n"
+            "Delivered June 20, 1974, Lonergan Workshop\n"
+            "The title is 'Sacralization and Secularization.'"
+        )
+        ed5, body5 = ingest_archive.split_editorial_header(sample_814, "pdf")
+        self.assertEqual(len(ed5), 2)
+        self.assertTrue(body5[0].startswith("The title is"))
+
+        sample_873 = (
+            "8730AETE060\n"
+            "Mediation\n"
+            "Transcription by R. Doran of 87300DTE060\n"
+            "Mediation\n"
+            "1 Mediation is a term made popular by Hegel."
+        )
+        ed6, body6 = ingest_archive.split_editorial_header(sample_873, "pdf")
+        self.assertEqual(ed6, ["8730AETE060", "Mediation", "Transcription by R. Doran of 87300DTE060"])
+        self.assertEqual(body6[0], "Mediation")
+
+    def test_clean_pdf_extracted_text_strips_word_margin_line_numbers(self) -> None:
+        margin_nums = "\n".join(str(i) for i in range(1, 21))
+        raw = f"1\n\n{margin_nums}\n\nLonergan Workshop 1975\nQuestion: Hello?\x0c2\n\n{margin_nums}\n\nLonergan: Answer.\x0c"
+        cleaned = ingest_archive.clean_pdf_extracted_text(raw)
+        self.assertEqual(cleaned, "Lonergan Workshop 1975\nQuestion: Hello?\n\nLonergan: Answer.")
 
 
 class WorkspaceIntegrityTests(unittest.TestCase):

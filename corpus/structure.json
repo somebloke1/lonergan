@@ -6678,6 +6678,1297 @@
           "end_line": 42
         }
       ]
+    },
+    {
+      "book_id": "bla-86700dte070-religious-experience",
+      "filename": "bla-86700dte070-religious-experience.txt",
+      "rel_path": "corpus/lectures/bla-86700dte070-religious-experience.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "86700DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/86700dte070/",
+      "raw_sha256": "0565fb66b00210357db34d39fbb3978a617257e01f2b0b54e58586f1555ac694",
+      "title": "Religious Experience",
+      "edition": "Bernard Lonergan Archive transcription (TC 867 A&B, March 2, 1976)",
+      "sha256": "5a7ccb58f08c885e844b08b480bfb68d18369759f7f5de98716bbc5980484762",
+      "total_lines": 499,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "body",
+          "start_line": 15,
+          "end_line": 499
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "Donald Mathers Lectures: Religious Studies and Theology",
+          "level": 1,
+          "parent": null,
+          "start_line": 15,
+          "end_line": 98
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. The Ambiguity of Experience",
+          "raw_heading": "1 The Ambiguity of Experience",
+          "level": 1,
+          "parent": null,
+          "start_line": 99,
+          "end_line": 190
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. The Cultivation of Religious Experience",
+          "raw_heading": "2 The Cultivation of Religious Experience",
+          "level": 1,
+          "parent": null,
+          "start_line": 191,
+          "end_line": 284
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. The Immanent Context of Religious Experience",
+          "raw_heading": "3 The Immanent Context of Religious Experience",
+          "level": 1,
+          "parent": null,
+          "start_line": 285,
+          "end_line": 431
+        },
+        {
+          "id": "questions",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Questions",
+          "raw_heading": "Questions",
+          "level": 1,
+          "parent": null,
+          "start_line": 432,
+          "end_line": 499
+        }
+      ]
+    },
+    {
+      "book_id": "bla-86900dte070-religious-knowledge",
+      "filename": "bla-86900dte070-religious-knowledge.txt",
+      "rel_path": "corpus/lectures/bla-86900dte070-religious-knowledge.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "86900DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/86900dte070/",
+      "raw_sha256": "a8a07339d41f74a6afda1bf9742521ec9df5f50ed17bcd04d86aec187d3c9e72",
+      "title": "Religious Knowledge",
+      "edition": "Bernard Lonergan Archive transcription (TC 869 A&B, March 3, 1976)",
+      "sha256": "29d43396f6c92ec8a8a1fef4ebb620a85cf7501312cd3117464b7a2e3497b13d",
+      "total_lines": 586,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "body",
+          "start_line": 15,
+          "end_line": 586
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "Donald Mathers Lectures: Religious Studies and Theology",
+          "level": 1,
+          "parent": null,
+          "start_line": 15,
+          "end_line": 64
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Self-transcendence",
+          "raw_heading": "1 Self-transcendence",
+          "level": 1,
+          "parent": null,
+          "start_line": 65,
+          "end_line": 153
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Inner Conviction and Objective Truth",
+          "raw_heading": "2 Inner Conviction and Objective Truth",
+          "level": 1,
+          "parent": null,
+          "start_line": 154,
+          "end_line": 204
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. From Aristotle’s Posterior Analytics to Newton’s Principia",
+          "raw_heading": "3 From Aristotle’s Posterior Analytics to Newton’s Principia",
+          "level": 1,
+          "parent": null,
+          "start_line": 205,
+          "end_line": 269
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. From Logic to Method",
+          "raw_heading": "4 From Logic to Method",
+          "level": 1,
+          "parent": null,
+          "start_line": 270,
+          "end_line": 341
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. Generalized Empirical Method",
+          "raw_heading": "5 Generalized Empirical Method",
+          "level": 1,
+          "parent": null,
+          "start_line": 342,
+          "end_line": 462
+        },
+        {
+          "id": "questions",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Questions",
+          "raw_heading": "Questions",
+          "level": 1,
+          "parent": null,
+          "start_line": 463,
+          "end_line": 586
+        }
+      ]
+    },
+    {
+      "book_id": "bla-814a0dte070-sacralization-and-secularization",
+      "filename": "bla-814a0dte070-sacralization-and-secularization.txt",
+      "rel_path": "corpus/lectures/bla-814a0dte070-sacralization-and-secularization.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "814A0DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/814a0dte070/",
+      "raw_sha256": "c0cab1dbc5175695b9bddee3106e1631e4c973f26bfd57f5925996de45b20144",
+      "title": "Sacralization and Secularization",
+      "edition": "Bernard Lonergan Archive transcription (TC 814 A, June 20, 1974)",
+      "sha256": "cb617b88788ab9ce81cd23ce11067a82d3e21a93abb22e68531dd4a2af7cd65b",
+      "total_lines": 605,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 605
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "The title is ‘Sacralization and Secularization.’ One of the features of post-conciliar",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 35
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Paul Ricoeur: ‘The Atheism of Freudian Psychoanalysis’",
+          "raw_heading": "1 Paul Ricoeur: ‘The Atheism of Freudian Psychoanalysis’",
+          "level": 1,
+          "parent": null,
+          "start_line": 36,
+          "end_line": 125
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Claude Geffré, O.P.: ‘Desacralization and the Spiritual Life’",
+          "raw_heading": "2 Claude Geffré, O.P.: ‘Desacralization and the Spiritual Life’",
+          "level": 1,
+          "parent": null,
+          "start_line": 126,
+          "end_line": 209
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. One’s World",
+          "raw_heading": "3 One’s World",
+          "level": 1,
+          "parent": null,
+          "start_line": 210,
+          "end_line": 338
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. A Clarification of Terms",
+          "raw_heading": "4 A Clarification of Terms",
+          "level": 1,
+          "parent": null,
+          "start_line": 339,
+          "end_line": 389
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. A Genealogy of Differences",
+          "raw_heading": "5 A Genealogy of Differences",
+          "level": 1,
+          "parent": null,
+          "start_line": 390,
+          "end_line": 605
+        }
+      ]
+    },
+    {
+      "book_id": "bla-99100dte080-morfin-interview-excerpt",
+      "filename": "bla-99100dte080-morfin-interview-excerpt.txt",
+      "rel_path": "corpus/lectures/bla-99100dte080-morfin-interview-excerpt.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "99100DTE080",
+      "archive_url": "https://bernardlonergan.com/archive/99100dte080/",
+      "raw_sha256": "cee16df2745724f105ada0072ac78461f3177f27f1c0f46ea9e73560e73a1831",
+      "title": "Excerpt from Interview with Luis Morfin",
+      "edition": "Bernard Lonergan Archive transcript (TC 991, 1980s)",
+      "sha256": "4e91a8ad96b44e81721dd3d073d2ad6e94be097ac8b28b3e3c98c01434d1fe2a",
+      "total_lines": 60,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 60
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Excerpt from Interview with Luis Morfin",
+          "raw_heading": "Lonergan: He [someone they’ve been talking about briefly] has a plan, he’s working on a plan, to",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 60
+        }
+      ]
+    },
+    {
+      "book_id": "bla-43200dte060-qa-dimensions-of-meaning",
+      "filename": "bla-43200dte060-qa-dimensions-of-meaning.txt",
+      "rel_path": "corpus/lectures/bla-43200dte060-qa-dimensions-of-meaning.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "43200DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/43200dte060/",
+      "raw_sha256": "869601492920e213a108d856a366ee2554d975397a111f88cb8124209817ad9a",
+      "title": "Q&A following Dimensions of Meaning",
+      "edition": "Bernard Lonergan Archive transcript (A525b, 1965)",
+      "sha256": "9856f1babd65dea8c3d315d3fa5d25c26283233734f85d7d7c7ac947ef60f401",
+      "total_lines": 238,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "body",
+          "start_line": 14,
+          "end_line": 238
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Q&A following Dimensions of Meaning",
+          "raw_heading": "In your first book on De Deo Trino, you talked about differentiated consciousness and",
+          "level": 1,
+          "parent": null,
+          "start_line": 14,
+          "end_line": 238
+        }
+      ]
+    },
+    {
+      "book_id": "bla-809a0dte070-lw-1974-qa-1",
+      "filename": "bla-809a0dte070-lw-1974-qa-1.txt",
+      "rel_path": "corpus/lectures/bla-809a0dte070-lw-1974-qa-1.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "809A0DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/809a0dte070/",
+      "raw_sha256": "f2e9cc82e7a3b1b1527123580be12693743d572fdc138b3243aa83055a3b3dcf",
+      "title": "Lonergan Workshop 1974 Q&A Session 1",
+      "edition": "Bernard Lonergan Archive Q&A transcript (June 17, 1974)",
+      "sha256": "edf2efc1c5301720af9055cf013dc1c739cb8a6be292d7357aa24e9db51178f5",
+      "total_lines": 457,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 457
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1974 Q&A Session 1",
+          "raw_heading": "Questions: Lonergan responds to the first three questions together.",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 457
+        }
+      ]
+    },
+    {
+      "book_id": "bla-810a0dte070-lw-1974-qa-2",
+      "filename": "bla-810a0dte070-lw-1974-qa-2.txt",
+      "rel_path": "corpus/lectures/bla-810a0dte070-lw-1974-qa-2.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "810A0DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/810a0dte070/",
+      "raw_sha256": "fa967e72a246f7d46d6f74948459cf56eda2a107d77dd9c80091b6f8f371bb6c",
+      "title": "Lonergan Workshop 1974 Q&A Session 2",
+      "edition": "Bernard Lonergan Archive Q&A transcript (June 18, 1974)",
+      "sha256": "8b7ff899fa658c5b053548dd5981b7ea8ba515949d9134995b5e462da210512e",
+      "total_lines": 470,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 470
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1974 Q&A Session 2",
+          "raw_heading": "Question: Why do you speak of quasi-operator rather than operator in the lower and higher",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 470
+        }
+      ]
+    },
+    {
+      "book_id": "bla-812a0dte070-lw-1974-qa-3",
+      "filename": "bla-812a0dte070-lw-1974-qa-3.txt",
+      "rel_path": "corpus/lectures/bla-812a0dte070-lw-1974-qa-3.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "812A0DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/812a0dte070/",
+      "raw_sha256": "069fddf4a9585d608a077b012c7f6148c1dff0b14814eda47b30360c159df253",
+      "title": "Lonergan Workshop 1974 Q&A Session 3",
+      "edition": "Bernard Lonergan Archive Q&A transcript (June 19, 1974)",
+      "sha256": "6619c380aafcdc5997fd601285463ecdf29d4eff49ef6b1b14f15d695830f8bc",
+      "total_lines": 463,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 463
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1974 Q&A Session 3",
+          "raw_heading": "Question: What do you view as the relationship between the dark night of the mystic and the",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 463
+        }
+      ]
+    },
+    {
+      "book_id": "bla-813a0ate070-lw-1974-qa-4",
+      "filename": "bla-813a0ate070-lw-1974-qa-4.txt",
+      "rel_path": "corpus/lectures/bla-813a0ate070-lw-1974-qa-4.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "813A0ATE070",
+      "archive_url": "https://bernardlonergan.com/archive/813a0ate070/",
+      "raw_sha256": "fe45d2af0d73ab480222038eee92da1f18a1df29e22e5c8927876171e5e155be",
+      "title": "Lonergan Workshop 1974 Q&A Session 4",
+      "edition": "Bernard Lonergan Archive Q&A transcript (June 20, 1974)",
+      "sha256": "5a07789b4f444a080b416db1c8a13135d86b77a0ec6e4e729965f9763cb58956",
+      "total_lines": 390,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 390
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1974 Q&A Session 4",
+          "raw_heading": "Question: Can speculative theology, even when subject-oriented, help pastoral theology?",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 390
+        }
+      ]
+    },
+    {
+      "book_id": "bla-815a0dte070-lw-1974-qa-5",
+      "filename": "bla-815a0dte070-lw-1974-qa-5.txt",
+      "rel_path": "corpus/lectures/bla-815a0dte070-lw-1974-qa-5.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "815A0DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/815a0dte070/",
+      "raw_sha256": "04ea7bf5f3431124f55e41bbf966c38c673025c31437801ac1b0ba13b6920049",
+      "title": "Lonergan Workshop 1974 Q&A Session 5",
+      "edition": "Bernard Lonergan Archive Q&A transcript (June 21, 1974)",
+      "sha256": "41b2864fee242553630a56f2f446e641e81a8edd0cb1efbd3013354ffd605723",
+      "total_lines": 397,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 397
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1974 Q&A Session 5",
+          "raw_heading": "Question: Would you say something about the education of feelings as disposing for moral",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 397
+        }
+      ]
+    },
+    {
+      "book_id": "bla-84900dte070-lw-1975-qa-1",
+      "filename": "bla-84900dte070-lw-1975-qa-1.txt",
+      "rel_path": "corpus/lectures/bla-84900dte070-lw-1975-qa-1.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "84900DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/84900dte070/",
+      "raw_sha256": "7c8a26df67966a91fe707628d0e32b0ea41e9e89a309265ea450e646a5a71b22",
+      "title": "Lonergan Workshop 1975 Q&A Session 1",
+      "edition": "Bernard Lonergan Archive Q&A transcript (June 16, 1975)",
+      "sha256": "02ef69d0de391199dd671a486bd87364ce28e88aca4e6f41cd674a5414a41bfa",
+      "total_lines": 287,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 287
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1975 Q&A Session 1",
+          "raw_heading": "Question: Feelings orientate one massively in the world mediated by meaning. Would you care",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 287
+        }
+      ]
+    },
+    {
+      "book_id": "bla-85000dte070-lw-1975-qa-2",
+      "filename": "bla-85000dte070-lw-1975-qa-2.txt",
+      "rel_path": "corpus/lectures/bla-85000dte070-lw-1975-qa-2.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "85000DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/85000dte070/",
+      "raw_sha256": "594ec0dee331f382704f823254420f196b93627d3223ee527c4b7b3200638cbb",
+      "title": "Lonergan Workshop 1975 Q&A Session 2",
+      "edition": "Bernard Lonergan Archive Q&A transcript (June 17, 1975)",
+      "sha256": "7d6f2598a94e5761dcf8ed7c561fafe1a0ff498a3a895b1ca7025ff219497a40",
+      "total_lines": 396,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 396
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1975 Q&A Session 2",
+          "raw_heading": "Question: In the past several years, the American church has seen a serious decline in church",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 396
+        }
+      ]
+    },
+    {
+      "book_id": "bla-85200dte070-lw-1975-qa-4",
+      "filename": "bla-85200dte070-lw-1975-qa-4.txt",
+      "rel_path": "corpus/lectures/bla-85200dte070-lw-1975-qa-4.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "85200DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/85200dte070/",
+      "raw_sha256": "1d358bf255325b8daa12dbb49e10b2e49bdc02b1874b17232fd67c79c47cac3f",
+      "title": "Lonergan Workshop 1975 Q&A Session 4",
+      "edition": "Bernard Lonergan Archive Q&A transcript (June 19, 1975)",
+      "sha256": "a53059387a944fa26310a1bab90d7ee1795c6a4e28be471402310691e5db65a4",
+      "total_lines": 429,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 429
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1975 Q&A Session 4",
+          "raw_heading": "Question: The first topic for dialogue (I hope it isn’t a monologue): The theology of hope (e.g.,",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 429
+        }
+      ]
+    },
+    {
+      "book_id": "bla-85400dte070-lw-1975-qa-5",
+      "filename": "bla-85400dte070-lw-1975-qa-5.txt",
+      "rel_path": "corpus/lectures/bla-85400dte070-lw-1975-qa-5.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "85400DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/85400dte070/",
+      "raw_sha256": "e34278ee98e9d1fc92ca3a9eb3109377a99e9dce3a5a70ae6c363f246c1f01fb",
+      "title": "Lonergan Workshop 1975 Q&A Session 5",
+      "edition": "Bernard Lonergan Archive Q&A transcript (June 20, 1975)",
+      "sha256": "1d5013c1f2ff20ba53cfe20dab455798e4747a68a5e66ff492fcd0765acfc6a9",
+      "total_lines": 346,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 346
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1975 Q&A Session 5",
+          "raw_heading": "Question: In Method in Theology, on pp. 365 and 366, you draw a parallel between doctrines,",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 346
+        }
+      ]
+    },
+    {
+      "book_id": "bla-91800dte070-lw-1977-qa-natural-right",
+      "filename": "bla-91800dte070-lw-1977-qa-natural-right.txt",
+      "rel_path": "corpus/lectures/bla-91800dte070-lw-1977-qa-natural-right.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "91800DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/91800dte070/",
+      "raw_sha256": "76cd0635b879feb0bc282b67f9e824b84ac0b216a65767df488db1b39576a755",
+      "title": "Q&A following Natural Right and Historical Mindedness",
+      "edition": "Bernard Lonergan Archive Q&A transcript (TC 918 A, June 21, 1977)",
+      "sha256": "a389334a9727ae6cfdba55ea09cca75103163bffad52b40c762c30b6885373ae",
+      "total_lines": 139,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 139
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Q&A following Natural Right and Historical Mindedness",
+          "raw_heading": "Question: In Method in Theology, the proper context for understanding doctrine is the",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 139
+        }
+      ]
+    },
+    {
+      "book_id": "bla-96300dte070-lw-1979-qa-1",
+      "filename": "bla-96300dte070-lw-1979-qa-1.txt",
+      "rel_path": "corpus/lectures/bla-96300dte070-lw-1979-qa-1.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "96300DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/96300dte070/",
+      "raw_sha256": "1e78cd133c1c330a6f62d80c847a56ffbc0f5028ac466dbf6a3e890d160b8a6b",
+      "title": "Lonergan Workshop 1979 Q&A Session 1",
+      "edition": "Bernard Lonergan Archive Q&A transcript (TC 963, June 19, 1979)",
+      "sha256": "3913732fbf9a3e65fa62ca07fa40a505e2963f6584ed631eb21d85221ba639ec",
+      "total_lines": 387,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 387
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1979 Q&A Session 1",
+          "raw_heading": "Question: To what extent in your own intellectual development was your familiarity with",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 387
+        }
+      ]
+    },
+    {
+      "book_id": "bla-96400dte070-lw-1979-qa-2",
+      "filename": "bla-96400dte070-lw-1979-qa-2.txt",
+      "rel_path": "corpus/lectures/bla-96400dte070-lw-1979-qa-2.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "96400DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/96400dte070/",
+      "raw_sha256": "bc601502add2b1a3684ad2e14603e9d211b160cbbe712e4e15984725bade27cc",
+      "title": "Lonergan Workshop 1979 Q&A Session 2",
+      "edition": "Bernard Lonergan Archive Q&A transcript (TC 964, June 21, 1979)",
+      "sha256": "7b035b785a3f88db859c068921a4cd7dcc9d93b803240db1c3b283107f68ac58",
+      "total_lines": 369,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 369
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1979 Q&A Session 2",
+          "raw_heading": "Question: The question as submitted reads, ‘In chapter 11 of Insight, the reader is presented with",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 369
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2966adte070-method-1979-qa",
+      "filename": "bla-2966adte070-method-1979-qa.txt",
+      "rel_path": "corpus/lectures/bla-2966adte070-method-1979-qa.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2966ADTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2966adte070/",
+      "raw_sha256": "1555afed9f627ac2e428caea452382b9b039fcb24a15a57d12361dc64769ec25",
+      "title": "Method in Theology 1979 Course Q&A (Part 1)",
+      "edition": "Bernard Lonergan Archive Q&A transcript (966_M10A, November 8, 1979)",
+      "sha256": "2e0aa9b5470f53be87831020c1b6db91f9eb2899fc28ce1436bd2290d0fef0f3",
+      "total_lines": 373,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 373
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course Q&A (Part 1)",
+          "raw_heading": "Question: The first point is on the topic drying up. In some cases it does, and in",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 373
+        }
+      ]
+    },
+    {
+      "book_id": "bla-52700dtel60-two-apprehensions-of-man",
+      "filename": "bla-52700dtel60-two-apprehensions-of-man.txt",
+      "rel_path": "corpus/notes/bla-52700dtel60-two-apprehensions-of-man.txt",
+      "collection": "notes",
+      "source_tier": "bla_tier1a_inline",
+      "archive_sku": "52700DTEL60",
+      "archive_url": "https://bernardlonergan.com/archive/52700dtel60/",
+      "raw_sha256": "eaa2ce932efa8a252daa320af694c75ed43333e936a9f73c80b926d12de31822",
+      "title": "Two Apprehensions of Man (Method in Theology Draft)",
+      "edition": "Bernard Lonergan Archive inline transcription (A527, 1960s)",
+      "sha256": "0fe28753402715006be0aba88f24277eb061e8d52072fe86541222c4076838d5",
+      "total_lines": 50,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 50
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Two Apprehensions of Man (Method in Theology Draft)",
+          "raw_heading": "Two Apprehensions of Man",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 50
+        }
+      ]
+    },
+    {
+      "book_id": "bla-472a0dte060-method-internal-problem-rejected-page",
+      "filename": "bla-472a0dte060-method-internal-problem-rejected-page.txt",
+      "rel_path": "corpus/notes/bla-472a0dte060-method-internal-problem-rejected-page.txt",
+      "collection": "notes",
+      "source_tier": "bla_tier1a_inline",
+      "archive_sku": "472A0DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/472a0dte060/",
+      "raw_sha256": "59d13e7910dbff6bccfe2f96207e8aa085b8178812062ec6785380eee7a7dae2",
+      "title": "Method in Theology — Internal Problem (Rejected Page)",
+      "edition": "Bernard Lonergan Archive inline transcription (A472a, 1964)",
+      "sha256": "4a253816c47fd6bdb50b30b9302e9afa85ff7845214947e5f87a91024ed71a8b",
+      "total_lines": 40,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 23
+        },
+        {
+          "name": "body",
+          "start_line": 24,
+          "end_line": 40
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology — Internal Problem (Rejected Page)",
+          "raw_heading": "Presently I shall attempt to sketch the differences between the Greek and the modern notion of science, between classicism and historical consciousness, between a philosophy of the mediaeval type and a modern type of philosophy.",
+          "level": 1,
+          "parent": null,
+          "start_line": 24,
+          "end_line": 40
+        }
+      ]
+    },
+    {
+      "book_id": "bla-35100dte050-practical-value-of-insight-fragment",
+      "filename": "bla-35100dte050-practical-value-of-insight-fragment.txt",
+      "rel_path": "corpus/notes/bla-35100dte050-practical-value-of-insight-fragment.txt",
+      "collection": "notes",
+      "source_tier": "bla_tier1a_inline",
+      "archive_sku": "35100DTE050",
+      "archive_url": "https://bernardlonergan.com/archive/35100dte050/",
+      "raw_sha256": "188d25fbee4513f83025564c98fa08a436024bd7c0d9e41da533139839e134e6",
+      "title": "Practical Value of Insight (Pre-Publication Fragment)",
+      "edition": "Bernard Lonergan Archive inline transcription (A351, 1950s)",
+      "sha256": "01555fc958e723231cfb2ea163a1043e7ca86f717f3b73ccdf1c5d8a1effff23",
+      "total_lines": 30,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "body",
+          "start_line": 15,
+          "end_line": 30
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Practical Value of Insight (Pre-Publication Fragment)",
+          "raw_heading": "... hard-headed and peremptory.  Today it is apt to be thought old-fashioned and unimaginative.  But, perhaps, this difficulty may be evaded by offering two answers.",
+          "level": 1,
+          "parent": null,
+          "start_line": 15,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "book_id": "bla-38100dte050-insight-ch10-s8-deleted-fragment",
+      "filename": "bla-38100dte050-insight-ch10-s8-deleted-fragment.txt",
+      "rel_path": "corpus/notes/bla-38100dte050-insight-ch10-s8-deleted-fragment.txt",
+      "collection": "notes",
+      "source_tier": "bla_tier1a_inline",
+      "archive_sku": "38100DTE050",
+      "archive_url": "https://bernardlonergan.com/archive/38100dte050/",
+      "raw_sha256": "6e5dfb89098f15053047d1d51f09f2c27042563ce09d37b0469655e6b1651de9",
+      "title": "Insight Chapter 10 Section 8 Deleted Fragment",
+      "edition": "Bernard Lonergan Archive inline transcription (A381, 1953–1954)",
+      "sha256": "03853a7193baa184e83a941f82adda16dec3f6c563af4108aacdf818d13fa502",
+      "total_lines": 50,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 50
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Insight Chapter 10 Section 8 Deleted Fragment",
+          "raw_heading": "others and so relating and defining them.  Further, we may presuppose each department of mathematics to be formalized, that is, to be stated as a set of definitions, postulates, and deductions.  Finally, we shall presuppose that there are other formalizations, equally rigorous, similar to mathematics, equally elegant, but in fact not members of the mathematical series.  Our problem thus becomes the question, How is one to recognize some formalizations as mathematical and others as not mathematical?",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 50
+        }
+      ]
+    },
+    {
+      "book_id": "bla-8730adte060-mediation-notes",
+      "filename": "bla-8730adte060-mediation-notes.txt",
+      "rel_path": "corpus/notes/bla-8730adte060-mediation-notes.txt",
+      "collection": "notes",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "8730ADTE060",
+      "archive_url": "https://bernardlonergan.com/archive/8730adte060/",
+      "raw_sha256": "aca25212841907687cabf95030a3aef72622e0dc42d2968c867637ccf6ec79cc",
+      "title": "Mediation (Georgetown Institute Notes)",
+      "edition": "Bernard Lonergan Archive transcription (Georgetown Institute Notes, 1960s)",
+      "sha256": "c04d9dfc91118e3cb85942345ccbe302351b5e2b80b53e69cce9893b868c114b",
+      "total_lines": 134,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 19
+        },
+        {
+          "name": "body",
+          "start_line": 20,
+          "end_line": 134
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "Mediation",
+          "level": 1,
+          "parent": null,
+          "start_line": 20,
+          "end_line": 63
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Development brings to light basic antitheses",
+          "raw_heading": "1 Development brings to light basic antitheses",
+          "level": 1,
+          "parent": null,
+          "start_line": 64,
+          "end_line": 66
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. The world of common sense and the worlds of theory",
+          "raw_heading": "2 The world of common sense and the worlds of theory",
+          "level": 1,
+          "parent": null,
+          "start_line": 67,
+          "end_line": 78
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. The life of the community and inner life",
+          "raw_heading": "3 The life of the community and inner life",
+          "level": 1,
+          "parent": null,
+          "start_line": 79,
+          "end_line": 86
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. The sacred and the profane: ultimate and proximate",
+          "raw_heading": "4 The sacred and the profane: ultimate and proximate",
+          "level": 1,
+          "parent": null,
+          "start_line": 87,
+          "end_line": 87
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. Initial indifferentiation",
+          "raw_heading": "5 Initial indifferentiation",
+          "level": 1,
+          "parent": null,
+          "start_line": 88,
+          "end_line": 96
+        },
+        {
+          "id": "sec-06",
+          "zone": "body",
+          "kind": "section",
+          "number": "6",
+          "title": "6. Mediation by the community",
+          "raw_heading": "6 Mediation by the community",
+          "level": 1,
+          "parent": null,
+          "start_line": 97,
+          "end_line": 116
+        },
+        {
+          "id": "sec-07",
+          "zone": "body",
+          "kind": "section",
+          "number": "7",
+          "title": "7. Mediation by theory",
+          "raw_heading": "7 Mediation by theory",
+          "level": 1,
+          "parent": null,
+          "start_line": 117,
+          "end_line": 123
+        },
+        {
+          "id": "sec-08",
+          "zone": "body",
+          "kind": "section",
+          "number": "8",
+          "title": "8. Mediation by the subject",
+          "raw_heading": "8 Mediation by the subject",
+          "level": 1,
+          "parent": null,
+          "start_line": 124,
+          "end_line": 134
+        }
+      ]
     }
   ]
 }

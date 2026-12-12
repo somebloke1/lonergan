@@ -517,6 +517,28 @@ SCHOLARLY_EXTRA_WORDS = frozenset(
         "marvellous",
         "manoeuvre",
         "encyclopaedia",
+        # Additional verified Lonergan / Latin / Greek / French scholarly terms
+        "religiosity",
+        "versa",
+        "proximate",
+        "ultimacy",
+        "indifferentiation",
+        "socio",
+        "extrinsicism",
+        "inauthenticity",
+        "quoad",
+        "spirans",
+        "amorem",
+        "ecclesia",
+        "flatus",
+        "vocis",
+        "secus",
+        "nosse",
+        "noverim",
+        "didaskein",
+        "akouein",
+        "philosophie",
+        "vulgarisation",
     }
 )
 
@@ -1247,6 +1269,18 @@ def clean_pdf_extracted_text(raw_text: str) -> str:
             lines.pop(0)
             while lines and lines[0] == "":
                 lines.pop(0)
+        # Strip Microsoft Word margin line-number blocks (contiguous 1, 2, 3, ..., k with k >= 10)
+        # emitted at the top of a page by pdftotext (e.g., 85200DTE070).
+        margin_run = 0
+        for ln in lines:
+            if ln.strip() == str(margin_run + 1):
+                margin_run += 1
+            else:
+                break
+        if margin_run >= 10:
+            lines = lines[margin_run:]
+            while lines and lines[0] == "":
+                lines.pop(0)
         if lines and _is_running_page_num(lines[-1]):
             lines.pop()
             while lines and lines[-1] == "":
@@ -1282,18 +1316,23 @@ def split_editorial_header(
         return [], []
 
     if source_mode == "inline_transcription":
-        # 1) Common archive inline preamble: "... The item reads as follows:"
-        for idx, ln in enumerate(lines[:15]):
-            if re.search(r"the item reads as follows:\s*$", ln.strip(), re.IGNORECASE):
+        # 1) Common archive inline preamble: "... The item reads as follows:" / "A472a reads as follows:"
+        for idx, ln in enumerate(lines[:20]):
+            if re.search(
+                r"(?:\bthe\s+item|\b[A-Z]\d+[a-z]?|\b\d+[A-Z0-9]{6,})\s+reads\s+as\s+follows:\s*$",
+                ln.strip(),
+                re.IGNORECASE,
+            ):
                 editorial = lines[: idx + 1]
                 body = lines[idx + 1 :]
                 while body and not body[0].strip():
                     body.pop(0)
                 return editorial, body
-        # 2) Archive call-number + transcriber note banner (e.g., "A0009a", "Transcription by RD...",
+        # 2) Archive call-number + transcriber note banner (e.g., "A0009a", "Transcription by RD/R. Doran...",
         #    bracketed editorial provenance note before Lonergan's text or "[Fragment A:]").
         inline_editorial_re = re.compile(
-            r"(?:^A\d{2,5}[a-z]?$|^\d+[A-Z0-9]{6,}$|transcription by\s+rd\b|"
+            r"(?:^A\d{2,5}[a-z]?$|^\d+[A-Z0-9]{6,}$|"
+            r"transcription by\s+(?:rd|r\.\s*doran|robert(?:\s+m\.)?\s+doran)\b|"
             r"^\[(?:these are|this is|editorial|note:|from the reverse|transcribed))",
             re.IGNORECASE,
         )
@@ -1323,10 +1362,10 @@ def split_editorial_header(
     # PDF transcripts: inspect opening lines for transcriber/archive headers
     # (e.g., "Newly typed version RD ...", "Transcribed by ...", "TC 853 ...", "A947 ...",
     # "853A – June 19 1975 Lonergan Workshop", etc. before Q: or before Lonergan's text).
-    # First check for explicit Q&A start (e.g., 94700DTE070 Interview on Mathematics)
+    # First check for explicit Q&A / speaker start (e.g., 94700DTE070, 1974–1979 LW Q&As, 99100DTE080)
     for idx, ln in enumerate(lines[:25]):
         st = ln.strip()
-        if re.match(r"^(?:Q|Interviewer|Questioner)\s*[:.]\s*", st) or re.match(
+        if re.match(r"^(?:Q|Questions?|Interviewer|Questioner|Lonergan)\s*[:.]\s*", st) or re.match(
             r"^(?:Manning|Paul Manning)\s*:", st
         ):
             if idx > 0:
@@ -1337,11 +1376,12 @@ def split_editorial_header(
                 return editorial, body
             break
 
-    # Check for explicit transcriber/archival header lines in the first ~15 lines
+    # Check for explicit transcriber/archival header lines in the first ~18 lines
     editorial_marker_re = re.compile(
-        r"(transcrib|newly typed|rd\s+\w+\s+\d+|robert\s+doran|audio\s+recording|"
+        r"(transcri[bp]|newly typed|rd\s+\w+\s+\d+|robert\s+doran|audio\s+recording|"
         r"^tc\s*\d+|^a\d{2,5}\b|^\d{3,5}[A-Z]?\s*[–—-]\s*|^file\s+\d+|lonergan\s+research\s+institute|"
-        r"marquette\s+lonergan|bernard\s+lonergan\s+archive|copyright\s+©|©\s*\d{4})",
+        r"marquette\s+lonergan|bernard\s+lonergan\s+archive|copyright\s+©|©\s*\d{4}|"
+        r"\b\d{3,4}\s*A&B\b|^delivered\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))",
         re.IGNORECASE,
     )
     last_editorial_idx = -1
@@ -1485,6 +1525,7 @@ def process_sku_item(
         "archivalnum": archivalnum,
         "decade": decade,
         "date_venue": date_venue,
+        "edition": edition,
         "languages": languages,
         "media_type": media_type,
         "archive_url": archive_url,
