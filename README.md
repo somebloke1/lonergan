@@ -4,17 +4,18 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
 
 ## Structure
 
-- [`corpus/`](corpus/CATALOG.md) — Primary expressions of Bernard Lonergan, preserved as unmodified source texts, cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md), and structurally indexed in [`corpus/structure.json`](corpus/structure.json) (Schema v2; 90 indexed works total: 4 books, 79 lectures & Q&As, 7 archival notes).
+- [`corpus/`](corpus/CATALOG.md) — Primary expressions of Bernard Lonergan, preserved as unmodified source texts, cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md), and structurally indexed in [`corpus/structure.json`](corpus/structure.json) (Schema v2; 92 indexed works total: 4 books, 1 essay, 79 lectures & Q&As, 8 archival notes).
   - `corpus/books/` — Initial 4-book subset of Bernard Lonergan's broader oeuvre (the 25-volume *Collected Works*, standalone editions, essays, lectures, and archival manuscripts cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md)), strictly read-only.
-  - `corpus/lectures/` & `corpus/notes/` — Promoted Bernard Lonergan Archive texts (79 lecture, interview, and Q&A transcripts and 7 archival notes/drafts across the pilot and Waves 1–4 batches), strictly read-only; future `corpus/essays/` items follow the same cataloged layout.
-  - `corpus/manifests/` — Git-tracked, metadata-only acquisition manifests ([`corpus/manifests/pilot-v1.json`](corpus/manifests/pilot-v1.json), [`corpus/manifests/wave-1.json`](corpus/manifests/wave-1.json), [`corpus/manifests/wave-2.json`](corpus/manifests/wave-2.json), [`corpus/manifests/wave-3.json`](corpus/manifests/wave-3.json), [`corpus/manifests/wave-4.json`](corpus/manifests/wave-4.json)) and the archival indexing registry ([`corpus/manifests/indexed_works.json`](corpus/manifests/indexed_works.json)).
+  - `corpus/essays/`, `corpus/lectures/`, & `corpus/notes/` — Promoted Bernard Lonergan Archive texts (88 archival works total: 1 essay, 79 lecture, interview, and Q&A transcripts, and 8 archival notes/drafts across the pilot, Waves 1–4, and Tier 2 QC pilot batches), strictly read-only.
+  - `corpus/manifests/` — Git-tracked, metadata-only acquisition manifests ([`corpus/manifests/pilot-v1.json`](corpus/manifests/pilot-v1.json), [`corpus/manifests/wave-1.json`](corpus/manifests/wave-1.json), [`corpus/manifests/wave-2.json`](corpus/manifests/wave-2.json), [`corpus/manifests/wave-3.json`](corpus/manifests/wave-3.json), [`corpus/manifests/wave-4.json`](corpus/manifests/wave-4.json), [`corpus/manifests/tier2-qc-pilot.json`](corpus/manifests/tier2-qc-pilot.json)) and the archival indexing registry ([`corpus/manifests/indexed_works.json`](corpus/manifests/indexed_works.json)).
+  - `corpus/_raw/` & `corpus/_qc/` — Gitignored local staging directories for unmodified downloaded archive PDFs/receipts (`corpus/_raw/`) and Tier 2 pixel-QC working rasters, strips, bands, and ledgers (`corpus/_qc/`).
 - `docs/` — Operating contract, methodological discipline, and corpus expansion notes:
   - [`AGENTS.md`](AGENTS.md) — Workspace boundaries, citation/provenance rules, empirical hygiene, and verification discipline.
   - [`docs/METHOD.md`](docs/METHOD.md) — Methodological discipline (descriptive vs. explanatory knowledge, developmental reading, functional differentiation, correlation standards).
   - [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) — File naming, YAML frontmatter schema, canonical citation syntax, and note templates.
   - [`docs/ARCHIVE_INGESTION_STRATEGY.md`](docs/ARCHIVE_INGESTION_STRATEGY.md) — Bernard Lonergan Archive (`bernardlonergan.com`) triage and ingestion strategy.
-  - [`docs/TIER2_OCR_QC_WORKFLOW.md`](docs/TIER2_OCR_QC_WORKFLOW.md) — Proposed Tier 2A/2B proofread and re-OCR workflow for scanned OmniPage archive typescripts ([`docs/ARCHIVE_INGESTION_STRATEGY.md`](docs/ARCHIVE_INGESTION_STRATEGY.md) Waves 4–5).
-- `scripts/` — Deterministic local corpus indexing ([`scripts/index_corpus.py`](scripts/index_corpus.py)), search/citation verification ([`scripts/cite.py`](scripts/cite.py)), and Bernard Lonergan Archive ingestion ([`scripts/ingest_archive.py`](scripts/ingest_archive.py)) utilities (see [`scripts/README.md`](scripts/README.md)).
+  - [`docs/TIER2_OCR_QC_WORKFLOW.md`](docs/TIER2_OCR_QC_WORKFLOW.md) — Active Tier 2A/2B pixel-grounded proofread and re-OCR workflow for scanned OmniPage archive typescripts ([`docs/ARCHIVE_INGESTION_STRATEGY.md`](docs/ARCHIVE_INGESTION_STRATEGY.md) Waves 4–5).
+- `scripts/` — Deterministic local corpus indexing ([`scripts/index_corpus.py`](scripts/index_corpus.py)), search/citation verification ([`scripts/cite.py`](scripts/cite.py)), Bernard Lonergan Archive Tier 1A ingestion ([`scripts/ingest_archive.py`](scripts/ingest_archive.py)), and Tier 2A/2B pixel-QC ([`scripts/qc_tier2.py`](scripts/qc_tier2.py)) utilities (see [`scripts/README.md`](scripts/README.md)).
 - `tests/` — Automated `unittest` suite (`tests/test_corpus_tools.py`) validating corpus structure, SHA-256 integrity, citation CLI behavior, and workspace link/citation/register invariants.
 - `interpretations/` — Close readings, explanatory analyses, and the integration spine:
   - [`interpretations/register.md`](interpretations/register.md) — Shared Explanatory Register mapping mutually defining systems of terms and relations across the corpus.
@@ -32,18 +33,24 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
 ## Quick Start & Verification
 
 ```bash
-# Verify corpus/structure.json (Schema v2) and SHA-256 integrity across all 90 indexed works
+# Verify corpus/structure.json (Schema v2) and SHA-256 integrity across all 92 indexed works
 python3 scripts/index_corpus.py --check
 
 # Inspect work zones and structural hierarchy
 python3 scripts/cite.py outline cwl-03-insight --max-level 2
+python3 scripts/cite.py outline bla-23640dte070-insight-revisited
 
 # Search body/appendix zones (excludes index, frontmatter, endnotes by default)
 python3 scripts/cite.py search "pure conjugates" --book cwl-03-insight
 python3 scripts/cite.py search "healing" --collection lectures
+python3 scripts/cite.py search "mathematical logic" --collection notes
 
 # Verify a canonical citation lies strictly within Lonergan's body text
 python3 scripts/cite.py verify-ref cwl-03-insight:L1629-L1631 --body-only
+python3 scripts/cite.py verify-ref bla-23640dte070-insight-revisited:L18-L30 --body-only
+
+# Verify Tier 2 pixel-QC ledger gates for a scanned archival SKU (reads gitignored corpus/_qc/)
+python3 scripts/qc_tier2.py adjudicate-check --sku 23640DTE070
 
 # Run the full automated test suite
 python3 -m unittest discover -s tests
@@ -56,4 +63,4 @@ See [`scripts/README.md`](scripts/README.md) for full CLI options and the [`corp
 - **Primary text integrity:** Keep primary texts in `corpus/books/`, `corpus/essays/`, `corpus/lectures/`, and `corpus/notes/` untouched as ingested. Record provenance, edition metadata, SHA-256 digests, and any file-level anomalies in [`corpus/CATALOG.md`](corpus/CATALOG.md). Derived indexes such as [`corpus/structure.json`](corpus/structure.json) and manifests in `corpus/manifests/` live outside the primary text folders.
 - **Edition-explicit naming:** Prefix *Collected Works of Bernard Lonergan* volumes with `cwl-<nn>-` (e.g., `cwl-03-insight.txt`), mark pre-CWL or standalone editions by publication year (e.g., `method-in-theology-1973.txt`, distinct in pagination from CWL 14), and prefix Bernard Lonergan Archive items with `bla-<sku>-` (e.g., `bla-85300dte070-healing-and-creating-in-history.txt`).
 - **Grounded citations:** Anchor interpretive claims to exact works, editions, structural headings, and verified 1-based line ranges (`<work-id>:L<start>-L<end>`), never fabricated printed page numbers; anchor contemporary claims to explicit empirical sources.
-- **Repository hygiene:** `corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`, and `corpus/_raw/` hold copyrighted texts or raw archive downloads and are all gitignored in [`.gitignore`](.gitignore) so primary full texts are never committed; provenance, checksums, structural metadata, and acquisition manifests remain tracked in [`corpus/CATALOG.md`](corpus/CATALOG.md), [`corpus/structure.json`](corpus/structure.json), and `corpus/manifests/`.
+- **Repository hygiene:** `corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`, `corpus/_raw/`, and `corpus/_qc/` hold copyrighted texts, raw archive downloads, or pixel-QC working artifacts and are all gitignored in [`.gitignore`](.gitignore) so primary full texts and scan rasters are never committed; provenance, checksums, structural metadata, and acquisition manifests remain tracked in [`corpus/CATALOG.md`](corpus/CATALOG.md), [`corpus/structure.json`](corpus/structure.json), and `corpus/manifests/`.

@@ -1,7 +1,7 @@
 ---
 id: tier2-ocr-qc-workflow
 title: Tier 2A/2B Proofread & Re-OCR Workflow for Scanned Archive Typescripts
-status: proposed
+status: active
 updated: 2026-12-12
 ---
 
@@ -9,7 +9,7 @@ updated: 2026-12-12
 
 This document specifies a repeatable, pixel-grounded proofread and re-OCR workflow for admitting scanned Bernard Lonergan Archive (`bernardlonergan.com`) typescripts from Waves 4–5 of [`docs/ARCHIVE_INGESTION_STRATEGY.md`](ARCHIVE_INGESTION_STRATEGY.md) into the locally indexed primary-text corpus. It aligns with [`AGENTS.md`](../AGENTS.md), [`docs/METHOD.md`](METHOD.md), [`scripts/ingest_archive.py`](../scripts/ingest_archive.py), and [`scripts/index_corpus.py`](../scripts/index_corpus.py), and establishes an explicit boundary with the sibling handwritten-manuscript workspace at `/home/dgk/workspace/lonergan-transcription`.
 
-**Scope boundary:** This is a design specification only. No existing tracked files have been modified, no Tier 2 texts have been promoted into `corpus/essays/` or `corpus/notes/`, and no `scripts/qc_tier2.py` implementation has been written yet. Empirical metrics in Section 2 were measured on `2026-12-12` against cached `corpus/_raw/bla/23640DTE070.pdf` and two bounded single-threaded (`>= 1.5s` spacing) probe PDFs in `/tmp` that were deleted immediately after measurement.
+**Scope boundary:** This workflow is **active** as of `2026-12-12`: [`scripts/qc_tier2.py`](../scripts/qc_tier2.py) is implemented, `corpus/_qc/` is gitignored, `bla_tier2b_reocr_qc` is supported in [`scripts/index_corpus.py`](../scripts/index_corpus.py), and the Bounded 2-SKU Pilot (`23640DTE070` + `18420DTE050`) has passed all seven acceptance criteria and promoted both works into the indexed corpus (`92` works total; [`corpus/manifests/tier2-qc-pilot.json`](../corpus/manifests/tier2-qc-pilot.json)). Empirical baseline metrics in Section 2 were measured on `2026-12-12` against cached `corpus/_raw/bla/23640DTE070.pdf` and two bounded single-threaded (`>= 1.5s` spacing) probe PDFs.
 
 ---
 
@@ -21,8 +21,8 @@ To avoid either contaminating `corpus/` with unverified OCR or over-engineering 
 
 | Track | Source Profile | Target Wave 4–5 SKUs | Required Workflow | Workspace Ownership |
 |---|---|---|---|---|
-| **Tier 2A** (`bla_tier2a_qc`) | **Clean 1960s–1980s typed scans** with readable `ScanSoft OmniPage 16` overlays (unembedded Type 1 fonts, OOV `< 6%`, low/zero formal artifact hits, localized OCR drift and microfilm border noise). | `23640DTE070`, `28690DTE070`, `23680DTE070`, `34930DTE070`, `33980DTE080`, `13120DTE070` | **Dual-Witness Alignment** (OmniPage 16 × border-masked Tesseract 5.5.0) + **Pixel-Grounded Hotspot Adjudication** + independent second-pass audit. | This workspace (`/home/dgk/workspace/lonergan`) via proposed `scripts/qc_tier2.py`. |
-| **Tier 2B** (`bla_tier2b_reocr_qc`) | **Degraded 1950s mimeograph / ditto / typewriter scans** with broken OmniPage 16 overlays (`OOV > 6%` or dense `°`/list-prefix artifacts) and/or formal mathematical logic notation (`⊃`, `≡`, `~`, `∨`, `·`, `∀`, `∃`, `⊢`, `∈`). | `18420DTE050`, `18440DTE050`, `18430DTE050` | **Full-Page / Banded Pixel-Grounded Visual Transcription** from masked native rasters (classical OCR retained only as non-authoritative alignment hints) + independent second-pass audit. | This workspace (`/home/dgk/workspace/lonergan`) via proposed `scripts/qc_tier2.py`. |
+| **Tier 2A** (`bla_tier2a_qc`) | **Clean 1960s–1980s typed scans** with readable `ScanSoft OmniPage 16` overlays (unembedded Type 1 fonts, OOV `< 6%`, low/zero formal artifact hits, localized OCR drift and microfilm border noise). | `23640DTE070`, `28690DTE070`, `23680DTE070`, `34930DTE070`, `33980DTE080`, `13120DTE070` | **Dual-Witness Alignment** (OmniPage 16 × border-masked Tesseract 5.5.0) + **Pixel-Grounded Hotspot Adjudication** + independent second-pass audit. | This workspace (`/home/dgk/workspace/lonergan`) via [`scripts/qc_tier2.py`](../scripts/qc_tier2.py). |
+| **Tier 2B** (`bla_tier2b_reocr_qc`) | **Degraded 1950s mimeograph / ditto / typewriter scans** with broken OmniPage 16 overlays (`OOV > 6%` or dense `°`/list-prefix artifacts) and/or formal mathematical logic notation (`⊃`, `≡`, `~`, `∨`, `·`, `∀`, `∃`, `⊢`, `∈`). | `18420DTE050`, `18440DTE050`, `18430DTE050` | **Full-Page / Banded Pixel-Grounded Visual Transcription** from masked native rasters (classical OCR retained only as non-authoritative alignment hints) + independent second-pass audit. | This workspace (`/home/dgk/workspace/lonergan`) via [`scripts/qc_tier2.py`](../scripts/qc_tier2.py). |
 | **Tier 3 / Mixed Handwritten** (`REJECT_TIER3` -> Handoff) | **Handwritten manuscript scans** (`D0` SKUs, cursive script, marginalia, geometric/conceptual diagrams, or image-only scans lacking usable text). | `20510D0E060` (handwritten script portions) and all `D0` handwritten archive PDFs | **Explicit Handoff.** Requires facsimile-linked region inventories, writer-specific allograph comparison, diagram tracing, and diplomatic-layer encoding. | Sibling workspace `/home/dgk/workspace/lonergan-transcription` (governed by `/home/dgk/workspace/lonergan-transcription/docs/METHOD.md` and `/home/dgk/workspace/lonergan-transcription/docs/FULL_PAGE_REVIEW.md`). |
 
 ### Harmonization Rules with `/home/dgk/workspace/lonergan-transcription`
@@ -103,7 +103,7 @@ To ground the pipeline architecture in measured scan physics rather than assumpt
 
 ---
 
-## 3. 6-Stage Proofread / Re-OCR Pipeline (`scripts/qc_tier2.py` — Proposed CLI)
+## 3. 6-Stage Proofread / Re-OCR Pipeline ([`scripts/qc_tier2.py`](../scripts/qc_tier2.py))
 
 ```text
 Stage 1: Polite Fetch & Scan Geometry Audit
@@ -313,7 +313,7 @@ CWL Correspondence: Later published in CWL 13 (A Second Collection) [not yet loc
 
 *(For Tier 2B works, `Source Tier` is `bla_tier2b_reocr_qc`, `QC Method` records `banded-visual-transcription+independent-pass2` plus runner identity, and an optional `Notation Note:` line documents verified 1957 symbolic conventions.)*
 
-#### Proposed `scripts/qc_tier2.py` CLI Subcommands
+#### `scripts/qc_tier2.py` CLI Subcommands
 
 | Subcommand | Purpose & I/O Contract |
 |---|---|
@@ -322,14 +322,14 @@ CWL Correspondence: Later published in CWL 13 (A Second Collection) [not yet loc
 | `python3 scripts/qc_tier2.py adjudicate-check --sku <SKU>` | Runs Stage 5 validation without mutating `corpus/`: verifies all 5 hard gates (`unresolved_hotspots == 0`, post-QC `compute_text_quality_metrics`, `second_pass_audit.verified == true`, `[illegible]` parity, SHA-256 chain) and prints a machine-readable JSON gate report. |
 | `python3 scripts/qc_tier2.py promote --sku <SKU> --manifest corpus/manifests/tier2-qc-<wave>.json` | Re-runs `adjudicate-check` unconditionally; writes normalized `.txt` into gitignored `corpus/{essays,lectures,notes}/bla-<sku>-<slug>.txt`, updates metadata-only `corpus/manifests/tier2-qc-<wave>.json` and [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json), and reminds the operator to run `index_corpus.py --write`, `index_corpus.py --check`, `cite.py verify-ref bla-<sku>-<slug>:L<start>-L<end> --body-only`, and `unittest`. |
 
-#### Exact Repository Deltas Needed Upon Implementation (Not Yet Applied)
+#### Exact Repository Deltas Implemented (`2026-12-12`)
 
-When user approval is granted to implement `scripts/qc_tier2.py`, exactly four tracked repo updates are required alongside the new script:
+All four tracked repository updates required alongside [`scripts/qc_tier2.py`](../scripts/qc_tier2.py) have been implemented and verified:
 
-1. **[`.gitignore`](../.gitignore):** Add `corpus/_qc/` to the copyrighted-text ignore block *before* running `prepare` on any SKU so working PNGs, strips, VLM receipts, and ledgers can never be staged in Git.
-2. **[`scripts/index_corpus.py`](../scripts/index_corpus.py):** Add `"bla_tier2b_reocr_qc"` to `VALID_SOURCE_TIERS` (currently lines 46–51 already include `"published_book"`, `"bla_tier1a_pdf"`, `"bla_tier1a_inline"`, and `"bla_tier2a_qc"`). Schema v2 structure stays backward-compatible.
-3. **Metadata-only manifest (`corpus/manifests/tier2-qc-<wave>.json`):** Tracked in Git with **zero full text, zero raw OCR snippets, and zero copied Robert M. Doran 2017 archive catalog descriptions**. Stores only: `sku`, `corpus_id`, `collection`, `title`, `author_raw`, `archivalnum`, `date_venue`, `archive_url`, `media_url`, `source_tier` (`bla_tier2a_qc` | `bla_tier2b_reocr_qc`), `cwl_correspondence`, `license_status` (`copyrighted_local_only`), concise original `provenance_note`, `raw_sha256`, `crop_manifest_sha256`, `qc_ledger_sha256`, `text_sha256`, `qc_summary` (pages, agreement rates, hotspot totals, illegible span count, post-QC OOV/artifact metrics, `second_pass_verified`), and `ingest_status`.
-4. **[`tests/test_corpus_tools.py`](../tests/test_corpus_tools.py):** Add deterministic unit tests covering:
+1. **[IMPLEMENTED] [`.gitignore`](../.gitignore):** Added `corpus/_qc/` to the copyrighted-text ignore block *before* running `prepare` on any SKU so working PNGs, strips, VLM receipts, and ledgers can never be staged in Git.
+2. **[IMPLEMENTED] [`scripts/index_corpus.py`](../scripts/index_corpus.py):** Added `"bla_tier2b_reocr_qc"` to `VALID_SOURCE_TIERS` alongside `"published_book"`, `"bla_tier1a_pdf"`, `"bla_tier1a_inline"`, and `"bla_tier2a_qc"`. Schema v2 structure stays backward-compatible.
+3. **[IMPLEMENTED] Metadata-only manifest ([`corpus/manifests/tier2-qc-pilot.json`](../corpus/manifests/tier2-qc-pilot.json)):** Tracked in Git with **zero full text, zero raw OCR snippets, and zero copied Robert M. Doran 2017 archive catalog descriptions**. Stores only: `sku`, `corpus_id`, `collection`, `title`, `author_raw`, `archivalnum`, `date_venue`, `archive_url`, `media_url`, `source_tier` (`bla_tier2a_qc` | `bla_tier2b_reocr_qc`), `cwl_correspondence`, `license_status` (`copyrighted_local_only`), concise original `provenance_note`, `raw_sha256`, `crop_manifest_sha256`, `qc_ledger_sha256`, `text_sha256`, `qc_summary` (pages, agreement rates, hotspot totals, illegible span count, post-QC OOV/artifact metrics, `second_pass_verified`), and `ingest_status`.
+4. **[IMPLEMENTED] [`tests/test_corpus_tools.py`](../tests/test_corpus_tools.py):** Added deterministic unit tests covering:
    - Dual-witness token/line diffing and hotspot categorization on synthetic Tier 2A fixtures,
    - `qc_ledger.json` schema validation and hard promotion refusal when `unresolved_hotspots > 0`, `second_pass_audit.verified == false`, or post-QC `artifact_hits > 0`,
    - `.gitignore` boundary check asserting `corpus/_qc/` is ignored (via `git check-ignore`),
@@ -343,8 +343,8 @@ The ten remaining Wave 4–5 targets from [`docs/ARCHIVE_INGESTION_STRATEGY.md`]
 
 | Priority | SKU | Archival Ref / Date | Title | Pages | Target Collection / Route | Expected Track | CWL Correspondence | Workspace Slice Alignment |
 |---:|---|---|---|---:|---|---|---|---|
-| **1** *(Pilot 1)* | `23640DTE070` | `A2364` (1972/1973) | *Insight Revisited* | 15 | `corpus/essays/` (`bla-23640dte070-insight-revisited`) | **Tier 2A** (`bla_tier2a_qc`; cached, benchmarked) | CWL 13 (*A Second Collection*) `[not yet locally ingested]` | Retrospective bridge from `cwl-03-insight` to `method-in-theology-1973`; strengthens [`cognitional-structure-and-verbum.md`](../interpretations/cognitional-structure-and-verbum.md) and [`implicit-definition-and-pure-conjugates.md`](../interpretations/implicit-definition-and-pure-conjugates.md). |
-| **2** *(Pilot 2)* | `18420DTE050` | `A1842` (1957) | *General Character of Mathematical Logic* | 5 | `corpus/notes/` (`bla-18420dte050-general-character-of-mathematical-logic`) | **Tier 2B** (`bla_tier2b_reocr_qc`; benchmarked) | Related to 1957 BC lectures in CWL 18 (*Phenomenology and Logic*) `[not yet locally ingested]` | Core formal-systems / symbolism-as-technique witness for [`cognitional-structure-and-frontier-ai.md`](../correlations/cognitional-structure-and-frontier-ai.md). |
+| **1** *(Pilot 1 — **Promoted**)* | `23640DTE070` | `A2364` (1972/1973) | *Insight Revisited* | 15 | `corpus/essays/` (`bla-23640dte070-insight-revisited`) | **Promoted — Tier 2A** (`bla_tier2a_qc`; [`tier2-qc-pilot.json`](../corpus/manifests/tier2-qc-pilot.json)) | CWL 13 (*A Second Collection*) `[not yet locally ingested]` | Retrospective bridge from `cwl-03-insight` to `method-in-theology-1973`; strengthens [`cognitional-structure-and-verbum.md`](../interpretations/cognitional-structure-and-verbum.md) and [`implicit-definition-and-pure-conjugates.md`](../interpretations/implicit-definition-and-pure-conjugates.md). |
+| **2** *(Pilot 2 — **Promoted**)* | `18420DTE050` | `A1842` (1957) | *General Character of Mathematical Logic* | 5 | `corpus/notes/` (`bla-18420dte050-general-character-of-mathematical-logic`) | **Promoted — Tier 2B** (`bla_tier2b_reocr_qc`; [`tier2-qc-pilot.json`](../corpus/manifests/tier2-qc-pilot.json)) | Related to 1957 BC lectures in CWL 18 (*Phenomenology and Logic*) `[not yet locally ingested]` | Core formal-systems / symbolism-as-technique witness for [`cognitional-structure-and-frontier-ai.md`](../correlations/cognitional-structure-and-frontier-ai.md). |
 | **3** | `28690DTE070` | `A2869` (1977) | *Natural Right and Historical Mindedness - typescript* | 20 | `corpus/essays/` (`bla-28690dte070-natural-right-and-historical-mindedness`) | **Tier 2A** (`bla_tier2a_qc`; pp. 1–3 benchmarked) | CWL 16 (*A Third Collection*) `[not yet locally ingested]` | Historicity, progress, and collective responsibility; pairs with ingested `91800DTE070` Q&A and [`bias-decline-and-healing-in-history.md`](../interpretations/bias-decline-and-healing-in-history.md). |
 | **4** | `23680DTE070` | `A2368` (1970s) | *Dialectic of Authority corrected* | 9 | `corpus/essays/` (`bla-23680dte070-dialectic-of-authority`) | **Tier 2A** (`bla_tier2a_qc`; verify on Stage 1 fetch) | CWL 16 (*A Third Collection*) `[not yet locally ingested]` | Authenticity vs. institutional power and alienation; extends [`bias-decline-and-healing-in-history.md`](../interpretations/bias-decline-and-healing-in-history.md). |
 | **5** | `34930DTE070` | `A3493` (Spring 1979) | *Intro to 1979 Macroeconomics course* | 4 | `corpus/notes/` (`bla-34930dte070-intro-to-1979-macroeconomics-course`) | **Tier 2A** (`bla_tier2a_qc`; verify on Stage 1 fetch) | Related to CWL 15 & CWL 21 (*For a New Political Economy*) `[not yet locally ingested]` | Situates circulation analysis in historical dialectic; extends [`macroeconomic-circulation-analysis.md`](../interpretations/macroeconomic-circulation-analysis.md). |
@@ -356,29 +356,25 @@ The ten remaining Wave 4–5 targets from [`docs/ARCHIVE_INGESTION_STRATEGY.md`]
 
 ---
 
-## 5. Proposed Bounded 2-SKU Pilot & Acceptance Criteria (Awaiting User Approval)
+## 5. Executed Bounded 2-SKU Pilot & Verified Acceptance Criteria (Completed `2026-12-12`)
 
-Before scaling to all 9 eligible Tier 2A/2B SKUs, we propose executing a **bounded 2-SKU pilot** exercising both operational paths (one Tier 2A dual-witness essay and one Tier 2B degraded mathematical-logic note):
+On `2026-12-12`, the **bounded 2-SKU pilot** was executed via [`scripts/qc_tier2.py`](../scripts/qc_tier2.py), validating both operational paths (Tier 2A dual-witness essay and Tier 2B degraded mathematical-logic note) and promoting both works into the indexed corpus ([`corpus/manifests/tier2-qc-pilot.json`](../corpus/manifests/tier2-qc-pilot.json)):
 
-1. **Pilot Item 1 (Tier 2A):** `23640DTE070` (*Insight Revisited*, 15 pp., already cached at `corpus/_raw/bla/23640DTE070.pdf` -> zero network downloads)
-   - Target path: `corpus/essays/bla-23640dte070-insight-revisited.txt`
-   - Target `source_tier`: `bla_tier2a_qc`
-   - Estimated review footprint (from Section 2.2): 15 pages, `336` raw disagreement spans collapsing to roughly `~130–190` deduplicated visual hotspot strips once adjacent tokens and `.`/`,` ringing are grouped, plus `~65` agreed-line spot-checks in Stage 5.
-2. **Pilot Item 2 (Tier 2B):** `18420DTE050` (*General Character of Mathematical Logic*, 5 pp., 1957 -> 1 polite PDF fetch into `corpus/_raw/bla/18420DTE050.pdf`)
-   - Target path: `corpus/notes/bla-18420dte050-general-character-of-mathematical-logic.txt`
-   - Target `source_tier`: `bla_tier2b_reocr_qc`
-   - Estimated review footprint (from Section 2.3): 5 pages partitioned into `10–15` overlapping horizontal visual bands for native multimodal transcription, followed by 100% line-by-line independent pixel audit in Stage 5.
+1. **Pilot Item 1 (Tier 2A — Promoted):** `23640DTE070` (*Insight Revisited*, 15 pp., reused cached `corpus/_raw/bla/23640DTE070.pdf` -> zero network downloads)
+   - Promoted path: `corpus/essays/bla-23640dte070-insight-revisited.txt` (`bla_tier2a_qc`)
+   - Verified stats: `32,136` bytes, `595` lines, `5,248` words (`frontmatter` `L1-L17`, `body` `L18-L595`); `356/356` hotspots resolved (`55` dropped margin noise, `15` `[ms insertion: ...]`, `5` `[deleted: ...]`, `0` `[illegible]`); `60` stratified agreed lines spot-checked in Pass 2 with `0` body discrepancies; `0.0%` post-whitelist OOV; `0` artifacts.
+2. **Pilot Item 2 (Tier 2B — Promoted):** `18420DTE050` (*General Character of Mathematical Logic*, 5 pp., 1957 -> 1 polite PDF fetch into `corpus/_raw/bla/18420DTE050.pdf`)
+   - Promoted path: `corpus/notes/bla-18420dte050-general-character-of-mathematical-logic.txt` (`bla_tier2b_reocr_qc`)
+   - Verified stats: `13,882` bytes, `300` lines, `1,966` words (`frontmatter` `L1-L18`, `editors_preface` `L19-L22`, `body` `L23-L300`); `15/15` overlapping bands (`206` non-empty body lines) 100% audited on raw scans in Pass 2 with `0` discrepancies; preserves `[deleted: illegible]` and `Pᵢa → aQᵢ`; `0.19%` post-whitelist OOV; `0` artifacts.
 
-### Objective Pilot Acceptance Criteria
+### Objective Pilot Acceptance Criteria (7/7 Passed — `2026-12-12`)
 
-The 2-SKU pilot is complete only when **all seven** criteria pass:
+1. **[PASS] Zero-leak Git hygiene:** `corpus/_qc/` was added to [`.gitignore`](../.gitignore) before running `scripts/qc_tier2.py prepare`; `git status` and `git ls-tree` confirm zero PDFs, PNGs, strips, ledgers, or full `.txt` files are staged or tracked in Git.
+2. **[PASS] Deterministic CLI & unit-test coverage:** [`scripts/qc_tier2.py`](../scripts/qc_tier2.py) (`prepare`, `diff`, `adjudicate-check`, `promote`) and `bla_tier2b_reocr_qc` support in [`scripts/index_corpus.py`](../scripts/index_corpus.py) are implemented and covered by `42/42` passing tests in [`tests/test_corpus_tools.py`](../tests/test_corpus_tools.py), including fail-closed promotion refusal when hotspots remain unresolved or `second_pass_verified` is false.
+3. **[PASS] Complete pixel-grounded ledgers:** Both `corpus/_qc/bla/23640DTE070/qc_ledger.json` (`356/356` hotspots resolved) and `corpus/_qc/bla/18420DTE050/qc_ledger.json` (`15/15` overlapping bands audited) record `unresolved_hotspots == 0`, verified `strip_sha256` / `crop_manifest_sha256` bindings, explicit `[illegible]` / `[deleted: ...]` / `[ms insertion: ...]` accounting, and zero silent CWL edition conformance.
+4. **[PASS] Independent second-pass verification:** Separate audit passes confirmed `second_pass_audit.verified == true` and `discrepancies_reopened == 0` for both SKUs against untouched `raw_pages/` PNGs (`60` stratified agreed lines spot-checked on `23640DTE070` with `0` body discrepancies; `100%` of `206` non-empty body lines audited on `18420DTE050` with `0` discrepancies).
+5. **[PASS] Post-QC quality gates pass:** Both SKUs exited `0` on `scripts/qc_tier2.py adjudicate-check` with `artifact_hits == 0` and clean post-whitelist OOV rates (`0.0%` on `23640DTE070`, `0.19%` on `18420DTE050`).
+6. **[PASS] Catalog, manifest, and Schema v2 index parity:** Metadata-only [`corpus/manifests/tier2-qc-pilot.json`](../corpus/manifests/tier2-qc-pilot.json) (zero copied Robert M. Doran 2017 descriptions), [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json), [`corpus/CATALOG.md`](../corpus/CATALOG.md), and [`corpus/structure.json`](../corpus/structure.json) (`92` indexed works) pass `python3 scripts/index_corpus.py --check`.
+7. **[PASS] Citation & test suite verification:** `python3 scripts/cite.py verify-ref` passes `--body-only` on body passages and rejects `[Archival Provenance]` / `editors_preface` lines for both promoted works, and `python3 -m unittest discover -s tests` passes `42/42` tests (`100%`).
 
-1. **Zero-leak Git hygiene:** `corpus/_qc/` is added to [`.gitignore`](../.gitignore) before running `scripts/qc_tier2.py prepare`; `git status` confirms zero PDFs, PNGs, strips, ledgers, or full `.txt` files are staged or untracked in Git.
-2. **Deterministic CLI & unit-test coverage:** `scripts/qc_tier2.py` (`prepare`, `diff`, `adjudicate-check`, `promote`) and `bla_tier2b_reocr_qc` support in [`scripts/index_corpus.py`](../scripts/index_corpus.py) are covered by new unit tests in [`tests/test_corpus_tools.py`](../tests/test_corpus_tools.py) proving promotion fails closed when hotspots remain unresolved or `second_pass_verified` is false.
-3. **Complete pixel-grounded ledgers:** Both `corpus/_qc/bla/23640DTE070/qc_ledger.json` and `corpus/_qc/bla/18420DTE050/qc_ledger.json` record `unresolved_hotspots == 0`, verified `strip_sha256` / `crop_manifest_sha256` bindings, explicit `[illegible]` / `[deleted: ...]` / `[ms insertion: ...]` accounting, and zero silent CWL edition conformance.
-4. **Independent second-pass verification:** A separate audit pass confirms `second_pass_audit.verified == true` and `discrepancies_reopened == 0` for both SKUs against untouched `raw_pages/` PNGs.
-5. **Post-QC quality gates pass:** Both promoted `.txt` files pass `ingest_archive.compute_text_quality_metrics` with `artifact_hits == 0` (including zero OmniPage `°` or `Ao`/`Bo`/`10` corruptions on `18420DTE050`) and `< 3.0%` unverified OOV rate.
-6. **Catalog, manifest, and Schema v2 index parity:** `corpus/manifests/tier2-qc-pilot.json` (metadata-only, zero copied Robert M. Doran 2017 descriptions), [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json), [`corpus/CATALOG.md`](../corpus/CATALOG.md), and `corpus/structure.json` (`92` indexed works) pass `python3 scripts/index_corpus.py --check`.
-7. **Citation & test suite verification:** `python3 scripts/cite.py verify-ref bla-<sku>-<slug>:L<start>-L<end> --body-only` passes on body passages and rejects `[Archival Provenance]` frontmatter lines for both promoted works, and `python3 -m unittest discover -s tests` passes 100%.
-
-**Status:** Proposed design — awaiting user approval to implement scripts/qc_tier2.py and execute the bounded 2-SKU pilot.
+**Status:** Active workflow — [`scripts/qc_tier2.py`](../scripts/qc_tier2.py) is implemented and the Bounded 2-SKU Pilot (`23640DTE070` + `18420DTE050`) is complete and promoted (`92` indexed works total, recorded in [`corpus/manifests/tier2-qc-pilot.json`](../corpus/manifests/tier2-qc-pilot.json)). Remaining Wave 4–5 Tier 2A/2B targets are ready for future bounded runs under the same five Stage 5 promotion gates.
