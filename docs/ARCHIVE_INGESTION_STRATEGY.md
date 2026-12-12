@@ -9,7 +9,7 @@ updated: 2026-12-12
 
 This document proposes a concrete, repeatable, and legally conservative strategy for identifying, triaging, and ingesting **easily-ingested primary sources authored by Bernard Lonergan** from the Bernard Lonergan Archive (`https://bernardlonergan.com/search/`). It aligns with [`AGENTS.md`](../AGENTS.md), [`docs/METHOD.md`](METHOD.md), [`docs/CONVENTIONS.md`](CONVENTIONS.md), [`corpus/CATALOG.md`](../corpus/CATALOG.md), and [`scripts/README.md`](../scripts/README.md).
 
-**Scope boundary:** This is a design and verification proposal based on respectful public inspection conducted on `2026-12-12` (metadata queries, public UI/sitemap/RSS inspection, and a bounded 5-PDF text-layer probe cleaned up immediately from `/tmp`). **No bulk crawl or corpus ingestion has been executed.**
+**Scope boundary:** This strategy is grounded in respectful public inspection conducted on `2026-12-12` (metadata queries, public UI/sitemap/RSS inspection, and a bounded 5-PDF text-layer probe cleaned up immediately from `/tmp`). **No bulk crawl has been executed.** On `2026-12-12`, the bounded 4+1 Archive Pilot defined in Section 6.2–6.3 was executed via [`scripts/ingest_archive.py`](../scripts/ingest_archive.py) and passed all acceptance criteria (4 Tier 1A works promoted; `23640DTE070` held at `REVIEW_TIER2A` and not promoted).
 
 ---
 
@@ -336,23 +336,23 @@ Based on direct inspection of [`scripts/index_corpus.py`](../scripts/index_corpu
    - **Conflating archive witness with published CWL edition:** Mitigated by explicit provenance headers, `bla-<sku>-<slug>` IDs distinct from `cwl-<nn>-<slug>`, and explicit `CATALOG.md` mapping of known CWL correspondences.
    - **Misattributing Q&A questioners or editorial notes to Lonergan:** Mitigated by mandatory speaker-label preservation and `editors_preface`/`body` zone separation.
 
-### 6.2 Recommended First Pilot (4 Tier 1A Items + 1 Optional Tier 2A Gate Test)
+### 6.2 Executed First Pilot (4 Tier 1A Items + 1 Tier 2A Gate Test — Completed `2026-12-12`)
 
-Before any broader wave runs, execute a tightly bounded **4-item Tier 1A pilot** (all four already empirically verified on `2026-12-12` as sole-Lonergan, zero-OCR, high-leverage primary sources) to validate every code path end-to-end:
+On `2026-12-12`, the bounded **4+1 Archive Pilot** was executed via [`scripts/ingest_archive.py`](../scripts/ingest_archive.py) with results recorded in [`corpus/manifests/pilot-v1.json`](../corpus/manifests/pilot-v1.json) and promoted works registered in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json):
 
-| # | SKU | Proposed `corpus_id` | Target Folder | Format / Path Tested | Why Included in Pilot |
+| # | SKU | `corpus_id` | Target Folder | Format / Path Tested | Pilot Outcome (`2026-12-12`) |
 |---:|---|---|---|---|---|
-| 1 | `85300DTE070` | `bla-85300dte070-healing-and-creating-in-history` | `corpus/lectures/` | **Tier 1A-PDF** (Word 2007, 7 pp.) | Continuous spoken lecture; immediately strengthens Slice 2 ([`bias-decline-and-healing-in-history.md`](../interpretations/bias-decline-and-healing-in-history.md)). |
-| 2 | `87100DTE070` | `bla-87100dte070-ongoing-genesis-of-methods` | `corpus/lectures/` | **Tier 1A-PDF** (Word / PDF Create! 6, 16 pp.) | Longer structured lecture (~9,420 words); tests multi-page normalization and links *Insight* to *Method*. |
-| 3 | `94700DTE070` | `bla-94700dte070-interview-on-mathematics` | `corpus/lectures/` | **Tier 1A-PDF** (Word 2013, 12 pp.) | Tests `editors_preface` + `Q:`/`A:` dialogue stratum discipline; reinforces Slice 1 formal-systems/mathematics grounding. |
-| 4 | `9A000D0E040` | `bla-9a000d0e040-types-of-economic-law` | `corpus/notes/` | **Tier 1A-HTML** (inline transcription, 2,583 chars) | Tests the inline-HTML extraction path; directly reinforces Slice 2 ([`macroeconomic-circulation-analysis.md`](../interpretations/macroeconomic-circulation-analysis.md)). |
-| *(5, opt.)* | `23640DTE070` | `bla-23640dte070-insight-revisited` | `corpus/essays/` | **Tier 2A-PDF** (OmniPage 16, 15 pp.) | Optional stretch item *only* to verify that Stage 3 flags `OmniPage 16` OCR drift (`Loriergan`, `0 1972`) into `REVIEW_TIER2A` rather than auto-promoting it. |
+| 1 | `85300DTE070` | `bla-85300dte070-healing-and-creating-in-history` | `corpus/lectures/` | **Tier 1A-PDF** (Word 2007, 7 pp.) | **`PASS_TIER1A` — Promoted** (`324` lines, `4,544` words, OOV `0.28%`, `0` OCR artifacts). Strengthens Slice 2 ([`bias-decline-and-healing-in-history.md`](../interpretations/bias-decline-and-healing-in-history.md)). |
+| 2 | `87100DTE070` | `bla-87100dte070-ongoing-genesis-of-methods` | `corpus/lectures/` | **Tier 1A-PDF** (Word / PDF Create! 6, 16 pp.) | **`PASS_TIER1A` — Promoted** (`690` lines, `9,472` words, OOV `0.84%`, `0` OCR artifacts). Validated multi-page normalization and numbered section parsing. |
+| 3 | `94700DTE070` | `bla-94700dte070-interview-on-mathematics` | `corpus/lectures/` | **Tier 1A-PDF** (Word 2013, 12 pp.) | **`PASS_TIER1A` — Promoted** (`424` lines, `5,218` words, OOV `1.54%`, `0` OCR artifacts). Validated `editors_preface` zoning and verbatim `Q:`/`A:` speaker-turn preservation. |
+| 4 | `9A000D0E040` | `bla-9a000d0e040-types-of-economic-law` | `corpus/notes/` | **Tier 1A-HTML** (inline transcription, 2,583 bytes) | **`PASS_TIER1A` — Promoted** (`42` lines, `462` words, `0` collation hits). Validated inline-HTML extraction for Slice 2 ([`macroeconomic-circulation-analysis.md`](../interpretations/macroeconomic-circulation-analysis.md)). |
+| *(5, gate test)* | `23640DTE070` | `bla-23640dte070-insight-revisited` | `corpus/essays/` *(not promoted)* | **Tier 2A-PDF** (OmniPage 16, 15 pp.) | **`REVIEW_TIER2A` — Held (`held_for_review`)**. Automatically blocked from promotion (`ScanSoft OmniPage 16`, `9` unembedded Type 1 fonts) and excluded from `corpus/structure.json`. |
 
-### 6.3 Pilot Acceptance Criteria (Pre-Approval Checklist)
+### 6.3 Pilot Acceptance Criteria (Verified `2026-12-12`)
 
-1. `.gitignore` is updated and verified (`git check-ignore` matches `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`, and `corpus/_raw/`) **before** any download runs.
-2. Only the 4 (or 5) approved SKUs are fetched (`1 req/s`), with raw SHA-256 and normalized `.txt` SHA-256 recorded in `corpus/CATALOG.md` and `corpus/manifests/pilot-v1.json`.
-3. Automated quality gates return `PASS_TIER1A` for items 1–4 and `REVIEW_TIER2A` (blocked from blind promotion) if optional item 5 is probed.
-4. `python3 scripts/index_corpus.py --check`, `python3 scripts/cite.py verify-ref <new-id>:L<start>-L<end> --body-only`, and `python3 -m unittest discover -s tests` all pass with zero regressions and `git status` confirms zero copyrighted full texts are staged or untracked.
+1. **[PASS]** [`.gitignore`](../.gitignore) updated and verified to ignore `corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`, and `corpus/_raw/` before fetching.
+2. **[PASS]** Only the 5 approved pilot SKUs were fetched (`>= 1.5s` spacing) via [`scripts/ingest_archive.py`](../scripts/ingest_archive.py), with raw SHA-256 and normalized `.txt` SHA-256 recorded in [`corpus/CATALOG.md`](../corpus/CATALOG.md) and [`corpus/manifests/pilot-v1.json`](../corpus/manifests/pilot-v1.json).
+3. **[PASS]** Automated quality gates returned `PASS_TIER1A` for items 1–4 (promoted and registered in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json)) and `REVIEW_TIER2A` for item 5 (`23640DTE070`, held out of `corpus/essays/` and `corpus/structure.json`).
+4. **[PASS]** Schema v2 indexing (`corpus/structure.json`, 8 total indexed works), `python3 scripts/index_corpus.py --check`, `python3 scripts/cite.py verify-ref <work-id>:L<start>-L<end> --body-only`, and `python3 -m unittest discover -s tests` all pass with zero regressions and zero copyrighted full texts tracked in Git.
 
-**Status:** Ready for user review and approval prior to implementing tooling updates or running the 4-item pilot.
+**Status:** 4+1 Archive Pilot completed and verified on `2026-12-12` (4 Tier 1A works promoted; `23640DTE070` held at `REVIEW_TIER2A`). Pipeline implementation lives in [`scripts/ingest_archive.py`](../scripts/ingest_archive.py), pilot manifest in [`corpus/manifests/pilot-v1.json`](../corpus/manifests/pilot-v1.json), and active archival index registry in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json). Ready for future approved waves under the same gating and zero-leak rules.

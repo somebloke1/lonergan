@@ -22,7 +22,7 @@ This document defines the minimal, durable Markdown and YAML frontmatter specifi
 Rules:
 - Filename stem MUST match frontmatter `id` exactly (e.g., `interpretations/implicit-definition-and-pure-conjugates.md` has `id: implicit-definition-and-pure-conjugates`).
 - Use lowercase ASCII letters, digits, and hyphens only (`^[a-z0-9]+(?:-[a-z0-9]+)*$`).
-- Never place derived files, notes, or indexes inside `corpus/books/`.
+- Never place derived files, notes, or indexes inside `corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`, or `corpus/_raw/`.
 
 ---
 
@@ -40,7 +40,7 @@ Every substantive note in `interpretations/`, `phenomena/`, and `correlations/` 
 | `status` | `enum` | Required (all) | Exactly one of `draft`, `working`, or `reviewed`. |
 | `updated` | `YYYY-MM-DD` | Required (all) | ISO-8601 calendar date of last substantive update. |
 | `register_terms` | `list[string]` | Required (all) | Canonical `register_id` values from [`interpretations/register.md`](../interpretations/register.md) engaged by the note. May be `[]` for a purely raw phenomenon dossier prior to correlation, though usually linked when relevant. |
-| `corpus_refs` | `list[string]` | Required for `interpretation` and `correlation`; optional or `[]` for `phenomenon` | Verified `<book-id>:L<start>-L<end>` (or `<book-id>:L<line>`) references anchoring the note's core textual claims. |
+| `corpus_refs` | `list[string]` | Required for `interpretation` and `correlation`; optional or `[]` for `phenomenon` | Verified `<work-id>:L<start>-L<end>` (or `<work-id>:L<line>`) references across `corpus/{books,essays,lectures,notes}/` anchoring the note's core textual claims. |
 | `external_refs` | `list[string]` | Required for `phenomenon` and `correlation`; optional or `[]` for `interpretation` | Verifiable external citations (DOIs, stable URLs, arXiv/RFC/filing IDs, or full bibliographic keys with dates). |
 | `related` | `list[string]` | Required (all; `[]` if none) | Workspace-relative paths to linked notes across `interpretations/`, `phenomena/`, and `correlations/` (e.g., `interpretations/register.md`). |
 
@@ -56,17 +56,26 @@ Every substantive note in `interpretations/`, `phenomena/`, and `correlations/` 
 All primary references to Lonergan's ingested works MUST match [`scripts/cite.py`](../scripts/cite.py) and [`corpus/CATALOG.md`](../corpus/CATALOG.md).
 
 ### Syntax
-- **Line range:** `` `<book-id>:L<start>-L<end>` `` (1-based inclusive line numbers in `corpus/books/<book-id>.txt`).
-- **Single line:** `` `<book-id>:L<line>` ``.
-- **Structural accompaniment:** Pair the code-formatted reference with its verified structural breadcrumb (Part / Chapter / Section, or Preface / Appendix name) as reported by `scripts/cite.py show` or `scripts/cite.py verify-ref`.
+- **Line range:** `` `<work-id>:L<start>-L<end>` `` (1-based inclusive line numbers in `corpus/<collection>/<work-id>.txt`, where `<collection>` is one of `books`, `essays`, `lectures`, or `notes`).
+  - Published books use `<book-id>:L<start>-L<end>` (e.g., `cwl-03-insight:L1625-L1629`).
+  - Bernard Lonergan Archive texts use `bla-<sku>-<slug>:L<start>-L<end>` across `corpus/{essays,lectures,notes}/`.
+- **Single line:** `` `<work-id>:L<line>` `` (or `` `bla-<sku>-<slug>:L<line>` ``).
+- **Structural accompaniment:** Pair the code-formatted reference with its verified structural breadcrumb (Part / Chapter / Section, or Preface / Appendix / archival section name) as reported by `scripts/cite.py show` or `scripts/cite.py verify-ref`.
   - Example: `cwl-03-insight:L1625-L1629` (*Insight*, Part One, Ch. 3, §4.1 "Classical Laws").
 
-### Currently Ingested `book_id` Values (Extensible)
-The canonical list of locally ingested texts is governed by [`corpus/CATALOG.md`](../corpus/CATALOG.md) and indexed in [`corpus/structure.json`](../corpus/structure.json). Currently ingested:
-- `cwl-02-verbum` — *Verbum: Word and Idea in Aquinas* (CWL Vol. 2, 1997/2005)
-- `cwl-03-insight` — *Insight: A Study of Human Understanding* (CWL Vol. 3, 5th ed., 1992/2005)
-- `cwl-15-macroeconomic-dynamics` — *Macroeconomic Dynamics: An Essay in Circulation Analysis* (CWL Vol. 15, 1999/2005)
-- `method-in-theology-1973` — *Method in Theology* (2nd ed., 1973/2007 — pre-CWL, distinct from CWL Vol. 14)
+### Currently Ingested Work IDs (8 Works; Extensible)
+The canonical list of locally ingested texts is governed by [`corpus/CATALOG.md`](../corpus/CATALOG.md) and indexed in [`corpus/structure.json`](../corpus/structure.json) (Schema v2). Currently ingested:
+- **Books (`corpus/books/`):**
+  - `cwl-02-verbum` — *Verbum: Word and Idea in Aquinas* (CWL Vol. 2, 1997/2005)
+  - `cwl-03-insight` — *Insight: A Study of Human Understanding* (CWL Vol. 3, 5th ed., 1992/2005)
+  - `cwl-15-macroeconomic-dynamics` — *Macroeconomic Dynamics: An Essay in Circulation Analysis* (CWL Vol. 15, 1999/2005)
+  - `method-in-theology-1973` — *Method in Theology* (2nd ed., 1973/2007 — pre-CWL, distinct from CWL Vol. 14)
+- **Lectures & Interviews (`corpus/lectures/`):**
+  - `bla-85300dte070-healing-and-creating-in-history` — *Healing and Creating in History* (June 19, 1975 Lonergan Workshop lecture transcription; `85300DTE070`)
+  - `bla-87100dte070-ongoing-genesis-of-methods` — *The Ongoing Genesis of Methods* (March 4, 1976 Mathers Lecture 3 transcription; `87100DTE070`)
+  - `bla-94700dte070-interview-on-mathematics` — *Interview on Mathematics* (August 30, 1976 interview with Paul Manning; `94700DTE070`)
+- **Archival Notes (`corpus/notes/`):**
+  - `bla-9a000d0e040-types-of-economic-law` — *Types of Economic Law* (1940s archival note fragment; `9A000D0E040`)
 
 ### Referencing Uningested Lonergan Works
 - Explicitly tag references to Lonergan works not yet ingested into `corpus/` as `[not yet locally ingested]`.
@@ -79,15 +88,16 @@ The canonical list of locally ingested texts is governed by [`corpus/CATALOG.md`
 3. **Distinguish textual strata explicitly:**
    - **Lonergan's body text (`body` zone):** Primary authorial argument. Must pass `python3 scripts/cite.py verify-ref <ref> --body-only`.
    - **Lonergan's authorial endnotes / appendices (`endnotes`, `appendix` zones):** Permitted *only* when explicitly labeled as `[authorial endnote]` or `[appendix]` (and verified without `--body-only`).
-   - **Editorial apparatus (`editors_preface`, `editorial_notes`, `lexicon`, or bracketed editorial insertions inside CWL texts):** Always attribute explicitly to the editors (e.g., Crowe & Doran in CWL 2/3; Lawrence, Byrne & Hefling in CWL 15), never to Lonergan. Where CWL 15 preserves composition-date markers (`[1944]`, `[1978]`, `[1980]`, `|1982|`), note the stratum when tracing development.
+   - **Editorial apparatus (`editors_preface`, `editorial_notes`, `lexicon`, or bracketed editorial insertions inside CWL or archival texts):** Always attribute explicitly to the editors or transcribers (e.g., Crowe & Doran in CWL 2/3; Lawrence, Byrne & Hefling in CWL 15; archive transcriber headers in `bla-*` files), never to Lonergan. Where CWL 15 preserves composition-date markers (`[1944]`, `[1978]`, `[1980]`, `|1982|`), note the stratum when tracing development.
+   - **Speaker-turn attribution in interviews and Q&A transcripts (`Q:` / `A:`, `Question:` / `Lonergan:`):** Preserve verbatim speaker labels when quoting interviews or workshop Q&As (such as `bla-94700dte070-interview-on-mathematics` or closing Q&A turns in lecture transcripts). **Never attribute interviewer or questioner (`Q:` / `Question:`) prompts, premises, or terminology to Lonergan**; anchor claims about Lonergan's own position strictly to his `A:` / `Lonergan:` responses, and explicitly note when a questioner supplied the framing.
    - **Our interpretive synthesis:** Clearly separate workspace reconstruction, paraphrase, and contemporary application from primary quotations and verified citations.
 
 ### Verification Commands
 Before marking any note `working` or `reviewed`, run:
 ```bash
 python3 scripts/index_corpus.py --check
-python3 scripts/cite.py verify-ref <book-id>:L<start>-L<end> --body-only
-python3 scripts/cite.py show <book-id>:L<start>-L<end>
+python3 scripts/cite.py verify-ref <work-id>:L<start>-L<end> --body-only
+python3 scripts/cite.py show <work-id>:L<start>-L<end>
 ```
 Omit `--body-only` *only* for explicitly annotated `appendix` or authorial `endnotes` references, and confirm that the reported zone is never `index` or `frontmatter`.
 

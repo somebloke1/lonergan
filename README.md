@@ -4,15 +4,16 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
 
 ## Structure
 
-- [`corpus/`](corpus/CATALOG.md) — Primary expressions of Bernard Lonergan, preserved as unmodified source texts, cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md), and structurally indexed in [`corpus/structure.json`](corpus/structure.json).
-  - `corpus/books/` — Currently holds an initial 4-book subset of Bernard Lonergan's broader oeuvre (the 25-volume *Collected Works*, standalone editions, essays, lectures, and archival manuscripts cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md)), strictly read-only.
-  - Future expression types (e.g., `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`) follow the same cataloged layout as they are added.
+- [`corpus/`](corpus/CATALOG.md) — Primary expressions of Bernard Lonergan, preserved as unmodified source texts, cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md), and structurally indexed in [`corpus/structure.json`](corpus/structure.json) (Schema v2; 8 indexed works total: 4 books, 3 lectures, 1 archival note).
+  - `corpus/books/` — Initial 4-book subset of Bernard Lonergan's broader oeuvre (the 25-volume *Collected Works*, standalone editions, essays, lectures, and archival manuscripts cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md)), strictly read-only.
+  - `corpus/lectures/` & `corpus/notes/` — Promoted Bernard Lonergan Archive pilot texts (3 lecture/interview transcripts and 1 archival note), strictly read-only; future `corpus/essays/` items follow the same cataloged layout.
+  - `corpus/manifests/` — Git-tracked, metadata-only acquisition manifests ([`corpus/manifests/pilot-v1.json`](corpus/manifests/pilot-v1.json)) and the archival indexing registry ([`corpus/manifests/indexed_works.json`](corpus/manifests/indexed_works.json)).
 - `docs/` — Operating contract, methodological discipline, and corpus expansion notes:
   - [`AGENTS.md`](AGENTS.md) — Workspace boundaries, citation/provenance rules, empirical hygiene, and verification discipline.
   - [`docs/METHOD.md`](docs/METHOD.md) — Methodological discipline (descriptive vs. explanatory knowledge, developmental reading, functional differentiation, correlation standards).
   - [`docs/CONVENTIONS.md`](docs/CONVENTIONS.md) — File naming, YAML frontmatter schema, canonical citation syntax, and note templates.
   - [`docs/ARCHIVE_INGESTION_STRATEGY.md`](docs/ARCHIVE_INGESTION_STRATEGY.md) — Bernard Lonergan Archive (`bernardlonergan.com`) triage and ingestion strategy.
-- `scripts/` — Deterministic local corpus indexing, search, and citation-verification utilities (see [`scripts/README.md`](scripts/README.md)).
+- `scripts/` — Deterministic local corpus indexing ([`scripts/index_corpus.py`](scripts/index_corpus.py)), search/citation verification ([`scripts/cite.py`](scripts/cite.py)), and Bernard Lonergan Archive ingestion ([`scripts/ingest_archive.py`](scripts/ingest_archive.py)) utilities (see [`scripts/README.md`](scripts/README.md)).
 - `tests/` — Automated `unittest` suite (`tests/test_corpus_tools.py`) validating corpus structure, SHA-256 integrity, citation CLI behavior, and workspace link/citation/register invariants.
 - `interpretations/` — Close readings, explanatory analyses, and the integration spine:
   - [`interpretations/register.md`](interpretations/register.md) — Shared Explanatory Register mapping mutually defining systems of terms and relations across the corpus.
@@ -30,14 +31,15 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
 ## Quick Start & Verification
 
 ```bash
-# Verify corpus/structure.json and SHA-256 integrity against corpus/books/
+# Verify corpus/structure.json (Schema v2) and SHA-256 integrity across all 8 indexed works
 python3 scripts/index_corpus.py --check
 
-# Inspect book zones and structural hierarchy
+# Inspect work zones and structural hierarchy
 python3 scripts/cite.py outline cwl-03-insight --max-level 2
 
 # Search body/appendix zones (excludes index, frontmatter, endnotes by default)
 python3 scripts/cite.py search "pure conjugates" --book cwl-03-insight
+python3 scripts/cite.py search "healing" --collection lectures
 
 # Verify a canonical citation lies strictly within Lonergan's body text
 python3 scripts/cite.py verify-ref cwl-03-insight:L1629-L1631 --body-only
@@ -50,7 +52,7 @@ See [`scripts/README.md`](scripts/README.md) for full CLI options and the [`corp
 
 ## Conventions
 
-- **Primary text integrity:** Keep files in `corpus/` untouched as ingested. Record provenance, edition metadata, SHA-256 digests, and any file-level anomalies in [`corpus/CATALOG.md`](corpus/CATALOG.md). Derived indexes such as [`corpus/structure.json`](corpus/structure.json) live outside `corpus/books/`.
-- **Edition-explicit naming:** Prefix *Collected Works of Bernard Lonergan* volumes with `cwl-<nn>-` (e.g., `cwl-03-insight.txt`). Mark pre-CWL or standalone editions by publication year (e.g., `method-in-theology-1973.txt`, distinct in pagination from CWL 14).
-- **Grounded citations:** Anchor interpretive claims to exact works, editions, structural headings, and verified 1-based line ranges (`<book-id>:L<start>-L<end>`), never fabricated printed page numbers; anchor contemporary claims to explicit empirical sources.
-- **Repository hygiene:** `corpus/books/` holds copyrighted published texts and is gitignored by default in [`.gitignore`](.gitignore) so full book texts are not committed unintentionally; provenance, checksums, and structural metadata remain tracked in [`corpus/CATALOG.md`](corpus/CATALOG.md) and [`corpus/structure.json`](corpus/structure.json).
+- **Primary text integrity:** Keep primary texts in `corpus/books/`, `corpus/essays/`, `corpus/lectures/`, and `corpus/notes/` untouched as ingested. Record provenance, edition metadata, SHA-256 digests, and any file-level anomalies in [`corpus/CATALOG.md`](corpus/CATALOG.md). Derived indexes such as [`corpus/structure.json`](corpus/structure.json) and manifests in `corpus/manifests/` live outside the primary text folders.
+- **Edition-explicit naming:** Prefix *Collected Works of Bernard Lonergan* volumes with `cwl-<nn>-` (e.g., `cwl-03-insight.txt`), mark pre-CWL or standalone editions by publication year (e.g., `method-in-theology-1973.txt`, distinct in pagination from CWL 14), and prefix Bernard Lonergan Archive items with `bla-<sku>-` (e.g., `bla-85300dte070-healing-and-creating-in-history.txt`).
+- **Grounded citations:** Anchor interpretive claims to exact works, editions, structural headings, and verified 1-based line ranges (`<work-id>:L<start>-L<end>`), never fabricated printed page numbers; anchor contemporary claims to explicit empirical sources.
+- **Repository hygiene:** `corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`, and `corpus/_raw/` hold copyrighted texts or raw archive downloads and are all gitignored in [`.gitignore`](.gitignore) so primary full texts are never committed; provenance, checksums, structural metadata, and acquisition manifests remain tracked in [`corpus/CATALOG.md`](corpus/CATALOG.md), [`corpus/structure.json`](corpus/structure.json), and `corpus/manifests/`.
