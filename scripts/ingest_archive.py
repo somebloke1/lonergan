@@ -25,6 +25,7 @@ import html
 import json
 import pathlib
 import re
+import statistics
 import subprocess
 import sys
 import time
@@ -64,7 +65,8 @@ OMNIPAGE_RE = re.compile(r"omnipage", re.IGNORECASE)
 
 # OmniPage & OCR corruption markers (horizontal whitespace only so page breaks like \x0c10\n\nWord do not false-positive)
 ARTIFACT_DEGREE_ALPHA_RE = re.compile(r"[A-Za-z]°")
-ARTIFACT_BAD_LIST_PREFIX_RE = re.compile(r"(?m)^[ \t]*(?:Ao|Bo|10)[ \t]+[A-Z]")
+ARTIFACT_BAD_LIST_PREFIX_RE = re.compile(r"(?m)^[ \t]*(?:Ao|Bo)[ \t]+[A-Z]")
+ARTIFACT_NUM10_PREFIX_RE = re.compile(r"(?m)^[ \t]*10[ \t]+[A-Z]")
 ARTIFACT_REPLACEMENT_CHAR_RE = re.compile(r"\uFFFD")
 ARTIFACT_STRAY_CONTROL_RE = re.compile(r"[\x00-\x08\x0b\x0e-\x1f\x7f]")
 
@@ -542,6 +544,110 @@ SCHOLARLY_EXTRA_WORDS = frozenset(
     }
 )
 
+# High-frequency German, French, and Latin scholarly function words used to distinguish
+# embedded multilingual quotations in born-digital PDFs from ToUnicode/OCR gibberish.
+MULTILINGUAL_SCHOLARLY_FUNCTION_WORDS = frozenset(
+    {
+        "der",
+        "die",
+        "das",
+        "und",
+        "ist",
+        "nicht",
+        "ein",
+        "eine",
+        "von",
+        "mit",
+        "zu",
+        "für",
+        "auf",
+        "sich",
+        "als",
+        "auch",
+        "des",
+        "dem",
+        "den",
+        "dass",
+        "daß",
+        "wie",
+        "aber",
+        "noch",
+        "nur",
+        "oder",
+        "sind",
+        "wird",
+        "durch",
+        "keine",
+        "immer",
+        "sondern",
+        "sei",
+        "vom",
+        "alle",
+        "le",
+        "la",
+        "les",
+        "un",
+        "une",
+        "de",
+        "du",
+        "et",
+        "est",
+        "que",
+        "qui",
+        "dans",
+        "pour",
+        "par",
+        "sur",
+        "aux",
+        "pas",
+        "plus",
+        "sont",
+        "avec",
+        "non",
+        "sed",
+        "in",
+        "ad",
+        "ex",
+        "per",
+        "cum",
+        "quod",
+        "quia",
+        "autem",
+        "enim",
+        "vel",
+        "sunt",
+        "esse",
+        "hoc",
+        "haec",
+        "id",
+        "ut",
+        "si",
+        "nec",
+        "neque",
+        "quae",
+        "quem",
+        "cuius",
+        "quo",
+        "qua",
+        "inter",
+        "secundum",
+        "propter",
+        "sine",
+        "sub",
+        "super",
+        "ergo",
+        "igitur",
+        "tamen",
+        "etiam",
+        "nihil",
+        "omnis",
+        "omnia",
+        "alia",
+        "aliud",
+    }
+)
+EUROPEAN_DIACRITIC_CHARS = frozenset("äöüßéèêëàâîïôùûçœæ")
+
 # Bounded 4+1 pilot specification (docs/ARCHIVE_INGESTION_STRATEGY.md §6.2)
 PILOT_V1_SPECS: list[dict[str, Any]] = [
     {
@@ -909,44 +1015,23 @@ def _is_known_word(word_low: str, wordlist: frozenset[str]) -> bool:
     return False
 
 
-def compute_text_quality_metrics(
-    raw_text: str,
-    page_count: int,
-    wordlist: frozenset[str] | None = None,
-) -> dict[str, Any]:
-    """Compute text density, empty-page ratio, OOV rate, and OmniPage artifact metrics."""
-    if wordlist is None:
-        wordlist = load_english_wordlist()
-
-    # Split by form feeds; pdftotext appends a trailing \x0c after the final page.
-    pages_raw = raw_text.split("\x0c")
-    if len(pages_raw) > 1 and pages_raw[-1].strip() == "":
-        pages_raw = pages_raw[:-1]
-    effective_pages = page_count if page_count > 0 else len(pages_raw)
-
-    non_ws_chars = sum(1 for ch in raw_text if not ch.isspace())
-    non_ws_chars_per_page = (non_ws_chars / effective_pages) if effective_pages > 0 else 0.0
-
-    # Pad or align page count with pdfinfo Pages if needed
-    page_char_counts = [sum(1 for ch in p if not ch.isspace()) for p in pages_raw]
-    if effective_pages > len(page_char_counts):
-        page_char_counts.extend([0] * (effective_pages - len(page_char_counts)))
-    empty_pages = sum(1 for c in page_char_counts[:effective_pages] if c < 50)
-    empty_page_ratio = (empty_pages / effective_pages) if effective_pages > 0 else 1.0
-
-    # Artifact counts on raw text (ignoring form feeds)
-    degree_hits = len(ARTIFACT_DEGREE_ALPHA_RE.findall(raw_text))
-    list_prefix_hits = len(ARTIFACT_BAD_LIST_PREFIX_RE.findall(raw_text))
-    replacement_hits = len(ARTIFACT_REPLACEMENT_CHAR_RE.findall(raw_text))
-    control_hits = len(ARTIFACT_STRAY_CONTROL_RE.findall(raw_text))
-    artifact_hits = degree_hits + list_prefix_hits + replacement_hits + control_hits
-
-    # Rejoin end-of-line hyphenation before OOV evaluation
-    joined = re.sub(r"([A-Za-z])-\s*\n\s*([a-z])", r"\1\2", raw_text)
-    raw_tokens = re.findall(r"[A-Za-z][A-Za-z’'\-]*[A-Za-z]|[A-Za-z]+", joined)
+def _evaluate_text_oov(
+    text: str,
+    wordlist: frozenset[str],
+    *,
+    collect_samples: bool = False,
+) -> tuple[int, int, int, list[str]]:
+    """Evaluate Unicode word tokens for English OOV rate and multilingual quotation signal."""
+    joined = re.sub(
+        r"([^\W\d_])-\s*\n\s*([^\W\d_])",
+        lambda m: (m.group(1) + m.group(2)) if m.group(2).islower() else m.group(0),
+        text,
+    )
+    raw_tokens = re.findall(r"[^\W\d_](?:[^\W\d_’'\-]*[^\W\d_])?", joined)
 
     evaluated_words = 0
     oov_words = 0
+    multilingual_oov_hits = 0
     sample_oov: list[str] = []
     seen_oov: set[str] = set()
 
@@ -976,7 +1061,7 @@ def compute_text_quality_metrics(
             if clean.isupper():
                 continue
             low = clean.lower()
-            # Exclude Title-case proper nouns / capitalized words (e.g., Lonergan, Marquette)
+            # Exclude Title-case proper nouns / capitalized words (e.g., Lonergan, Göttingen)
             # while still catching mid-word mixed-case OCR garble (e.g., DesamtaaLlangli).
             is_title_case = clean[0].isupper() and clean[1:].islower()
             if is_title_case:
@@ -984,11 +1069,70 @@ def compute_text_quality_metrics(
             evaluated_words += 1
             if not _is_known_word(low, wordlist):
                 oov_words += 1
-                if low not in seen_oov and len(sample_oov) < 25:
+                if (
+                    low in MULTILINGUAL_SCHOLARLY_FUNCTION_WORDS
+                    or any(ch in EUROPEAN_DIACRITIC_CHARS for ch in low)
+                ):
+                    multilingual_oov_hits += 1
+                if collect_samples and low not in seen_oov and len(sample_oov) < 25:
                     seen_oov.add(low)
                     sample_oov.append(clean)
 
+    return evaluated_words, oov_words, multilingual_oov_hits, sample_oov
+
+
+def compute_text_quality_metrics(
+    raw_text: str,
+    page_count: int,
+    wordlist: frozenset[str] | None = None,
+) -> dict[str, Any]:
+    """Compute text density, empty-page ratio, OOV rate, multilingual quotation metrics, and artifact metrics."""
+    if wordlist is None:
+        wordlist = load_english_wordlist()
+
+    # Split by form feeds; pdftotext appends a trailing \x0c after the final page.
+    pages_raw = raw_text.split("\x0c")
+    if len(pages_raw) > 1 and pages_raw[-1].strip() == "":
+        pages_raw = pages_raw[:-1]
+    effective_pages = page_count if page_count > 0 else len(pages_raw)
+
+    non_ws_chars = sum(1 for ch in raw_text if not ch.isspace())
+    non_ws_chars_per_page = (non_ws_chars / effective_pages) if effective_pages > 0 else 0.0
+
+    # Pad or align page count with pdfinfo Pages if needed
+    page_char_counts = [sum(1 for ch in p if not ch.isspace()) for p in pages_raw]
+    if effective_pages > len(page_char_counts):
+        page_char_counts.extend([0] * (effective_pages - len(page_char_counts)))
+    empty_pages = sum(1 for c in page_char_counts[:effective_pages] if c < 50)
+    empty_page_ratio = (empty_pages / effective_pages) if effective_pages > 0 else 1.0
+
+    # Artifact counts on raw text (ignoring form feeds)
+    degree_hits = len(ARTIFACT_DEGREE_ALPHA_RE.findall(raw_text))
+    list_prefix_hits = len(ARTIFACT_BAD_LIST_PREFIX_RE.findall(raw_text))
+    num10_prefix_hits = len(ARTIFACT_NUM10_PREFIX_RE.findall(raw_text))
+    replacement_hits = len(ARTIFACT_REPLACEMENT_CHAR_RE.findall(raw_text))
+    control_hits = len(ARTIFACT_STRAY_CONTROL_RE.findall(raw_text))
+    artifact_hits = degree_hits + list_prefix_hits + replacement_hits + control_hits
+
+    evaluated_words, oov_words, multilingual_oov_hits, sample_oov = _evaluate_text_oov(
+        raw_text, wordlist, collect_samples=True
+    )
     oov_rate = (oov_words / evaluated_words) if evaluated_words > 0 else 0.0
+
+    # Per-page English OOV rates for pages with >= 50 evaluated words
+    qualifying_page_oov_rates: list[float] = []
+    for page_text in pages_raw:
+        p_eval, p_oov, _, _ = _evaluate_text_oov(page_text, wordlist, collect_samples=False)
+        if p_eval >= 50:
+            qualifying_page_oov_rates.append(p_oov / p_eval)
+    median_page_oov_rate = (
+        statistics.median(qualifying_page_oov_rates)
+        if qualifying_page_oov_rates
+        else oov_rate
+    )
+    multilingual_oov_share = (
+        (multilingual_oov_hits / oov_words) if oov_words > 0 else 0.0
+    )
 
     return {
         "pages": effective_pages,
@@ -999,11 +1143,14 @@ def compute_text_quality_metrics(
         "evaluated_words": evaluated_words,
         "oov_words": oov_words,
         "oov_rate": round(oov_rate, 4),
+        "median_page_oov_rate": round(median_page_oov_rate, 4),
+        "multilingual_oov_share": round(multilingual_oov_share, 4),
         "sample_oov": sample_oov,
         "artifact_hits": artifact_hits,
         "artifact_breakdown": {
             "degree_after_alpha": degree_hits,
             "bad_list_prefix": list_prefix_hits,
+            "num10_prefix": num10_prefix_hits,
             "replacement_char": replacement_hits,
             "stray_control_chars": control_hits,
         },
@@ -1024,14 +1171,34 @@ def classify_pdf_metrics(metrics: dict[str, Any]) -> dict[str, Any]:
     non_ws_per_page = float(metrics.get("non_ws_chars_per_page") or 0.0)
     empty_page_ratio = float(metrics.get("empty_page_ratio") or 0.0)
     oov_rate = float(metrics.get("oov_rate") or 0.0)
+    median_page_oov_rate = (
+        float(metrics["median_page_oov_rate"])
+        if metrics.get("median_page_oov_rate") is not None
+        else oov_rate
+    )
+    multilingual_oov_share = float(metrics.get("multilingual_oov_share") or 0.0)
     artifact_hits = int(metrics.get("artifact_hits") or 0)
+    num10_prefix_hits = int((metrics.get("artifact_breakdown") or {}).get("num10_prefix", 0))
 
     is_omnipage = bool(OMNIPAGE_RE.search(combined_meta))
     is_born_digital = (not is_omnipage) and bool(BORN_DIGITAL_PRODUCER_RE.search(combined_meta))
     has_born_digital_fonts = (embedded_tt_or_cid > 0) or (
         embedded_fonts > 0 and unembedded_type1_fonts == 0
     ) or (is_born_digital and truetype_or_cid_fonts > 0 and unembedded_type1_fonts == 0)
-    artifact_per_page = (artifact_hits / pages) if pages > 0 else float(artifact_hits)
+    effective_artifact_hits = (
+        artifact_hits if (is_born_digital and has_born_digital_fonts) else (artifact_hits + num10_prefix_hits)
+    )
+    artifact_per_page = (effective_artifact_hits / pages) if pages > 0 else float(effective_artifact_hits)
+    is_born_digital_multilingual_clean = (
+        is_born_digital
+        and has_born_digital_fonts
+        and effective_artifact_hits == 0
+        and non_ws_per_page >= 500.0
+        and empty_page_ratio <= 0.10
+        and oov_rate <= 0.20
+        and median_page_oov_rate < 0.03
+        and multilingual_oov_share >= 0.15
+    )
 
     reasons: list[str] = []
 
@@ -1049,13 +1216,13 @@ def classify_pdf_metrics(metrics: dict[str, Any]) -> dict[str, Any]:
 
     # 2. REOCR_TIER2B: severe OCR corruption / high OOV / frequent artifacts
     reocr_reasons: list[str] = []
-    if oov_rate > 0.06:
+    if oov_rate > 0.06 and not is_born_digital_multilingual_clean:
         reocr_reasons.append(f"English OOV rate {oov_rate:.4f} > 0.06")
-    if artifact_hits > 2:
-        reocr_reasons.append(f"OmniPage/OCR artifact hits ({artifact_hits}) > 2")
-    elif artifact_hits > 0 and artifact_per_page >= 0.5:
+    if effective_artifact_hits > 2:
+        reocr_reasons.append(f"OmniPage/OCR artifact hits ({effective_artifact_hits}) > 2")
+    elif effective_artifact_hits > 0 and artifact_per_page >= 0.5:
         reocr_reasons.append(
-            f"OmniPage/OCR artifact density ({artifact_hits}/{pages} = {artifact_per_page:.2f}/page) >= 0.5"
+            f"OmniPage/OCR artifact density ({effective_artifact_hits}/{pages} = {artifact_per_page:.2f}/page) >= 0.5"
         )
     if empty_page_ratio > 0.15:
         reocr_reasons.append(f"Empty-page ratio {empty_page_ratio:.3f} > 0.15")
@@ -1074,12 +1241,20 @@ def classify_pdf_metrics(metrics: dict[str, Any]) -> dict[str, Any]:
         tier1a_failures.append(f"Text density {non_ws_per_page:.1f} non-ws chars/page < 500")
     if empty_page_ratio > 0.10:
         tier1a_failures.append(f"Empty-page ratio {empty_page_ratio:.3f} > 0.10")
-    if oov_rate >= 0.03:
+    if oov_rate >= 0.03 and not is_born_digital_multilingual_clean:
         tier1a_failures.append(f"English OOV rate {oov_rate:.4f} >= 0.03")
-    if artifact_hits > 0:
-        tier1a_failures.append(f"Detected {artifact_hits} OCR/control artifact hit(s)")
+    if effective_artifact_hits > 0:
+        tier1a_failures.append(f"Detected {effective_artifact_hits} OCR/control artifact hit(s)")
 
     if not tier1a_failures:
+        if is_born_digital_multilingual_clean and oov_rate >= 0.03:
+            return {
+                "verdict": "PASS_TIER1A",
+                "reasons": [
+                    "Born-digital PDF with TrueType/CID fonts, embedded multilingual (German/French/Latin) scholarly quotations, clean English median page OOV (< 3%), and zero OCR artifacts"
+                ],
+                "metrics": metrics,
+            }
         return {
             "verdict": "PASS_TIER1A",
             "reasons": [
@@ -1366,7 +1541,7 @@ def split_editorial_header(
     for idx, ln in enumerate(lines[:25]):
         st = ln.strip()
         if re.match(r"^(?:Q|Questions?|Interviewer|Questioner|Lonergan)\s*[:.]\s*", st) or re.match(
-            r"^(?:Manning|Paul Manning)\s*:", st
+            r"^(?:Manning|Paul Manning|Ryan(?:['’]s\s+prepared\s+question[^:]*)?)\s*:", st
         ):
             if idx > 0:
                 editorial = lines[:idx]
@@ -1381,7 +1556,8 @@ def split_editorial_header(
         r"(transcri[bp]|newly typed|rd\s+\w+\s+\d+|robert\s+doran|audio\s+recording|"
         r"^tc\s*\d+|^a\d{2,5}\b|^\d{3,5}[A-Z]?\s*[–—-]\s*|^file\s+\d+|lonergan\s+research\s+institute|"
         r"marquette\s+lonergan|bernard\s+lonergan\s+archive|copyright\s+©|©\s*\d{4}|"
-        r"\b\d{3,4}\s*A&B\b|^delivered\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))",
+        r"\b\d{3,4}\s*A&B\b|^delivered\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|"
+        r"^\d{3,5}[A-Z0-9]{5,}(?:\s*:.*)?$|^BC\d{2}-\d+[A-Z0-9]*\b)",
         re.IGNORECASE,
     )
     last_editorial_idx = -1
@@ -1397,6 +1573,32 @@ def split_editorial_header(
             break
 
     if last_editorial_idx >= 0:
+        # Include immediately following bracketed editorial description block(s) `[...]`
+        # (e.g., 8630ADTE060's `[19 pp. Further notes on history. ...]`) before body text.
+        while True:
+            scan_idx = last_editorial_idx + 1
+            while scan_idx < len(lines) and not lines[scan_idx].strip():
+                scan_idx += 1
+            if scan_idx >= len(lines):
+                break
+            first_after = lines[scan_idx].strip()
+            if not first_after.startswith("[") or re.match(
+                r"^\[Fragment\s+[A-Z]:?\]", first_after, re.IGNORECASE
+            ):
+                break
+            bracket_end = -1
+            for j in range(scan_idx, min(len(lines), scan_idx + 8)):
+                st_j = lines[j].strip()
+                if not st_j or re.match(r"^\d+\s*[.\-–—]\s+", st_j):
+                    break
+                if st_j.endswith("]"):
+                    bracket_end = j
+                    break
+            if bracket_end >= scan_idx:
+                last_editorial_idx = bracket_end
+            else:
+                break
+
         editorial = lines[: last_editorial_idx + 1]
         while editorial and not editorial[-1].strip():
             editorial.pop()

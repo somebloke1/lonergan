@@ -7969,6 +7969,1776 @@
           "end_line": 134
         }
       ]
+    },
+    {
+      "book_id": "bla-591bcdte070-bc70-method-lecture-1a",
+      "filename": "bla-591bcdte070-bc70-method-lecture-1a.txt",
+      "rel_path": "corpus/lectures/bla-591bcdte070-bc70-method-lecture-1a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "591BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/591bcdte070/",
+      "raw_sha256": "8ef80d3811b58e52f404d1f405aa19a4e4bde8f966916b977e6ef3009aed88f7",
+      "title": "1970 BC Institute on Method in Theology — Lecture 1, Part 1",
+      "edition": "Bernard Lonergan Archive transcription (591BCDTE070, June 14, 1970)",
+      "sha256": "673ecd7b5bc1d9729a4a072009ed5146a081c9d5e8facd3f7ebb0cecdc2b5763",
+      "total_lines": 361,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 361
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "It is of course a pleasure for me to be here with you.",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 109
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. A Preliminary Notion",
+          "raw_heading": "1 A Preliminary Notion",
+          "level": 1,
+          "parent": null,
+          "start_line": 110,
+          "end_line": 166
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. The Basic Pattern of Operations",
+          "raw_heading": "2 The Basic Pattern of Operations",
+          "level": 1,
+          "parent": null,
+          "start_line": 167,
+          "end_line": 361
+        }
+      ]
+    },
+    {
+      "book_id": "bla-592bcdte070-bc70-method-lecture-1b",
+      "filename": "bla-592bcdte070-bc70-method-lecture-1b.txt",
+      "rel_path": "corpus/lectures/bla-592bcdte070-bc70-method-lecture-1b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "592BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/592bcdte070/",
+      "raw_sha256": "f420be0ac547f58f4ebe3b975cc275941d46d2d1d514dd343d2111a86305ea05",
+      "title": "1970 BC Institute on Method in Theology — Lecture 1, Part 2",
+      "edition": "Bernard Lonergan Archive transcription (592BCDTE070, June 14, 1970)",
+      "sha256": "7ee1b88e96a077775004410b52006725b76f7350440925bc51951157fba00f90",
+      "total_lines": 401,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 401
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1970 BC Institute on Method in Theology — Lecture 1, Part 2",
+          "raw_heading": "3 Transcendental Method",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 401
+        }
+      ]
+    },
+    {
+      "book_id": "bla-593bcdte070-bc70-method-lecture-2a",
+      "filename": "bla-593bcdte070-bc70-method-lecture-2a.txt",
+      "rel_path": "corpus/lectures/bla-593bcdte070-bc70-method-lecture-2a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "593BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/593bcdte070/",
+      "raw_sha256": "0b429e689d04ab70816b6764a20cfde1a88067f9b55c715611bb0eb58410bb00",
+      "title": "1970 BC Institute on Method in Theology — Lecture 2, Part 1",
+      "edition": "Bernard Lonergan Archive transcription (593BCDTE070, June 15, 1970)",
+      "sha256": "8300a24c8a43fbc6d2077be139c9844d384001a97267239de953b562a828d2f0",
+      "total_lines": 485,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 485
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "2 The Human Good, Values, Beliefs",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 24
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. The Structure of the Human Good2",
+          "raw_heading": "1 The Structure of the Human Good2",
+          "level": 1,
+          "parent": null,
+          "start_line": 25,
+          "end_line": 195
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Development as Operational",
+          "raw_heading": "2 Development as Operational",
+          "level": 1,
+          "parent": null,
+          "start_line": 196,
+          "end_line": 293
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Feelings",
+          "raw_heading": "3 Feelings",
+          "level": 1,
+          "parent": null,
+          "start_line": 294,
+          "end_line": 354
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. Progress and Decline",
+          "raw_heading": "4 Progress and Decline",
+          "level": 1,
+          "parent": null,
+          "start_line": 355,
+          "end_line": 381
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. The Notion of Value",
+          "raw_heading": "5 The Notion of Value",
+          "level": 1,
+          "parent": null,
+          "start_line": 382,
+          "end_line": 402
+        },
+        {
+          "id": "sec-06",
+          "zone": "body",
+          "kind": "section",
+          "number": "6",
+          "title": "6. Judgments of Value",
+          "raw_heading": "6 Judgments of Value",
+          "level": 1,
+          "parent": null,
+          "start_line": 403,
+          "end_line": 485
+        }
+      ]
+    },
+    {
+      "book_id": "bla-594bcdte070-bc70-method-lecture-2b",
+      "filename": "bla-594bcdte070-bc70-method-lecture-2b.txt",
+      "rel_path": "corpus/lectures/bla-594bcdte070-bc70-method-lecture-2b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "594BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/594bcdte070/",
+      "raw_sha256": "6e16106bdc5cff80124ec3942c19fbbdded1f787a0f0f4677993bf4fce794335",
+      "title": "1970 BC Institute on Method in Theology — Lecture 2, Part 2",
+      "edition": "Bernard Lonergan Archive transcription (594BCDTE070, June 15, 1970)",
+      "sha256": "efb0cdaeccd6f4e4788d648a4a4ac1db6d66d67d1d351e9d766c6275b65343e4",
+      "total_lines": 218,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 218
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1970 BC Institute on Method in Theology — Lecture 2, Part 2",
+          "raw_heading": "The final section, beliefs. First of all, what is believing? and secondly, what are the steps",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 218
+        }
+      ]
+    },
+    {
+      "book_id": "bla-595bcdte070-bc70-method-lecture-3a",
+      "filename": "bla-595bcdte070-bc70-method-lecture-3a.txt",
+      "rel_path": "corpus/lectures/bla-595bcdte070-bc70-method-lecture-3a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "595BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/595bcdte070/",
+      "raw_sha256": "e08d911269a686f1d97f27ecf8c7e747b1bb4719a961550f02eaf74e7dce6a1e",
+      "title": "1970 BC Institute on Method in Theology — Lecture 3, Part 1",
+      "edition": "Bernard Lonergan Archive transcription (595BCDTE070, June 16, 1970)",
+      "sha256": "6ab2a5ffc5d246d66ccd2d18e7f2c23433d17324c44f187a59ba682ff98822bf",
+      "total_lines": 461,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 461
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "3 Meaning",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 22
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Intersubjectivity",
+          "raw_heading": "1 Intersubjectivity",
+          "level": 1,
+          "parent": null,
+          "start_line": 23,
+          "end_line": 76
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Intersubjective Meaning",
+          "raw_heading": "2 Intersubjective Meaning",
+          "level": 1,
+          "parent": null,
+          "start_line": 77,
+          "end_line": 134
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Art",
+          "raw_heading": "3 Art",
+          "level": 1,
+          "parent": null,
+          "start_line": 135,
+          "end_line": 236
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. Symbols",
+          "raw_heading": "4 Symbols",
+          "level": 1,
+          "parent": null,
+          "start_line": 237,
+          "end_line": 373
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. Linguistic Meaning",
+          "raw_heading": "5 Linguistic Meaning",
+          "level": 1,
+          "parent": null,
+          "start_line": 374,
+          "end_line": 461
+        }
+      ]
+    },
+    {
+      "book_id": "bla-596bcdte070-bc70-method-lecture-3b",
+      "filename": "bla-596bcdte070-bc70-method-lecture-3b.txt",
+      "rel_path": "corpus/lectures/bla-596bcdte070-bc70-method-lecture-3b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "596BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/596bcdte070/",
+      "raw_sha256": "88aef3826969b8f6338896fee4748f34a9ea34e8bb08a6bf46fb3dc144ccdedf",
+      "title": "1970 BC Institute on Method in Theology — Lecture 3, Part 2",
+      "edition": "Bernard Lonergan Archive transcription (596BCDTE070, June 16, 1970)",
+      "sha256": "b8c987db2eba618cadbe10bdd7926c03583737963b8e9eb1903fda7207343fb2",
+      "total_lines": 402,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 402
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1970 BC Institute on Method in Theology — Lecture 3, Part 2",
+          "raw_heading": "6 Elements of Meaning",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 402
+        }
+      ]
+    },
+    {
+      "book_id": "bla-597bcdte070-bc70-method-lecture-4a",
+      "filename": "bla-597bcdte070-bc70-method-lecture-4a.txt",
+      "rel_path": "corpus/lectures/bla-597bcdte070-bc70-method-lecture-4a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "597BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/597bcdte070/",
+      "raw_sha256": "3af7d029a97093aa3a5fb64525393d4b16b90b6a3ac9c58ba99af9cbddc24c8c",
+      "title": "1970 BC Institute on Method in Theology — Lecture 4, Part 1",
+      "edition": "Bernard Lonergan Archive transcription (597BCDTE070, June 17, 1970)",
+      "sha256": "031b1c9d83855930eee6b443896d3bb42b5339b0716a770270c245f4b3139fb6",
+      "total_lines": 337,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 337
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "4 Religion",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 20
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. The Question of God",
+          "raw_heading": "1 The Question of God",
+          "level": 1,
+          "parent": null,
+          "start_line": 21,
+          "end_line": 79
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Self-transcendence",
+          "raw_heading": "2 Self-transcendence",
+          "level": 1,
+          "parent": null,
+          "start_line": 80,
+          "end_line": 139
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Religious Experience",
+          "raw_heading": "3 Religious Experience",
+          "level": 1,
+          "parent": null,
+          "start_line": 140,
+          "end_line": 194
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. Expressions of Religious Experience",
+          "raw_heading": "4 Expressions of Religious Experience",
+          "level": 1,
+          "parent": null,
+          "start_line": 195,
+          "end_line": 248
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. Religious Development Dialectical",
+          "raw_heading": "5 Religious Development Dialectical",
+          "level": 1,
+          "parent": null,
+          "start_line": 249,
+          "end_line": 274
+        },
+        {
+          "id": "sec-06",
+          "zone": "body",
+          "kind": "section",
+          "number": "6",
+          "title": "6. The Word",
+          "raw_heading": "6 The Word",
+          "level": 1,
+          "parent": null,
+          "start_line": 275,
+          "end_line": 337
+        }
+      ]
+    },
+    {
+      "book_id": "bla-598bcdte070-bc70-method-lecture-4b",
+      "filename": "bla-598bcdte070-bc70-method-lecture-4b.txt",
+      "rel_path": "corpus/lectures/bla-598bcdte070-bc70-method-lecture-4b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "598BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/598bcdte070/",
+      "raw_sha256": "298831595563bd367e5c23fce9c65c43a201012f1baa35f7f1e6a0400dada7da",
+      "title": "1970 BC Institute on Method in Theology — Lecture 4, Part 2",
+      "edition": "Bernard Lonergan Archive transcription (598BCDTE070, June 17, 1970)",
+      "sha256": "2d362e69855b5b228e3989fecc2027c7604064f2e38902fb1eda1dc67a222379",
+      "total_lines": 437,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 437
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1970 BC Institute on Method in Theology — Lecture 4, Part 2",
+          "raw_heading": "7 Faith",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 437
+        }
+      ]
+    },
+    {
+      "book_id": "bla-599bcdte070-bc70-method-lecture-5a",
+      "filename": "bla-599bcdte070-bc70-method-lecture-5a.txt",
+      "rel_path": "corpus/lectures/bla-599bcdte070-bc70-method-lecture-5a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "599BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/599bcdte070/",
+      "raw_sha256": "d19100e55ec614a6ed8d699605b5c63b7ddb54eb8757f2982b87b0f2bb5edd5c",
+      "title": "1970 BC Institute on Method in Theology — Lecture 5, Part 1",
+      "edition": "Bernard Lonergan Archive transcription (599BCDTE070, June 18, 1970)",
+      "sha256": "cb9547903e2b2492a16576c1d2d2a25335f3dfd08bf1777c4abe83a82db57856",
+      "total_lines": 442,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 442
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "5 Functional Specialties",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 45
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Three Types of Specialization",
+          "raw_heading": "1 Three Types of Specialization",
+          "level": 1,
+          "parent": null,
+          "start_line": 46,
+          "end_line": 95
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. An Eightfold Division",
+          "raw_heading": "2 An Eightfold Division",
+          "level": 1,
+          "parent": null,
+          "start_line": 96,
+          "end_line": 120
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Grounds of the Division",
+          "raw_heading": "3 Grounds of the Division",
+          "level": 1,
+          "parent": null,
+          "start_line": 121,
+          "end_line": 254
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. The Need for the Division",
+          "raw_heading": "4 The Need for the Division",
+          "level": 1,
+          "parent": null,
+          "start_line": 255,
+          "end_line": 302
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. A Dynamic Unity",
+          "raw_heading": "5 A Dynamic Unity",
+          "level": 1,
+          "parent": null,
+          "start_line": 303,
+          "end_line": 442
+        }
+      ]
+    },
+    {
+      "book_id": "bla-600bcdte070-bc70-method-lecture-5b",
+      "filename": "bla-600bcdte070-bc70-method-lecture-5b.txt",
+      "rel_path": "corpus/lectures/bla-600bcdte070-bc70-method-lecture-5b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "600BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/600bcdte070/",
+      "raw_sha256": "8b378b022f7521be589c9136340b7d52844231bf386b1903626b7156cbb2aac5",
+      "title": "1970 BC Institute on Method in Theology — Lecture 5, Part 2",
+      "edition": "Bernard Lonergan Archive transcription (600BCDTE070, June 18, 1970)",
+      "sha256": "64f4b825584f650c72f600c697d5415119ed8e736aabdb0d2068aaec42b1acf3",
+      "total_lines": 245,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 245
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1970 BC Institute on Method in Theology — Lecture 5, Part 2",
+          "raw_heading": "The second phase selects in the light of conversion – religious, moral, and intellectual – it",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 245
+        }
+      ]
+    },
+    {
+      "book_id": "bla-601bcdte070-bc70-method-lecture-6a",
+      "filename": "bla-601bcdte070-bc70-method-lecture-6a.txt",
+      "rel_path": "corpus/lectures/bla-601bcdte070-bc70-method-lecture-6a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "601BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/601bcdte070/",
+      "raw_sha256": "4b91a81ad02a33c94c455655e06a03aef7bff67aec7edbdc1563c9c99dcb274c",
+      "title": "1970 BC Institute on Method in Theology — Lecture 6, Part 1",
+      "edition": "Bernard Lonergan Archive transcription (601BCDTE070, June 21, 1970)",
+      "sha256": "f11063214c105ebe9ad11d7521b6a4d433995255c498563d655dd348d5fa50ff",
+      "total_lines": 505,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 505
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "6 Interpretation",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 135
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Basic Exegetical Operations",
+          "raw_heading": "1 Basic Exegetical Operations",
+          "level": 1,
+          "parent": null,
+          "start_line": 136,
+          "end_line": 156
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Understanding the Object",
+          "raw_heading": "2 Understanding the Object",
+          "level": 1,
+          "parent": null,
+          "start_line": 157,
+          "end_line": 229
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Understanding the Words",
+          "raw_heading": "3 Understanding the Words",
+          "level": 1,
+          "parent": null,
+          "start_line": 230,
+          "end_line": 286
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. Understanding the Author",
+          "raw_heading": "4 Understanding the Author",
+          "level": 1,
+          "parent": null,
+          "start_line": 287,
+          "end_line": 321
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. Understanding Oneself",
+          "raw_heading": "5 Understanding Oneself",
+          "level": 1,
+          "parent": null,
+          "start_line": 322,
+          "end_line": 361
+        },
+        {
+          "id": "sec-06",
+          "zone": "body",
+          "kind": "section",
+          "number": "6",
+          "title": "6. Judging the Correctness of One’s Interpretation",
+          "raw_heading": "6 Judging the Correctness of One’s Interpretation",
+          "level": 1,
+          "parent": null,
+          "start_line": 362,
+          "end_line": 430
+        },
+        {
+          "id": "sec-07",
+          "zone": "body",
+          "kind": "section",
+          "number": "7",
+          "title": "7. A Clarification",
+          "raw_heading": "7 A Clarification",
+          "level": 1,
+          "parent": null,
+          "start_line": 431,
+          "end_line": 505
+        }
+      ]
+    },
+    {
+      "book_id": "bla-602bcdte070-bc70-method-lecture-6b",
+      "filename": "bla-602bcdte070-bc70-method-lecture-6b.txt",
+      "rel_path": "corpus/lectures/bla-602bcdte070-bc70-method-lecture-6b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "602BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/602bcdte070/",
+      "raw_sha256": "fe0beb5afd56b307e52724f6d454058e5d4bd27a73a00b54ef737998e2f8f5ef",
+      "title": "1970 BC Institute on Method in Theology — Lecture 6, Part 2",
+      "edition": "Bernard Lonergan Archive transcription (602BCDTE070, June 21, 1970)",
+      "sha256": "25c4fb6902561feeceaad4cbd4a46e1dcb5d12dca7f8a8cdab5b3c18dbf0c06d",
+      "total_lines": 391,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 391
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1970 BC Institute on Method in Theology — Lecture 6, Part 2",
+          "raw_heading": "8 Stating the Meaning of the Text",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 391
+        }
+      ]
+    },
+    {
+      "book_id": "bla-603bcdte070-bc70-method-lecture-7",
+      "filename": "bla-603bcdte070-bc70-method-lecture-7.txt",
+      "rel_path": "corpus/lectures/bla-603bcdte070-bc70-method-lecture-7.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "603BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/603bcdte070/",
+      "raw_sha256": "6f4556a8f058d789880a789ab0a37ec348c610c1037a38bc3b6da996a89a4f50",
+      "title": "1970 BC Institute on Method in Theology — Lecture 7",
+      "edition": "Bernard Lonergan Archive transcription (603BCDTE070, June 22, 1970)",
+      "sha256": "583013a6056b428500007edae60c75e47bb521b56e317aca1e8b238aab8cd7e3",
+      "total_lines": 743,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 743
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "7 History",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 50
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Nature and History",
+          "raw_heading": "1 Nature and History",
+          "level": 1,
+          "parent": null,
+          "start_line": 51,
+          "end_line": 209
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Historical Experience and Historical Knowledge",
+          "raw_heading": "2 Historical Experience and Historical Knowledge",
+          "level": 1,
+          "parent": null,
+          "start_line": 210,
+          "end_line": 322
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Critical History",
+          "raw_heading": "3 Critical History",
+          "level": 1,
+          "parent": null,
+          "start_line": 323,
+          "end_line": 743
+        }
+      ]
+    },
+    {
+      "book_id": "bla-604bcdte070-bc70-method-lecture-8a",
+      "filename": "bla-604bcdte070-bc70-method-lecture-8a.txt",
+      "rel_path": "corpus/lectures/bla-604bcdte070-bc70-method-lecture-8a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "604BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/604bcdte070/",
+      "raw_sha256": "afe054d30a80827b0c7b2e85ce76847a6ee6fc1ea3f67d286999306ea5c9529b",
+      "title": "1970 BC Institute on Method in Theology — Lecture 8, Part 1",
+      "edition": "Bernard Lonergan Archive transcription (604BCDTE070, June 23, 1970)",
+      "sha256": "07e6002dcd76b5af265531285c6374fcddcaab8d034d08b6dd0f43d765b0c908",
+      "total_lines": 566,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 566
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "8 From History towards Dialectic",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 51
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Three Handbooks",
+          "raw_heading": "1 Three Handbooks",
+          "level": 1,
+          "parent": null,
+          "start_line": 52,
+          "end_line": 166
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Data and Facts",
+          "raw_heading": "2 Data and Facts",
+          "level": 1,
+          "parent": null,
+          "start_line": 167,
+          "end_line": 220
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Three Historians",
+          "raw_heading": "3 Three Historians",
+          "level": 1,
+          "parent": null,
+          "start_line": 221,
+          "end_line": 397
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. Verstehen",
+          "raw_heading": "4 Verstehen",
+          "level": 1,
+          "parent": null,
+          "start_line": 398,
+          "end_line": 566
+        }
+      ]
+    },
+    {
+      "book_id": "bla-605bcdte070-bc70-method-lecture-8b",
+      "filename": "bla-605bcdte070-bc70-method-lecture-8b.txt",
+      "rel_path": "corpus/lectures/bla-605bcdte070-bc70-method-lecture-8b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "605BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/605bcdte070/",
+      "raw_sha256": "1f578045d2d2df293c0ce07ef95dc8d4d06e23bdb1afcaaee66717ab91d2d481",
+      "title": "1970 BC Institute on Method in Theology — Lecture 8, Part 2",
+      "edition": "Bernard Lonergan Archive transcription (605BCDTE070, June 23, 1970)",
+      "sha256": "c742996028e7cfbd531a01220b531949f43eea80314a517c6408b5f1251900a9",
+      "total_lines": 633,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 633
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1970 BC Institute on Method in Theology — Lecture 8, Part 2",
+          "raw_heading": "5 Perspectivism",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 633
+        }
+      ]
+    },
+    {
+      "book_id": "bla-606bcdte070-bc70-method-lecture-9a",
+      "filename": "bla-606bcdte070-bc70-method-lecture-9a.txt",
+      "rel_path": "corpus/lectures/bla-606bcdte070-bc70-method-lecture-9a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "606BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/606bcdte070/",
+      "raw_sha256": "99180b89a14667d4cd46fbd8306a1ee5bed2fa89d0fa0ce762605b5b1769f3e2",
+      "title": "1970 BC Institute on Method in Theology — Lecture 9, Part 1",
+      "edition": "Bernard Lonergan Archive transcription (606BCDTE070, June 24, 1970)",
+      "sha256": "c3cbc823b8170d8dde9b5e80a507e8e0a3d6e6a9047a5cdd96080e808c16be05",
+      "total_lines": 393,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 393
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "9 Dialectic",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 49
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Horizons",
+          "raw_heading": "1 Horizons",
+          "level": 1,
+          "parent": null,
+          "start_line": 50,
+          "end_line": 94
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Conversions and Breakdowns",
+          "raw_heading": "2 Conversions and Breakdowns",
+          "level": 1,
+          "parent": null,
+          "start_line": 95,
+          "end_line": 227
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Dialectic: The Issue",
+          "raw_heading": "3 Dialectic: The Issue",
+          "level": 1,
+          "parent": null,
+          "start_line": 228,
+          "end_line": 290
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. Dialectic: The Problem",
+          "raw_heading": "4 Dialectic: The Problem",
+          "level": 1,
+          "parent": null,
+          "start_line": 291,
+          "end_line": 323
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. Dialectic: The Structure",
+          "raw_heading": "5 Dialectic: The Structure",
+          "level": 1,
+          "parent": null,
+          "start_line": 324,
+          "end_line": 348
+        },
+        {
+          "id": "sec-06",
+          "zone": "body",
+          "kind": "section",
+          "number": "6",
+          "title": "6. Dialectic as Method",
+          "raw_heading": "6 Dialectic as Method",
+          "level": 1,
+          "parent": null,
+          "start_line": 349,
+          "end_line": 393
+        }
+      ]
+    },
+    {
+      "book_id": "bla-607bcdte070-bc70-method-lecture-9b",
+      "filename": "bla-607bcdte070-bc70-method-lecture-9b.txt",
+      "rel_path": "corpus/lectures/bla-607bcdte070-bc70-method-lecture-9b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "607BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/607bcdte070/",
+      "raw_sha256": "0b0b2e8ac533f0034a495509c1d4d64efcef397b8777ebb4b864c785757a5195",
+      "title": "1970 BC Institute on Method in Theology — Lecture 9, Part 2",
+      "edition": "Bernard Lonergan Archive transcription (607BCDTE070, June 24, 1970)",
+      "sha256": "3b3834305157e499f33d52da81959e7d8fc8c5d31ecd26795ccbf095e045546c",
+      "total_lines": 459,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 459
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1970 BC Institute on Method in Theology — Lecture 9, Part 2",
+          "raw_heading": "7 The Dialectic of Methods: Part One",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 459
+        }
+      ]
+    },
+    {
+      "book_id": "bla-609bcdte070-bc70-method-lecture-10b",
+      "filename": "bla-609bcdte070-bc70-method-lecture-10b.txt",
+      "rel_path": "corpus/lectures/bla-609bcdte070-bc70-method-lecture-10b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "609BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/609bcdte070/",
+      "raw_sha256": "52c0dad33f5f00d6c3cc6051e0d5f948051c05c7dd03fbc390dd9522588d1b04",
+      "title": "1970 BC Institute on Method in Theology — Lecture 10, Part 2",
+      "edition": "Bernard Lonergan Archive transcription (609BCDTE070, June 25, 1970)",
+      "sha256": "f0ea7323e63fc28dd522847914387d144a7764c34da7d02f0b1775b1475daa06",
+      "total_lines": 270,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 270
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1970 BC Institute on Method in Theology — Lecture 10, Part 2",
+          "raw_heading": "7 Special Theological Categories",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 270
+        }
+      ]
+    },
+    {
+      "book_id": "bla-9991adte080-lw-1982-qa-1",
+      "filename": "bla-9991adte080-lw-1982-qa-1.txt",
+      "rel_path": "corpus/lectures/bla-9991adte080-lw-1982-qa-1.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "9991ADTE080",
+      "archive_url": "https://bernardlonergan.com/archive/9991adte080/",
+      "raw_sha256": "e7bc5279f48a7ce333947deef3a1a266fdc3638b837954b2234865b7bb80615f",
+      "title": "Lonergan Workshop 1982 Q&A Session 1",
+      "edition": "Bernard Lonergan Archive transcription (9991ADTE080, June 14, 1982)",
+      "sha256": "b2e0cc86a6c2698385b2f8d84eeaf53de0ab65a7b4ceabf9d726f1e60d4ea12c",
+      "total_lines": 226,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 226
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1982 Q&A Session 1",
+          "raw_heading": "Question: In the epilogue of Insight you allude to a ‘far larger work,’ which would be the",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 226
+        }
+      ]
+    },
+    {
+      "book_id": "bla-9991bdte080-lw-1982-qa-2",
+      "filename": "bla-9991bdte080-lw-1982-qa-2.txt",
+      "rel_path": "corpus/lectures/bla-9991bdte080-lw-1982-qa-2.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "9991BDTE080",
+      "archive_url": "https://bernardlonergan.com/archive/9991bdte080/",
+      "raw_sha256": "5ec8c65b7c5632187d585514ce39b300c4c3986c74afdb1ee4f5736c708c9bae",
+      "title": "Lonergan Workshop 1982 Q&A Session 2",
+      "edition": "Bernard Lonergan Archive transcription (9991BDTE080, June 15, 1982)",
+      "sha256": "593b75fda279feb3e1d77bd3a386f484f5a93321f9bf999264ac980de7b3e065",
+      "total_lines": 146,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 146
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1982 Q&A Session 2",
+          "raw_heading": "Question: It has been said that Method in Theology leads to the end of metaphysics, or at least",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 146
+        }
+      ]
+    },
+    {
+      "book_id": "bla-9993adte080-lw-1982-qa-3",
+      "filename": "bla-9993adte080-lw-1982-qa-3.txt",
+      "rel_path": "corpus/lectures/bla-9993adte080-lw-1982-qa-3.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "9993ADTE080",
+      "archive_url": "https://bernardlonergan.com/archive/9993adte080/",
+      "raw_sha256": "daeebd27b73a69dcf9330a81304c30d3a6b699a52d469ab68e6af94becf3ef75",
+      "title": "Lonergan Workshop 1982 Q&A Session 3",
+      "edition": "Bernard Lonergan Archive transcription (9993ADTE080, June 16, 1982)",
+      "sha256": "f6e3387db6940adcc54bb03e6c87abc74e8ad929eeab7da972567ce25260a9b5",
+      "total_lines": 258,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 258
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1982 Q&A Session 3",
+          "raw_heading": "Question: In your lecture last night, you mentioned that Aristotle’s Posterior Analytics was an",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 258
+        }
+      ]
+    },
+    {
+      "book_id": "bla-9993bdte080-lw-1982-qa-4",
+      "filename": "bla-9993bdte080-lw-1982-qa-4.txt",
+      "rel_path": "corpus/lectures/bla-9993bdte080-lw-1982-qa-4.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "9993BDTE080",
+      "archive_url": "https://bernardlonergan.com/archive/9993bdte080/",
+      "raw_sha256": "e283e85395463eb67bbd92505b75248aeda1329c762c25ed815170c573b9a49a",
+      "title": "Lonergan Workshop 1982 Q&A Session 4",
+      "edition": "Bernard Lonergan Archive transcription (9993BDTE080, June 17, 1982)",
+      "sha256": "75b6fa8cb68c26e817c4e4b9f296c2cbf7893ab2f353b90e90e3c316f7f9e169",
+      "total_lines": 195,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 195
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Lonergan Workshop 1982 Q&A Session 4",
+          "raw_heading": "Question: Would you speak of the relations between the patterns of experience (generically) and",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 195
+        }
+      ]
+    },
+    {
+      "book_id": "bla-96000dte070-response-to-william-dych",
+      "filename": "bla-96000dte070-response-to-william-dych.txt",
+      "rel_path": "corpus/lectures/bla-96000dte070-response-to-william-dych.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "96000DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/96000dte070/",
+      "raw_sha256": "d6851d151163db741b367d07d91b1765ab1ae97ee3f7e6e4984f8c38f5051e3c",
+      "title": "Response to William Dych",
+      "edition": "Bernard Lonergan Archive transcription (96000DTE070, March 29, 1979)",
+      "sha256": "8fbe0412055566d87d5a40b94592d98ea8fb6171e7e7a720a6365bf7da6dcfd4",
+      "total_lines": 164,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 164
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Response to William Dych",
+          "raw_heading": "My title is ‘Karl Rahner’s Method in Theology.’ It’s only partly on that. I end up with my",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 164
+        }
+      ]
+    },
+    {
+      "book_id": "bla-47501dte070-interview-with-william-ryan",
+      "filename": "bla-47501dte070-interview-with-william-ryan.txt",
+      "rel_path": "corpus/lectures/bla-47501dte070-interview-with-william-ryan.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "47501DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/47501dte070/",
+      "raw_sha256": "492a5d00811ff852f2b3224a8aee790e8e440aab283ff0a49d17138b322e33b4",
+      "title": "Interview with William Ryan",
+      "edition": "Bernard Lonergan Archive transcription (47501DTE070)",
+      "sha256": "5d4a44de9a41fd87b8a1bad9e6da9b0217783529d7d65732e4b883de5ea061e2",
+      "total_lines": 482,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 30
+        },
+        {
+          "name": "body",
+          "start_line": 31,
+          "end_line": 482
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Interview with William Ryan",
+          "raw_heading": "Ryan’s prepared question (read by Lonergan): Do you consider E. Mackinnon‘s three articles",
+          "level": 1,
+          "parent": null,
+          "start_line": 31,
+          "end_line": 482
+        }
+      ]
+    },
+    {
+      "book_id": "bla-8630adte060-history-notes",
+      "filename": "bla-8630adte060-history-notes.txt",
+      "rel_path": "corpus/notes/bla-8630adte060-history-notes.txt",
+      "collection": "notes",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "8630ADTE060",
+      "archive_url": "https://bernardlonergan.com/archive/8630adte060/",
+      "raw_sha256": "2ed9e1e94795808f632b7c8951456ae87d876548ad40edcf25294b23cb517c44",
+      "title": "History (Georgetown Institute Notes)",
+      "edition": "Bernard Lonergan Archive transcription (8630ADTE060, 1960s)",
+      "sha256": "1f7fd0d2bc6c356f670d54a0f8ed2ba1852af7020c0d0b1a6939f7df9fbd63be",
+      "total_lines": 778,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 21
+        },
+        {
+          "name": "body",
+          "start_line": 22,
+          "end_line": 778
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "History (Georgetown Institute Notes)",
+          "raw_heading": "1 - Distinguish (1) the history that is written about and (2) the history that is",
+          "level": 1,
+          "parent": null,
+          "start_line": 22,
+          "end_line": 778
+        }
+      ]
+    },
+    {
+      "book_id": "bla-608bcdte070-bc70-method-lecture-10a",
+      "filename": "bla-608bcdte070-bc70-method-lecture-10a.txt",
+      "rel_path": "corpus/lectures/bla-608bcdte070-bc70-method-lecture-10a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "608BCDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/608bcdte070/",
+      "raw_sha256": "938a9c37e585e3f5cfcd7bbf2cc1156e8184a97b5ba6c818669e2c018989d8f9",
+      "title": "1970 BC Institute on Method in Theology — Lecture 10, Part 1",
+      "edition": "Bernard Lonergan Archive transcription (608BCDTE070, June 25, 1970)",
+      "sha256": "584fdb5d65ca1b06f9af1209e85535e7f38fdf516556e730b22ec2378ff852d2",
+      "total_lines": 378,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 378
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "10 Foundations",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 37
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Foundational Reality",
+          "raw_heading": "1 Foundational Reality",
+          "level": 1,
+          "parent": null,
+          "start_line": 38,
+          "end_line": 91
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. The Sufficiency of the Foundational Reality",
+          "raw_heading": "2 The Sufficiency of the Foundational Reality",
+          "level": 1,
+          "parent": null,
+          "start_line": 92,
+          "end_line": 126
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Pluralism in Expression",
+          "raw_heading": "3 Pluralism in Expression",
+          "level": 1,
+          "parent": null,
+          "start_line": 127,
+          "end_line": 176
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. Pluralism in Theology",
+          "raw_heading": "4 Pluralism in Theology",
+          "level": 1,
+          "parent": null,
+          "start_line": 177,
+          "end_line": 235
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. Categories",
+          "raw_heading": "5 Categories",
+          "level": 1,
+          "parent": null,
+          "start_line": 236,
+          "end_line": 299
+        },
+        {
+          "id": "sec-06",
+          "zone": "body",
+          "kind": "section",
+          "number": "6",
+          "title": "6. General Theological Categories",
+          "raw_heading": "6 General Theological Categories",
+          "level": 1,
+          "parent": null,
+          "start_line": 300,
+          "end_line": 378
+        }
+      ]
     }
   ]
 }

@@ -178,42 +178,52 @@ class CorpusStructureTests(unittest.TestCase):
         reg_ids = {w["book_id"] for w in registry["works"]}
         self.assertNotIn("bla-23640dte070-insight-revisited", reg_ids)
 
-    def test_wave1_manifest_hygiene_and_promotion_boundary(self) -> None:
-        self.assertTrue(WAVE1_MANIFEST_PATH.is_file(), f"Missing {WAVE1_MANIFEST_PATH}")
-        manifest_text = WAVE1_MANIFEST_PATH.read_text(encoding="utf-8")
-        # Public-repo copyright hygiene: zero copied Robert M. Doran 2017 description notices
-        self.assertNotIn("Copyright 2017 by Robert M. Doran", manifest_text)
+    def test_wave_manifests_hygiene_and_promotion_boundary(self) -> None:
+        wave_paths = sorted((REPO_ROOT / "corpus" / "manifests").glob("wave-*.json"))
+        self.assertGreaterEqual(len(wave_paths), 2, "Expected wave-1.json and wave-2.json manifests")
 
-        manifest = json.loads(manifest_text)
-        items = manifest["items"]
-        self.assertEqual(len(items), 24)
+        latest_by_id: dict[str, dict] = {}
+        for wave_path in wave_paths:
+            manifest_text = wave_path.read_text(encoding="utf-8")
+            # Public-repo copyright hygiene: zero copied Robert M. Doran 2017 description notices
+            self.assertNotIn("Copyright 2017 by Robert M. Doran", manifest_text, f"Doran notice leaked in {wave_path.name}")
+
+            manifest = json.loads(manifest_text)
+            items = manifest["items"]
+            self.assertGreater(len(items), 0, f"Empty manifest {wave_path.name}")
+            for item in items:
+                status = item["ingest_status"]
+                if status == "promoted":
+                    self.assertEqual(item["gate_verdict"], "PASS_TIER1A")
+                    self.assertIsNotNone(item["rel_path"])
+                    self.assertIsNotNone(item["text_sha256"])
+                else:
+                    self.assertIn(status, ("held_for_review", "rejected"))
+                    self.assertNotEqual(item["gate_verdict"], "PASS_TIER1A")
+                    self.assertIsNone(item["rel_path"])
+                    self.assertIsNone(item["text_sha256"])
+                latest_by_id[item["corpus_id"]] = item
 
         registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
         reg_by_id = {w["book_id"]: w for w in registry["works"]}
 
         promoted_count = 0
         non_promoted_count = 0
-        for item in items:
-            cid = item["corpus_id"]
+        for cid, item in latest_by_id.items():
             status = item["ingest_status"]
             if status == "promoted":
                 promoted_count += 1
-                self.assertEqual(item["gate_verdict"], "PASS_TIER1A")
-                self.assertIn(cid, reg_by_id, f"Promoted Wave 1 item {cid} missing from indexed_works.json")
-                self.assertIn(cid, self.books_by_id, f"Promoted Wave 1 item {cid} missing from structure.json")
+                self.assertIn(cid, reg_by_id, f"Promoted item {cid} missing from indexed_works.json")
+                self.assertIn(cid, self.books_by_id, f"Promoted item {cid} missing from structure.json")
                 self.assertEqual(self.books_by_id[cid]["sha256"], item["text_sha256"])
             else:
                 non_promoted_count += 1
-                self.assertIn(status, ("held_for_review", "rejected"))
-                self.assertNotEqual(item["gate_verdict"], "PASS_TIER1A")
-                self.assertIsNone(item["rel_path"])
-                self.assertIsNone(item["text_sha256"])
-                self.assertNotIn(cid, reg_by_id, f"Non-promoted Wave 1 item {cid} leaked into indexed_works.json")
-                self.assertNotIn(cid, self.books_by_id, f"Non-promoted Wave 1 item {cid} leaked into structure.json")
+                self.assertNotIn(cid, reg_by_id, f"Non-promoted item {cid} leaked into indexed_works.json")
+                self.assertNotIn(cid, self.books_by_id, f"Non-promoted item {cid} leaked into structure.json")
                 for folder in ("essays", "lectures", "notes"):
                     self.assertFalse(
                         (REPO_ROOT / "corpus" / folder / f"{cid}.txt").exists(),
-                        f"Non-promoted Wave 1 item {cid} leaked into corpus/{folder}/",
+                        f"Non-promoted item {cid} leaked into corpus/{folder}/",
                     )
 
         self.assertGreater(promoted_count, 0)
@@ -697,8 +707,65 @@ class ArchiveIngestQualityGateTests(unittest.TestCase):
         m_bad = ingest_archive.compute_text_quality_metrics(garbled, page_count=1)
         self.assertEqual(m_bad["artifact_breakdown"]["degree_after_alpha"], 1)
         self.assertEqual(m_bad["artifact_breakdown"]["bad_list_prefix"], 2)
+        self.assertEqual(m_bad["artifact_breakdown"]["num10_prefix"], 0)
         self.assertEqual(m_bad["artifact_breakdown"]["replacement_char"], 1)
         self.assertEqual(m_bad["artifact_hits"], 4)
+
+    def test_num10_heading_born_digital_passes_while_omnipage_penalized(self) -> None:
+        # Born-digital chapter heading "10 Foundations" must pass PASS_TIER1A on a Word PDF
+        # while still counting toward OCR artifacts on an OmniPage scan.
+        sample_page = (
+            "10 Foundations\n"
+            + (
+                "We come to our fifth functional specialty, foundations, distinguishing "
+                "mediating and mediated theology in concrete historical method. "
+            )
+            * 12
+        )
+        tm = ingest_archive.compute_text_quality_metrics(sample_page, page_count=1)
+        self.assertEqual(tm["artifact_hits"], 0)
+        self.assertEqual(tm["artifact_breakdown"]["num10_prefix"], 1)
+
+        born_digital = {
+            **tm,
+            "creator": "Microsoft Word - 608BCDTE070",
+            "producer": "ScanSoft PDF Create! 4",
+            "pages": 13,
+            "total_fonts": 3,
+            "embedded_fonts": 0,
+            "truetype_or_cid_fonts": 3,
+            "embedded_tt_or_cid_fonts": 0,
+            "unembedded_type1_fonts": 0,
+        }
+        res_bd = ingest_archive.classify_pdf_metrics(born_digital)
+        self.assertEqual(res_bd["verdict"], "PASS_TIER1A")
+
+        # OmniPage scan with 1 num10_prefix hit across 13 pages -> REVIEW_TIER2A (artifact counted)
+        omnipage_review = {
+            **born_digital,
+            "creator": "",
+            "producer": "ScanSoft OmniPage 16",
+            "truetype_or_cid_fonts": 0,
+            "unembedded_type1_fonts": 3,
+        }
+        res_omni_review = ingest_archive.classify_pdf_metrics(omnipage_review)
+        self.assertEqual(res_omni_review["verdict"], "REVIEW_TIER2A")
+        self.assertTrue(
+            any("1 OCR/control artifact" in r for r in res_omni_review["reasons"]),
+            res_omni_review["reasons"],
+        )
+
+        # OmniPage scan with high num10_prefix density (1 hit on 2 pages = 0.5/page) -> REOCR_TIER2B
+        omnipage_reocr = {
+            **omnipage_review,
+            "pages": 2,
+        }
+        res_omni_reocr = ingest_archive.classify_pdf_metrics(omnipage_reocr)
+        self.assertEqual(res_omni_reocr["verdict"], "REOCR_TIER2B")
+        self.assertTrue(
+            any("artifact density" in r for r in res_omni_reocr["reasons"]),
+            res_omni_reocr["reasons"],
+        )
 
     def test_probe_inline_transcription_pass_short_and_collation_rejection(self) -> None:
         clean_html = "<p>" + ("Economic laws govern production and exchange in human society. " * 15) + "</p>"
@@ -788,6 +855,128 @@ class ArchiveIngestQualityGateTests(unittest.TestCase):
         raw = f"1\n\n{margin_nums}\n\nLonergan Workshop 1975\nQuestion: Hello?\x0c2\n\n{margin_nums}\n\nLonergan: Answer.\x0c"
         cleaned = ingest_archive.clean_pdf_extracted_text(raw)
         self.assertEqual(cleaned, "Lonergan Workshop 1975\nQuestion: Hello?\n\nLonergan: Answer.")
+
+    def test_unicode_diacritic_tokenization_and_mixed_case_garble(self) -> None:
+        # Title-case German/French scholarly terms with diacritics must stay intact (not split
+        # into fake ASCII fragments like "ttingen", "nchen", "rung") while lowercase diacritics
+        # tokenize intact and mid-word mixed-case OCR garble still counts as OOV.
+        text = (
+            "Scholars in Göttingen, München, and Tübingen studied the Aufklärung and "
+            "Säkularisierung alongside the problématique of human understanding. "
+            "Meanwhile OCR garble like DesamtaaLlangli must still be flagged."
+        )
+        m = ingest_archive.compute_text_quality_metrics(text, page_count=1)
+        sample_low = {w.lower() for w in m["sample_oov"]}
+        for fake_fragment in ("ttingen", "nchen", "bingen", "rung", "matique"):
+            self.assertNotIn(fake_fragment, sample_low)
+        self.assertIn("problématique", sample_low)
+        self.assertIn("DesamtaaLlangli", m["sample_oov"])
+        self.assertGreater(m["multilingual_oov_share"], 0.0)
+
+    def test_multilingual_born_digital_gate_vs_omnipage_and_tounicode_gibberish(self) -> None:
+        # Build a realistic 5-page document: 4 clean English pages + 1 German/French/Latin quotation page
+        en_page = (
+            "Human understanding develops through attentive experience, intelligent inquiry, "
+            "reasonable judgment, and responsible decision in concrete historical communities. "
+        ) * 10
+        de_page = (
+            "Die Geschichte und das menschliche Verstehen sind nicht nur eine Frage der "
+            "Methode, sondern auch eine Frage von Sinn und Wahrheit für alle Menschen durch "
+            "die Zeit. La problématique historique est dans le monde pour les chercheurs avec "
+            "des sources anciennes, quae autem neque propter igitur etiam aliud. "
+        ) * 4
+        multi_raw = f"{en_page}\x0c{en_page}\x0c{en_page}\x0c{en_page}\x0c{de_page}\x0c"
+        tm = ingest_archive.compute_text_quality_metrics(multi_raw, page_count=5)
+        self.assertGreater(tm["oov_rate"], 0.06)
+        self.assertLessEqual(tm["oov_rate"], 0.20)
+        self.assertLess(tm["median_page_oov_rate"], 0.03)
+        self.assertGreaterEqual(tm["multilingual_oov_share"], 0.15)
+
+        # 1. Born-digital Word PDF with TrueType/CID fonts & 0 artifacts -> PASS_TIER1A
+        born_digital_metrics = {
+            "creator": "Microsoft Word - 86300DTE060.doc",
+            "producer": "ScanSoft PDF Create! 6",
+            "pages": 5,
+            "total_fonts": 3,
+            "embedded_fonts": 1,
+            "truetype_or_cid_fonts": 3,
+            "embedded_tt_or_cid_fonts": 1,
+            "unembedded_type1_fonts": 0,
+            **tm,
+        }
+        res_pass = ingest_archive.classify_pdf_metrics(born_digital_metrics)
+        self.assertEqual(res_pass["verdict"], "PASS_TIER1A")
+        self.assertIn("multilingual", res_pass["reasons"][0].lower())
+
+        # 2. OmniPage scan with IDENTICAL multilingual words -> STILL strictly REOCR_TIER2B
+        omnipage_metrics = {
+            **born_digital_metrics,
+            "creator": "",
+            "producer": "ScanSoft OmniPage 16",
+            "embedded_fonts": 0,
+            "truetype_or_cid_fonts": 0,
+            "embedded_tt_or_cid_fonts": 0,
+            "unembedded_type1_fonts": 3,
+        }
+        res_omni = ingest_archive.classify_pdf_metrics(omnipage_metrics)
+        self.assertEqual(res_omni["verdict"], "REOCR_TIER2B")
+
+        # 3a. Born-digital PDF with ToUnicode gibberish (high median page OOV) -> REOCR_TIER2B
+        gibberish_high_median = {
+            **born_digital_metrics,
+            "oov_rate": 0.14,
+            "median_page_oov_rate": 0.12,
+            "multilingual_oov_share": 0.25,
+        }
+        res_gib1 = ingest_archive.classify_pdf_metrics(gibberish_high_median)
+        self.assertEqual(res_gib1["verdict"], "REOCR_TIER2B")
+
+        # 3b. Born-digital PDF with ToUnicode gibberish (low multilingual OOV share) -> REOCR_TIER2B
+        gibberish_low_multi = {
+            **born_digital_metrics,
+            "oov_rate": 0.14,
+            "median_page_oov_rate": 0.01,
+            "multilingual_oov_share": 0.04,
+        }
+        res_gib2 = ingest_archive.classify_pdf_metrics(gibberish_low_multi)
+        self.assertEqual(res_gib2["verdict"], "REOCR_TIER2B")
+
+    def test_split_editorial_header_wave2_patterns(self) -> None:
+        # 1. Bracketed archival note immediately following "Transcribed by R. Doran" (8630ADTE060)
+        sample_863 = (
+            "86300DTE060\n"
+            "History\n"
+            "Transcribed by R. Doran\n"
+            "[19 pp. Further notes on history. First page had ‘History’ as title. Handwritten on\n"
+            "first page is ‘See previous pages,’ referring to 860, 861, and 862.]\n"
+            "1 - Distinguish (1) the history that is written about and (2) the history that is\n"
+            "written."
+        )
+        ed_863, body_863 = ingest_archive.split_editorial_header(sample_863, "pdf")
+        self.assertEqual(len(ed_863), 5)
+        self.assertTrue(ed_863[-1].endswith("862.]"))
+        self.assertTrue(body_863[0].startswith("1 - Distinguish"))
+
+        # 2. BC70 archive SKU + session code banner (591BCDTE070)
+        sample_bc70 = (
+            "591BCDTE070\n"
+            "BC70-1A Method1\n"
+            "It is of course a pleasure for me to be here with you."
+        )
+        ed_bc70, body_bc70 = ingest_archive.split_editorial_header(sample_bc70, "pdf")
+        self.assertEqual(ed_bc70, ["591BCDTE070", "BC70-1A Method1"])
+        self.assertEqual(body_bc70, ["It is of course a pleasure for me to be here with you."])
+
+        # 3. William Ryan interview header stopping before "Ryan’s prepared question (read by Lonergan):"
+        sample_ryan = (
+            "Interview with Bernard Lonergan by William Ryan, S.J.\n\n"
+            "(Editorial note by H. Daniel Monsour ending in brackets.)\n"
+            "Ryan’s prepared question (read by Lonergan): Do you consider E. Mackinnon's articles accurate?\n"
+            "Lonergan: Well, I didn't read all of them."
+        )
+        ed_ryan, body_ryan = ingest_archive.split_editorial_header(sample_ryan, "pdf")
+        self.assertEqual(ed_ryan[-1], "(Editorial note by H. Daniel Monsour ending in brackets.)")
+        self.assertTrue(body_ryan[0].startswith("Ryan’s prepared question (read by Lonergan):"))
 
 
 class WorkspaceIntegrityTests(unittest.TestCase):
