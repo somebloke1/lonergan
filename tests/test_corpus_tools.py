@@ -978,6 +978,148 @@ class ArchiveIngestQualityGateTests(unittest.TestCase):
         self.assertEqual(ed_ryan[-1], "(Editorial note by H. Daniel Monsour ending in brackets.)")
         self.assertTrue(body_ryan[0].startswith("Ryan’s prepared question (read by Lonergan):"))
 
+    def test_split_editorial_header_wave3_regis69_patterns(self) -> None:
+        # 1. Parenthesized SKU + Regis69 session code on one line (51500DTE060)
+        sample_515 = (
+            "(51500DTE060) Regis69 1A1\n"
+            "We begin with a diagnosis of the signs of the times."
+        )
+        ed_515, body_515 = ingest_archive.split_editorial_header(sample_515, "pdf")
+        self.assertEqual(ed_515, ["(51500DTE060) Regis69 1A1"])
+        self.assertEqual(body_515, ["We begin with a diagnosis of the signs of the times."])
+
+        # 2. Regis 69 session code before parenthesized SKU (51700DTE060)
+        sample_517 = (
+            "Regis 69 2A1 (51700DTE060)\n"
+            "The topic today is functional specialties."
+        )
+        ed_517, body_517 = ingest_archive.split_editorial_header(sample_517, "pdf")
+        self.assertEqual(ed_517, ["Regis 69 2A1 (51700DTE060)"])
+        self.assertEqual(body_517, ["The topic today is functional specialties."])
+
+        # 3. Two-line SKU + Regis69 header separated by blank line (52600DTE060 / 53200DTE060)
+        sample_532 = (
+            "53200DTE060\n\n"
+            "Regis69 101\n\n"
+            "As written, this was chapter 3, but it has been transposed elsewhere."
+        )
+        ed_532, body_532 = ingest_archive.split_editorial_header(sample_532, "pdf")
+        self.assertEqual(ed_532, ["53200DTE060", "", "Regis69 101"])
+        self.assertEqual(
+            body_532, ["As written, this was chapter 3, but it has been transposed elsewhere."]
+        )
+
+        # 4. Plain SKU + Regis 69 session code (53100DTE060)
+        sample_531 = (
+            "53100DTE060 Regis 69 91\n"
+            "While dialectic and foundations differ in phase."
+        )
+        ed_531, body_531 = ingest_archive.split_editorial_header(sample_531, "pdf")
+        self.assertEqual(ed_531, ["53100DTE060 Regis 69 91"])
+        self.assertEqual(body_531, ["While dialectic and foundations differ in phase."])
+
+    def test_trailing_blank_word_pages_pass_born_digital_but_fail_omnipage_or_interior(self) -> None:
+        clean_page = (
+            "Human understanding advances through attentive experience, intelligent inquiry, "
+            "reasonable judgment, and responsible decision in concrete historical communities. "
+        ) * 14
+
+        # 11 clean pages + 2 trailing 0-char blank pages (13 total -> empty_page_ratio = 2/13 = 0.1538)
+        trailing_raw = "\x0c".join([clean_page] * 11 + ["", ""]) + "\x0c"
+        tm_trailing = ingest_archive.compute_text_quality_metrics(trailing_raw, page_count=13)
+        self.assertEqual(tm_trailing["empty_pages"], 2)
+        self.assertAlmostEqual(tm_trailing["empty_page_ratio"], 2 / 13, places=4)
+        self.assertEqual(tm_trailing["trailing_blank_pages"], 2)
+        self.assertEqual(tm_trailing["interior_empty_pages"], 0)
+        self.assertEqual(tm_trailing["interior_empty_page_ratio"], 0.0)
+
+        born_digital_trailing = {
+            **tm_trailing,
+            "creator": "Microsoft Word - 533R0DTE060",
+            "producer": "ScanSoft PDF Create! 4",
+            "total_fonts": 3,
+            "embedded_fonts": 0,
+            "truetype_or_cid_fonts": 3,
+            "embedded_tt_or_cid_fonts": 0,
+            "unembedded_type1_fonts": 0,
+        }
+        res_bd = ingest_archive.classify_pdf_metrics(born_digital_trailing)
+        self.assertEqual(res_bd["verdict"], "PASS_TIER1A")
+
+        # Identical metrics on an OmniPage scan -> STILL REOCR_TIER2B
+        omnipage_trailing = {
+            **born_digital_trailing,
+            "creator": "",
+            "producer": "ScanSoft OmniPage 16",
+            "truetype_or_cid_fonts": 0,
+            "unembedded_type1_fonts": 3,
+        }
+        res_omni = ingest_archive.classify_pdf_metrics(omnipage_trailing)
+        self.assertEqual(res_omni["verdict"], "REOCR_TIER2B")
+        self.assertTrue(any("Empty-page ratio" in r for r in res_omni["reasons"]))
+
+        # Same born-digital Word PDF with 2 INTERIOR blank pages -> STILL REOCR_TIER2B
+        interior_pages = [clean_page] * 3 + [""] + [clean_page] * 4 + [""] + [clean_page] * 4
+        interior_raw = "\x0c".join(interior_pages) + "\x0c"
+        tm_interior = ingest_archive.compute_text_quality_metrics(interior_raw, page_count=13)
+        self.assertEqual(tm_interior["trailing_blank_pages"], 0)
+        self.assertEqual(tm_interior["interior_empty_pages"], 2)
+        self.assertAlmostEqual(tm_interior["interior_empty_page_ratio"], 2 / 13, places=4)
+        born_digital_interior = {
+            **born_digital_trailing,
+            **tm_interior,
+        }
+        res_interior = ingest_archive.classify_pdf_metrics(born_digital_interior)
+        self.assertEqual(res_interior["verdict"], "REOCR_TIER2B")
+        self.assertTrue(any("Empty-page ratio" in r for r in res_interior["reasons"]))
+
+    def test_split_editorial_header_wave4_method79_patterns(self) -> None:
+        # 1. Lecture 1 Part 1 banner ending with "Recording at 2958AA0E060." (2958ADTE070)
+        sample_2958a = (
+            "2958ADTE060\n"
+            "Beginning of first lecture: bibliography, introductory comments, opening of\n"
+            "Introduction. September 6, 1979. Time: 31:57. Recording at 2958AA0E060.\n"
+            "? Professor of Divinity at Cambridge in England gave four talks on BBC [on]"
+        )
+        ed_a, body_a = ingest_archive.split_editorial_header(sample_2958a, "pdf")
+        self.assertEqual(len(ed_a), 3)
+        self.assertTrue(ed_a[-1].endswith("Recording at 2958AA0E060."))
+        self.assertTrue(body_a[0].startswith("? Professor of Divinity"))
+
+        # 2. Lecture 1 Part 2 banner with (TC966_M1A) and "audio 2958BA0E070." (2958BDTE070)
+        sample_2958b = (
+            "1979 Seminar Boston College Method in Theology (TC966_M1A)\n"
+            "This is part 3 of first lecture. Change skew number to 2958BDTE070 and make\n"
+            "audio 2958BA0E070.\n"
+            "... how to make a chocolate cake always results in a chocolate cake."
+        )
+        ed_b, body_b = ingest_archive.split_editorial_header(sample_2958b, "pdf")
+        self.assertEqual(len(ed_b), 3)
+        self.assertEqual(ed_b[-1], "audio 2958BA0E070.")
+        self.assertTrue(body_b[0].startswith("... how to make a chocolate cake"))
+
+        # 3. Bracketed tape-shift banner (2962BDTE070)
+        sample_2962b = (
+            "[Tape shifts to M5A, Lonergan is back to Aristotle.]\n"
+            "He said, ‘Not in the vulgar notion of loving yourself’ in the sense of a selfish"
+        )
+        ed_62b, body_62b = ingest_archive.split_editorial_header(sample_2962b, "pdf")
+        self.assertEqual(ed_62b, ["[Tape shifts to M5A, Lonergan is back to Aristotle.]"])
+        self.assertTrue(body_62b[0].startswith("He said,"))
+
+        # 4. Parenthetical continuation speaker turn "Lonergan (continuing response from ...)" (2966BDTE070)
+        sample_2966b = (
+            "2966BDTE070\n"
+            "Continuation of Q&A from November 8, 1979\n"
+            "Lonergan (continuing response from 2966ADTE070) But he (Voegelin) looks\n"
+            "upon taking propositions seriously as a source of logomachy.\n"
+            "Question repeated: If so, will the critical realist discern positions?\n"
+            "Lonergan: Well, here there are two issues."
+        )
+        ed_66b, body_66b = ingest_archive.split_editorial_header(sample_2966b, "pdf")
+        self.assertEqual(ed_66b, ["2966BDTE070", "Continuation of Q&A from November 8, 1979"])
+        self.assertTrue(body_66b[0].startswith("Lonergan (continuing response from 2966ADTE070)"))
+
 
 class WorkspaceIntegrityTests(unittest.TestCase):
     CANONICAL_REF_RE = re.compile(

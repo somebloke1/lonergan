@@ -1103,8 +1103,23 @@ def compute_text_quality_metrics(
     page_char_counts = [sum(1 for ch in p if not ch.isspace()) for p in pages_raw]
     if effective_pages > len(page_char_counts):
         page_char_counts.extend([0] * (effective_pages - len(page_char_counts)))
-    empty_pages = sum(1 for c in page_char_counts[:effective_pages] if c < 50)
+    counts = page_char_counts[:effective_pages]
+    empty_pages = sum(1 for c in counts if c < 50)
     empty_page_ratio = (empty_pages / effective_pages) if effective_pages > 0 else 1.0
+
+    has_any_non_empty_page = effective_pages > 0 and any(c > 0 for c in counts)
+    trailing_blank_pages = 0
+    if has_any_non_empty_page:
+        for c in reversed(counts):
+            if c == 0:
+                trailing_blank_pages += 1
+            else:
+                break
+    interior_empty_pages = max(0, empty_pages - trailing_blank_pages)
+    if not has_any_non_empty_page:
+        interior_empty_page_ratio = 1.0
+    else:
+        interior_empty_page_ratio = interior_empty_pages / max(1, effective_pages - trailing_blank_pages)
 
     # Artifact counts on raw text (ignoring form feeds)
     degree_hits = len(ARTIFACT_DEGREE_ALPHA_RE.findall(raw_text))
@@ -1140,6 +1155,9 @@ def compute_text_quality_metrics(
         "non_ws_chars_per_page": round(non_ws_chars_per_page, 2),
         "empty_pages": empty_pages,
         "empty_page_ratio": round(empty_page_ratio, 4),
+        "trailing_blank_pages": trailing_blank_pages,
+        "interior_empty_pages": interior_empty_pages,
+        "interior_empty_page_ratio": round(interior_empty_page_ratio, 4),
         "evaluated_words": evaluated_words,
         "oov_words": oov_words,
         "oov_rate": round(oov_rate, 4),
@@ -1170,6 +1188,7 @@ def classify_pdf_metrics(metrics: dict[str, Any]) -> dict[str, Any]:
     unembedded_type1_fonts = int(metrics.get("unembedded_type1_fonts") or 0)
     non_ws_per_page = float(metrics.get("non_ws_chars_per_page") or 0.0)
     empty_page_ratio = float(metrics.get("empty_page_ratio") or 0.0)
+    trailing_blank_pages = int(metrics.get("trailing_blank_pages") or 0)
     oov_rate = float(metrics.get("oov_rate") or 0.0)
     median_page_oov_rate = (
         float(metrics["median_page_oov_rate"])
@@ -1185,6 +1204,18 @@ def classify_pdf_metrics(metrics: dict[str, Any]) -> dict[str, Any]:
     has_born_digital_fonts = (embedded_tt_or_cid > 0) or (
         embedded_fonts > 0 and unembedded_type1_fonts == 0
     ) or (is_born_digital and truetype_or_cid_fonts > 0 and unembedded_type1_fonts == 0)
+    use_interior_empty = (
+        is_born_digital
+        and has_born_digital_fonts
+        and non_ws_per_page >= 500.0
+        and trailing_blank_pages < pages
+        and "interior_empty_page_ratio" in metrics
+    )
+    effective_empty_page_ratio = (
+        float(metrics["interior_empty_page_ratio"])
+        if use_interior_empty
+        else empty_page_ratio
+    )
     effective_artifact_hits = (
         artifact_hits if (is_born_digital and has_born_digital_fonts) else (artifact_hits + num10_prefix_hits)
     )
@@ -1194,7 +1225,7 @@ def classify_pdf_metrics(metrics: dict[str, Any]) -> dict[str, Any]:
         and has_born_digital_fonts
         and effective_artifact_hits == 0
         and non_ws_per_page >= 500.0
-        and empty_page_ratio <= 0.10
+        and effective_empty_page_ratio <= 0.10
         and oov_rate <= 0.20
         and median_page_oov_rate < 0.03
         and multilingual_oov_share >= 0.15
@@ -1209,8 +1240,8 @@ def classify_pdf_metrics(metrics: dict[str, Any]) -> dict[str, Any]:
         reasons.append("No text fonts listed by pdffonts (likely image-only scan)")
     if non_ws_per_page < 100.0:
         reasons.append(f"Text density {non_ws_per_page:.1f} non-ws chars/page < 100")
-    if empty_page_ratio > 0.25:
-        reasons.append(f"Empty-page ratio {empty_page_ratio:.3f} > 0.25")
+    if effective_empty_page_ratio > 0.25:
+        reasons.append(f"Empty-page ratio {effective_empty_page_ratio:.3f} > 0.25")
     if reasons:
         return {"verdict": "REJECT_TIER3", "reasons": reasons, "metrics": metrics}
 
@@ -1224,8 +1255,8 @@ def classify_pdf_metrics(metrics: dict[str, Any]) -> dict[str, Any]:
         reocr_reasons.append(
             f"OmniPage/OCR artifact density ({effective_artifact_hits}/{pages} = {artifact_per_page:.2f}/page) >= 0.5"
         )
-    if empty_page_ratio > 0.15:
-        reocr_reasons.append(f"Empty-page ratio {empty_page_ratio:.3f} > 0.15")
+    if effective_empty_page_ratio > 0.15:
+        reocr_reasons.append(f"Empty-page ratio {effective_empty_page_ratio:.3f} > 0.15")
     if reocr_reasons:
         return {"verdict": "REOCR_TIER2B", "reasons": reocr_reasons, "metrics": metrics}
 
@@ -1239,8 +1270,8 @@ def classify_pdf_metrics(metrics: dict[str, Any]) -> dict[str, Any]:
         tier1a_failures.append("No embedded TrueType/CID or Word TrueType fonts found (unembedded Type 1 overlay)")
     if non_ws_per_page < 500.0:
         tier1a_failures.append(f"Text density {non_ws_per_page:.1f} non-ws chars/page < 500")
-    if empty_page_ratio > 0.10:
-        tier1a_failures.append(f"Empty-page ratio {empty_page_ratio:.3f} > 0.10")
+    if effective_empty_page_ratio > 0.10:
+        tier1a_failures.append(f"Empty-page ratio {effective_empty_page_ratio:.3f} > 0.10")
     if oov_rate >= 0.03 and not is_born_digital_multilingual_clean:
         tier1a_failures.append(f"English OOV rate {oov_rate:.4f} >= 0.03")
     if effective_artifact_hits > 0:
@@ -1540,8 +1571,12 @@ def split_editorial_header(
     # First check for explicit Q&A / speaker start (e.g., 94700DTE070, 1974–1979 LW Q&As, 99100DTE080)
     for idx, ln in enumerate(lines[:25]):
         st = ln.strip()
-        if re.match(r"^(?:Q|Questions?|Interviewer|Questioner|Lonergan)\s*[:.]\s*", st) or re.match(
-            r"^(?:Manning|Paul Manning|Ryan(?:['’]s\s+prepared\s+question[^:]*)?)\s*:", st
+        if (
+            re.match(r"^(?:Q|Questions?|Interviewer|Questioner|Lonergan)\s*[:.]\s*", st)
+            or re.match(
+                r"^(?:Manning|Paul Manning|Ryan(?:['’]s\s+prepared\s+question[^:]*)?)\s*:", st
+            )
+            or re.match(r"^Lonergan\s*\(continuing\s+response[^)]*\)", st, re.IGNORECASE)
         ):
             if idx > 0:
                 editorial = lines[:idx]
@@ -1557,7 +1592,9 @@ def split_editorial_header(
         r"^tc\s*\d+|^a\d{2,5}\b|^\d{3,5}[A-Z]?\s*[–—-]\s*|^file\s+\d+|lonergan\s+research\s+institute|"
         r"marquette\s+lonergan|bernard\s+lonergan\s+archive|copyright\s+©|©\s*\d{4}|"
         r"\b\d{3,4}\s*A&B\b|^delivered\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)|"
-        r"^\d{3,5}[A-Z0-9]{5,}(?:\s*:.*)?$|^BC\d{2}-\d+[A-Z0-9]*\b)",
+        r"^\d{3,5}[A-Z0-9]{5,}(?:\s*:.*)?$|^BC\d{2}-\d+[A-Z0-9]*\b|"
+        r"^\(\d{3,5}[A-Z0-9]{5,}\)(?:\s|$)|\bRegis\s*\d{2}(?:[\s-]+\d+[A-Z0-9]*|[\s-]+Q&A\b)|"
+        r"\b(?:recording\s+at|audio)\s+\d{3,5}[A-Z0-9]{5,}\b|\bTC\s*\d+_[A-Z0-9]+\b|^\[Tape\s+shifts\s+to\b)",
         re.IGNORECASE,
     )
     last_editorial_idx = -1

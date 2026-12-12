@@ -9739,6 +9739,1851 @@
           "end_line": 378
         }
       ]
+    },
+    {
+      "book_id": "bla-51500dte060-regis69-method-lecture-1a",
+      "filename": "bla-51500dte060-regis69-method-lecture-1a.txt",
+      "rel_path": "corpus/lectures/bla-51500dte060-regis69-method-lecture-1a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "51500DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/51500dte060/",
+      "raw_sha256": "9710f7c75033ba4dc3b6d9bca097ce530965794b89c8c4c67950ba82119e022a",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 1A",
+      "edition": "Bernard Lonergan Archive transcription (51500DTE060, July 7, 1969)",
+      "sha256": "fefef5a2b7714d947048e7396eaf4b3725d11e016df85c4e12393cbe40a5217e",
+      "total_lines": 468,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 468
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "We begin with a diagnosis of the signs of the times, in order to say something",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 146
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. A Preliminary Notion",
+          "raw_heading": "1 A Preliminary Notion",
+          "level": 1,
+          "parent": null,
+          "start_line": 147,
+          "end_line": 233
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. The Basic Pattern of Operations",
+          "raw_heading": "2 The Basic Pattern of Operations",
+          "level": 1,
+          "parent": null,
+          "start_line": 234,
+          "end_line": 468
+        }
+      ]
+    },
+    {
+      "book_id": "bla-51600dte060-regis69-method-lecture-1b",
+      "filename": "bla-51600dte060-regis69-method-lecture-1b.txt",
+      "rel_path": "corpus/lectures/bla-51600dte060-regis69-method-lecture-1b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "51600DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/51600dte060/",
+      "raw_sha256": "7c8188aaef07a8a79f3595d60fb489f11979d2b1ca6b644b38bfe6eabf608575",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 1B",
+      "edition": "Bernard Lonergan Archive transcription (51600DTE060, July 7, 1969)",
+      "sha256": "3e6940ad46d92f2a08392ce6432b22954b4b644a68a24a52ebee557e287243d5",
+      "total_lines": 673,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 673
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Lecture 1B",
+          "raw_heading": "Similarly, there are qualitative differences in the object on the different levels. The",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 673
+        }
+      ]
+    },
+    {
+      "book_id": "bla-51700dte060-regis69-method-lecture-2a",
+      "filename": "bla-51700dte060-regis69-method-lecture-2a.txt",
+      "rel_path": "corpus/lectures/bla-51700dte060-regis69-method-lecture-2a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "51700DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/51700dte060/",
+      "raw_sha256": "76d376cd2947911df8d648066cab27dcc0cb3500bb81b7a6eb2724043996cb53",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 2A",
+      "edition": "Bernard Lonergan Archive transcription (51700DTE060, July 8, 1969)",
+      "sha256": "fac9ad78eab735250e3c30c06b475b9e590d406fa8cd2657b5805a104a77cd34",
+      "total_lines": 429,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 429
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "The topic today is functional specialties. To conceive theology in terms of",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 26
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Three Types of Specialization",
+          "raw_heading": "1 Three Types of Specialization",
+          "level": 1,
+          "parent": null,
+          "start_line": 27,
+          "end_line": 100
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. An Eightfold Division",
+          "raw_heading": "2 An Eightfold Division",
+          "level": 1,
+          "parent": null,
+          "start_line": 101,
+          "end_line": 344
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Grounds of the Division",
+          "raw_heading": "3 Grounds of the Division",
+          "level": 1,
+          "parent": null,
+          "start_line": 345,
+          "end_line": 429
+        }
+      ]
+    },
+    {
+      "book_id": "bla-51800dte060-regis69-method-lecture-2b",
+      "filename": "bla-51800dte060-regis69-method-lecture-2b.txt",
+      "rel_path": "corpus/lectures/bla-51800dte060-regis69-method-lecture-2b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "51800DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/51800dte060/",
+      "raw_sha256": "a8c369178be3d5437ab81e5204dc2eb100874a47458d420aa6c433e14de256f4",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 2B",
+      "edition": "Bernard Lonergan Archive transcription (51800DTE060, July 8, 1969)",
+      "sha256": "275b995ca8fa1235cd7cc0923372326e718fcc7edb752dfb7b2f8ea8d371d859",
+      "total_lines": 790,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 790
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Lecture 2B",
+          "raw_heading": "Each phase has four specialties, according to the ends proper to these",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 790
+        }
+      ]
+    },
+    {
+      "book_id": "bla-51900dte060-regis69-method-lecture-3a",
+      "filename": "bla-51900dte060-regis69-method-lecture-3a.txt",
+      "rel_path": "corpus/lectures/bla-51900dte060-regis69-method-lecture-3a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "51900DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/51900dte060/",
+      "raw_sha256": "c8266f1c71a9ed045ac60c415eb47b08fbebedc84cadd6e625f01b7a355a0b08",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 3A",
+      "edition": "Bernard Lonergan Archive transcription (51900DTE060, July 9, 1969)",
+      "sha256": "1d8c5c246ef736e6595f4d63d55cb396f9af18d5e6e9d815e5c70a4b05ab03bd",
+      "total_lines": 485,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 485
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "Chapter 3 is on values. We have six topics: (1) the structure of the human",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 22
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. The Structure of the Human Good",
+          "raw_heading": "1 The Structure of the Human Good",
+          "level": 1,
+          "parent": null,
+          "start_line": 23,
+          "end_line": 253
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Development as Operational",
+          "raw_heading": "2 Development as Operational",
+          "level": 1,
+          "parent": null,
+          "start_line": 254,
+          "end_line": 387
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. The Development of Feelings",
+          "raw_heading": "3 The Development of Feelings",
+          "level": 1,
+          "parent": null,
+          "start_line": 388,
+          "end_line": 485
+        }
+      ]
+    },
+    {
+      "book_id": "bla-52000dte060-regis69-method-lecture-3b",
+      "filename": "bla-52000dte060-regis69-method-lecture-3b.txt",
+      "rel_path": "corpus/lectures/bla-52000dte060-regis69-method-lecture-3b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "52000DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/52000dte060/",
+      "raw_sha256": "3973f6c6c34510ab90b39a4681f1c340ba1186f99f44eeb4c78de9c99f6d25ba",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 3B",
+      "edition": "Bernard Lonergan Archive transcription (52000DTE060, July 9, 1969)",
+      "sha256": "b7c75420a93e69e20d8daf2162765ef49e17787986bf9b72c4b320d1cf4af55c",
+      "total_lines": 720,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 720
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Lecture 3B",
+          "raw_heading": "4 Progress and Decline",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 720
+        }
+      ]
+    },
+    {
+      "book_id": "bla-52100dte060-regis69-method-lecture-4a",
+      "filename": "bla-52100dte060-regis69-method-lecture-4a.txt",
+      "rel_path": "corpus/lectures/bla-52100dte060-regis69-method-lecture-4a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "52100DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/52100dte060/",
+      "raw_sha256": "7582d0fd5640d7876b5329fbfb97bbd56f654847b33047361be6592d407aacc0",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 4A",
+      "edition": "Bernard Lonergan Archive transcription (52100DTE060, July 10, 1969)",
+      "sha256": "5b03a0bb87e7cbf71de1e70aecfcf82ba4900dc459ef186f347e1e2ab679e9c8",
+      "total_lines": 525,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 525
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Lecture 4A",
+          "raw_heading": "Our topic today is meaning, and we have five main divisions: (1) carriers of",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 525
+        }
+      ]
+    },
+    {
+      "book_id": "bla-52200dte060-regis69-method-lecture-4b",
+      "filename": "bla-52200dte060-regis69-method-lecture-4b.txt",
+      "rel_path": "corpus/lectures/bla-52200dte060-regis69-method-lecture-4b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "52200DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/52200dte060/",
+      "raw_sha256": "4efa731be1bba54630fd35864c7b2dd8807e72b32a6ebedb177ac7b30a014645",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 4B",
+      "edition": "Bernard Lonergan Archive transcription (52200DTE060, July 10, 1969)",
+      "sha256": "69754717f5ba72244bd799aab74ba18ee9ce8c0d2dc9d72f2284cf3aad857256",
+      "total_lines": 1042,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 1042
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Lecture 4B",
+          "raw_heading": "2 Elements of Meaning",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 1042
+        }
+      ]
+    },
+    {
+      "book_id": "bla-52300dte060-regis69-method-lecture-5a",
+      "filename": "bla-52300dte060-regis69-method-lecture-5a.txt",
+      "rel_path": "corpus/lectures/bla-52300dte060-regis69-method-lecture-5a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "52300DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/52300dte060/",
+      "raw_sha256": "67f775390982cd23a992fad585461caa83cb8e961149f43c0d31aa45f4604884",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 5A",
+      "edition": "Bernard Lonergan Archive transcription (52300DTE060, July 11, 1969)",
+      "sha256": "7704432bf94e85882e5e57396fa1dd7ee469d79d901e222e90a877f4bbad06d4",
+      "total_lines": 626,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 626
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "5.2 The Greek Discovery of Mind",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 353
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. The Question of God",
+          "raw_heading": "1 The Question of God",
+          "level": 1,
+          "parent": null,
+          "start_line": 354,
+          "end_line": 441
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Self-Transcendence",
+          "raw_heading": "2 Self-Transcendence",
+          "level": 1,
+          "parent": null,
+          "start_line": 442,
+          "end_line": 502
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Religious Experience",
+          "raw_heading": "3 Religious Experience",
+          "level": 1,
+          "parent": null,
+          "start_line": 503,
+          "end_line": 561
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. Expressions of Religious Experience",
+          "raw_heading": "4 Expressions of Religious Experience",
+          "level": 1,
+          "parent": null,
+          "start_line": 562,
+          "end_line": 626
+        }
+      ]
+    },
+    {
+      "book_id": "bla-52400dte060-regis69-method-lecture-5b",
+      "filename": "bla-52400dte060-regis69-method-lecture-5b.txt",
+      "rel_path": "corpus/lectures/bla-52400dte060-regis69-method-lecture-5b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "52400DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/52400dte060/",
+      "raw_sha256": "481258e8f7916c939a1926cf41559f8eb7fdc8e73cbb0040a0cc71eb845a61e0",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 5B",
+      "edition": "Bernard Lonergan Archive transcription (52400DTE060, July 11, 1969)",
+      "sha256": "d87fee79c56117ca24df97c0a0c71f9c7dbc8c4ed5ef076ebe74d669cf20ada0",
+      "total_lines": 849,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 849
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Lecture 5B",
+          "raw_heading": "5 Religious Development Dialectical",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 849
+        }
+      ]
+    },
+    {
+      "book_id": "bla-52500dte060-regis69-method-lecture-6a",
+      "filename": "bla-52500dte060-regis69-method-lecture-6a.txt",
+      "rel_path": "corpus/lectures/bla-52500dte060-regis69-method-lecture-6a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "52500DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/52500dte060/",
+      "raw_sha256": "2068d44187ab243bb6633656adf68b64f357aaa499c00357114c72833487a4d3",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 6A",
+      "edition": "Bernard Lonergan Archive transcription (52500DTE060, July 14, 1969)",
+      "sha256": "99a639300d15e4a97f8e64f41a9ad401b54ee30c2e2e932a7167abe4c908aa44",
+      "total_lines": 491,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 491
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Lecture 6A",
+          "raw_heading": "We have distinguished and related eight functional specialties, namely,",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 491
+        }
+      ]
+    },
+    {
+      "book_id": "bla-52600dte060-regis69-method-lecture-6b",
+      "filename": "bla-52600dte060-regis69-method-lecture-6b.txt",
+      "rel_path": "corpus/lectures/bla-52600dte060-regis69-method-lecture-6b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "52600DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/52600dte060/",
+      "raw_sha256": "867bf6f0736aafaff5ec439596941f8c6fc9a5a2db21be39680fa4763f4f9b92",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 6B",
+      "edition": "Bernard Lonergan Archive transcription (52600DTE060, July 14, 1969)",
+      "sha256": "127eb982a0e074e10bccb1aa5dc2fbf29c124abef9b39b36bd330adfcf31c226",
+      "total_lines": 668,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 19
+        },
+        {
+          "name": "body",
+          "start_line": 20,
+          "end_line": 668
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Lecture 6B",
+          "raw_heading": "We have handled the main elements with regard to the nature of",
+          "level": 1,
+          "parent": null,
+          "start_line": 20,
+          "end_line": 668
+        }
+      ]
+    },
+    {
+      "book_id": "bla-52700dte060-regis69-method-lecture-7a",
+      "filename": "bla-52700dte060-regis69-method-lecture-7a.txt",
+      "rel_path": "corpus/lectures/bla-52700dte060-regis69-method-lecture-7a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "52700DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/52700dte060/",
+      "raw_sha256": "cfe5be5da0fa893bf45dcf7e4644c8505e975f3d140475074c851eb64ead504b",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 7A",
+      "edition": "Bernard Lonergan Archive transcription (52700DTE060, July 15, 1969)",
+      "sha256": "d79381c3db539003e65c0f6861d35b5c9dab55d3d8f61c14b0b688d907d82900",
+      "total_lines": 483,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 483
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "There is history 1 that is written about, and there is history 2 that is written.",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 46
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Nature and History",
+          "raw_heading": "1 Nature and History",
+          "level": 1,
+          "parent": null,
+          "start_line": 47,
+          "end_line": 212
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Historical Experience and Historical Knowledge",
+          "raw_heading": "2 Historical Experience and Historical Knowledge",
+          "level": 1,
+          "parent": null,
+          "start_line": 213,
+          "end_line": 349
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Critical History",
+          "raw_heading": "3 Critical History",
+          "level": 1,
+          "parent": null,
+          "start_line": 350,
+          "end_line": 483
+        }
+      ]
+    },
+    {
+      "book_id": "bla-52800dte060-regis69-method-lecture-7b",
+      "filename": "bla-52800dte060-regis69-method-lecture-7b.txt",
+      "rel_path": "corpus/lectures/bla-52800dte060-regis69-method-lecture-7b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "52800DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/52800dte060/",
+      "raw_sha256": "f2bed266eb06448b6e4e69372230ce667c9d47f1b1f0bc276f3d6b144f0e1a8c",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 7B",
+      "edition": "Bernard Lonergan Archive transcription (52800DTE060, July 15, 1969)",
+      "sha256": "a3b9c6acd96656b1b6994c3a3685e323f45c9ff91fd25c3f08285568c9fce789",
+      "total_lines": 879,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 19
+        },
+        {
+          "name": "body",
+          "start_line": 20,
+          "end_line": 879
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Lecture 7B",
+          "raw_heading": "I have been attributing to a single process of developing",
+          "level": 1,
+          "parent": null,
+          "start_line": 20,
+          "end_line": 879
+        }
+      ]
+    },
+    {
+      "book_id": "bla-52900dte060-regis69-method-lecture-8a",
+      "filename": "bla-52900dte060-regis69-method-lecture-8a.txt",
+      "rel_path": "corpus/lectures/bla-52900dte060-regis69-method-lecture-8a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "52900DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/52900dte060/",
+      "raw_sha256": "cb95e43832b46003d7cd8c8f87f9b49df5beb3a3d76395525929601e0f88f658",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 8A",
+      "edition": "Bernard Lonergan Archive transcription (52900DTE060, July 16, 1969)",
+      "sha256": "d4d884c6acfccbddaa8de72eab49b139624d334eaa6143c6ae04e57caf011a72",
+      "total_lines": 534,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 534
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Lecture 8A",
+          "raw_heading": "In our chapter ‘From History to Dialectic,’ we have already considered two",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 534
+        }
+      ]
+    },
+    {
+      "book_id": "bla-53000dte060-regis69-method-lecture-8b",
+      "filename": "bla-53000dte060-regis69-method-lecture-8b.txt",
+      "rel_path": "corpus/lectures/bla-53000dte060-regis69-method-lecture-8b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "53000DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/53000dte060/",
+      "raw_sha256": "4f1da658e0de59fc7c3fa3a5bd30fc3637efa27f4424dfc2a93ee4765e209619",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 8B",
+      "edition": "Bernard Lonergan Archive transcription (53000DTE060, July 16, 1969)",
+      "sha256": "fb4638d4eca9cfcb55c70eefeda6998471288dccdeb71cbf9a4f7cc4d9737f91",
+      "total_lines": 724,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 724
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Lecture 8B",
+          "raw_heading": "We have seen the sections ‘Three Handbooks,’ ‘Data and Facts,’ ‘Three",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 724
+        }
+      ]
+    },
+    {
+      "book_id": "bla-53100dte060-regis69-method-lecture-9",
+      "filename": "bla-53100dte060-regis69-method-lecture-9.txt",
+      "rel_path": "corpus/lectures/bla-53100dte060-regis69-method-lecture-9.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "53100DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/53100dte060/",
+      "raw_sha256": "1dcb5f114218ac4f336b85d1035f3f2381327d63f9ed441176a992d1da81a5f5",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 9",
+      "edition": "Bernard Lonergan Archive transcription (53100DTE060, July 17, 1969)",
+      "sha256": "850e11a392a9351ed870487ffec855d7618beec484d10174f2342910290961cf",
+      "total_lines": 1300,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 1300
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "While dialectic and foundations differ in phase, they have enough in",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 29
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Dialectic",
+          "raw_heading": "1 Dialectic",
+          "level": 1,
+          "parent": null,
+          "start_line": 30,
+          "end_line": 142
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Dialectic as Methodical Strategy",
+          "raw_heading": "2 Dialectic as Methodical Strategy",
+          "level": 1,
+          "parent": null,
+          "start_line": 143,
+          "end_line": 277
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. A Note on the Will",
+          "raw_heading": "3 A Note on the Will",
+          "level": 1,
+          "parent": null,
+          "start_line": 278,
+          "end_line": 397
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. Dialectic and Religion",
+          "raw_heading": "4 Dialectic and Religion",
+          "level": 1,
+          "parent": null,
+          "start_line": 398,
+          "end_line": 452
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. Foundations: Religion and Conversion",
+          "raw_heading": "5 Foundations: Religion and Conversion",
+          "level": 1,
+          "parent": null,
+          "start_line": 453,
+          "end_line": 580
+        },
+        {
+          "id": "sec-06",
+          "zone": "body",
+          "kind": "section",
+          "number": "6",
+          "title": "6. The Threefold Conversion5",
+          "raw_heading": "6 The Threefold Conversion5",
+          "level": 1,
+          "parent": null,
+          "start_line": 581,
+          "end_line": 1300
+        }
+      ]
+    },
+    {
+      "book_id": "bla-53200dte060-regis69-method-lecture-10",
+      "filename": "bla-53200dte060-regis69-method-lecture-10.txt",
+      "rel_path": "corpus/lectures/bla-53200dte060-regis69-method-lecture-10.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "53200DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/53200dte060/",
+      "raw_sha256": "8821991610da9a37539228a72ba05285266c77e2aa0af31cfadd0f6a3afde65f",
+      "title": "1969 Regis College Institute on Method in Theology — Lecture 10",
+      "edition": "Bernard Lonergan Archive transcription (53200DTE060, July 18, 1969)",
+      "sha256": "d837ce4c22740ac31b50738555ebca3f93dbd9aa84780f7aafc0e8df0ab7999f",
+      "total_lines": 687,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 19
+        },
+        {
+          "name": "body",
+          "start_line": 20,
+          "end_line": 687
+        }
+      ],
+      "sections": [
+        {
+          "id": "intro",
+          "zone": "body",
+          "kind": "introduction",
+          "number": null,
+          "title": "Introduction",
+          "raw_heading": "As written, this was chapter 3, but it has been transposed elsewhere.",
+          "level": 1,
+          "parent": null,
+          "start_line": 20,
+          "end_line": 25
+        },
+        {
+          "id": "sec-01",
+          "zone": "body",
+          "kind": "section",
+          "number": "1",
+          "title": "1. Meaning as Horizon",
+          "raw_heading": "1 Meaning as Horizon",
+          "level": 1,
+          "parent": null,
+          "start_line": 26,
+          "end_line": 82
+        },
+        {
+          "id": "sec-02",
+          "zone": "body",
+          "kind": "section",
+          "number": "2",
+          "title": "2. Method as Horizon",
+          "raw_heading": "2 Method as Horizon",
+          "level": 1,
+          "parent": null,
+          "start_line": 83,
+          "end_line": 220
+        },
+        {
+          "id": "sec-03",
+          "zone": "body",
+          "kind": "section",
+          "number": "3",
+          "title": "3. Old and New",
+          "raw_heading": "3 Old and New",
+          "level": 1,
+          "parent": null,
+          "start_line": 221,
+          "end_line": 314
+        },
+        {
+          "id": "sec-04",
+          "zone": "body",
+          "kind": "section",
+          "number": "4",
+          "title": "4. Categories",
+          "raw_heading": "4 Categories",
+          "level": 1,
+          "parent": null,
+          "start_line": 315,
+          "end_line": 344
+        },
+        {
+          "id": "sec-05",
+          "zone": "body",
+          "kind": "section",
+          "number": "5",
+          "title": "5. General Derivation",
+          "raw_heading": "5 General Derivation",
+          "level": 1,
+          "parent": null,
+          "start_line": 345,
+          "end_line": 417
+        },
+        {
+          "id": "sec-06",
+          "zone": "body",
+          "kind": "section",
+          "number": "6",
+          "title": "6. Special Derivation",
+          "raw_heading": "6 Special Derivation",
+          "level": 1,
+          "parent": null,
+          "start_line": 418,
+          "end_line": 464
+        },
+        {
+          "id": "sec-07",
+          "zone": "body",
+          "kind": "section",
+          "number": "7",
+          "title": "7. Use of the Categories",
+          "raw_heading": "7 Use of the Categories",
+          "level": 1,
+          "parent": null,
+          "start_line": 465,
+          "end_line": 493
+        },
+        {
+          "id": "sec-08",
+          "zone": "body",
+          "kind": "section",
+          "number": "8",
+          "title": "8. Theologians and Scientists",
+          "raw_heading": "8 Theologians and Scientists",
+          "level": 1,
+          "parent": null,
+          "start_line": 494,
+          "end_line": 642
+        },
+        {
+          "id": "sec-09",
+          "zone": "body",
+          "kind": "section",
+          "number": "9",
+          "title": "9. Pluralism",
+          "raw_heading": "9 Pluralism",
+          "level": 1,
+          "parent": null,
+          "start_line": 643,
+          "end_line": 687
+        }
+      ]
+    },
+    {
+      "book_id": "bla-533r0dte060-regis69-extra-qa",
+      "filename": "bla-533r0dte060-regis69-extra-qa.txt",
+      "rel_path": "corpus/lectures/bla-533r0dte060-regis69-extra-qa.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "533R0DTE060",
+      "archive_url": "https://bernardlonergan.com/archive/533r0dte060/",
+      "raw_sha256": "6023b22d12a4171157d228df6a2dda85fb58c272817f4c4b9b0cf59286a55733",
+      "title": "1969 Regis College Institute on Method in Theology — Sunday Extra Q&A",
+      "edition": "Bernard Lonergan Archive Q&A transcript (533R0DTE060, July 13, 1969)",
+      "sha256": "070d0d2cb41d9f0425b91891880db9fd94dcaa0bf7f22411f6ac0e726f15b5f3",
+      "total_lines": 426,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 14
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 15,
+          "end_line": 19
+        },
+        {
+          "name": "body",
+          "start_line": 20,
+          "end_line": 426
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "1969 Regis College Institute on Method in Theology — Sunday Extra Q&A",
+          "raw_heading": "I’d like to place the preliminary question in the terms of a man who has a tremendous respect for",
+          "level": 1,
+          "parent": null,
+          "start_line": 20,
+          "end_line": 426
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2958adte070-method-1979-lecture-1a",
+      "filename": "bla-2958adte070-method-1979-lecture-1a.txt",
+      "rel_path": "corpus/lectures/bla-2958adte070-method-1979-lecture-1a.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2958ADTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2958adte070/",
+      "raw_sha256": "368cd2f30a5762d8268c4cc1ffd8424f51dc22023a30e277361e5b29f1c25f63",
+      "title": "Method in Theology 1979 Course — Lecture 1, Part 1",
+      "edition": "Bernard Lonergan Archive transcription (2958ADTE070, September 6, 1979)",
+      "sha256": "e2bc5870a77d29c44233234375f2219861851a81d8927fd4d8655ceead6bb098",
+      "total_lines": 460,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 460
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Lecture 1, Part 1",
+          "raw_heading": "? Professor of Divinity at Cambridge in England gave four talks on BBC [on]",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 460
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2958bdte070-method-1979-lecture-1b",
+      "filename": "bla-2958bdte070-method-1979-lecture-1b.txt",
+      "rel_path": "corpus/lectures/bla-2958bdte070-method-1979-lecture-1b.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2958BDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2958bdte070/",
+      "raw_sha256": "8d4a45ec574ae3cde07a6d8dac289eeb8a12ddd9a3c30de4597f885ffb64c182",
+      "title": "Method in Theology 1979 Course — Lecture 1, Part 2",
+      "edition": "Bernard Lonergan Archive transcription (2958BDTE070, September 6, 1979)",
+      "sha256": "31ce1f0a8f86d82a330c1e5a84c502a1cd489506e33942b19c37f21381a76954",
+      "total_lines": 256,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 256
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Lecture 1, Part 2",
+          "raw_heading": "... how to make a chocolate cake always results in a chocolate cake. It’s a method",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 256
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2959adte070-method-1979-qa-sept20-pt1",
+      "filename": "bla-2959adte070-method-1979-qa-sept20-pt1.txt",
+      "rel_path": "corpus/lectures/bla-2959adte070-method-1979-qa-sept20-pt1.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2959ADTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2959adte070/",
+      "raw_sha256": "3cd2ab9541e5045b078adcd2a244301119579efb6f6a3334608efedde4586fa9",
+      "title": "Method in Theology 1979 Course — Sept 20 Q&A (Part 1)",
+      "edition": "Bernard Lonergan Archive Q&A transcript (2959ADTE070, September 20, 1979)",
+      "sha256": "dec342946b76f612f10e65e1aeaf15a5ac4f37301e6017c57bb71df003066ba2",
+      "total_lines": 406,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 18
+        },
+        {
+          "name": "body",
+          "start_line": 19,
+          "end_line": 406
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Sept 20 Q&A (Part 1)",
+          "raw_heading": "Question: Once it is decided that (1) a theology mediates between a religion and a",
+          "level": 1,
+          "parent": null,
+          "start_line": 19,
+          "end_line": 406
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2960adte070-method-1979-qa-sept20-pt2",
+      "filename": "bla-2960adte070-method-1979-qa-sept20-pt2.txt",
+      "rel_path": "corpus/lectures/bla-2960adte070-method-1979-qa-sept20-pt2.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2960ADTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2960adte070/",
+      "raw_sha256": "dcb4cb5b8e17c9047ef914e176ad54e321ce2a4b8afada0ed0f72ad6c1f61003",
+      "title": "Method in Theology 1979 Course — Sept 20 Q&A (Part 2)",
+      "edition": "Bernard Lonergan Archive Q&A transcript (2960ADTE070, September 20, 1979)",
+      "sha256": "bb2dd513bfb1cd8ff8baaee46c5d2b4a9393882557f1284bc986378efb533b97",
+      "total_lines": 160,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 21
+        },
+        {
+          "name": "body",
+          "start_line": 22,
+          "end_line": 160
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Sept 20 Q&A (Part 2)",
+          "raw_heading": "Question: (Picks up from 2959ADTE060.) On page 10 of Method it is said that",
+          "level": 1,
+          "parent": null,
+          "start_line": 22,
+          "end_line": 160
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2961adte070-method-1979-qa-sept27-pt1",
+      "filename": "bla-2961adte070-method-1979-qa-sept27-pt1.txt",
+      "rel_path": "corpus/lectures/bla-2961adte070-method-1979-qa-sept27-pt1.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2961ADTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2961adte070/",
+      "raw_sha256": "efad306f885530c773afbc3cbd0fd19a0e1a23cb09675a62e2e1b9c9fd3b959d",
+      "title": "Method in Theology 1979 Course — Sept 27 Q&A (Part 1)",
+      "edition": "Bernard Lonergan Archive Q&A transcript (2961ADTE070, September 27, 1979)",
+      "sha256": "405089090634b41869c385e09ae42e45580bf443309ac380fc2d62634603005a",
+      "total_lines": 403,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 19
+        },
+        {
+          "name": "body",
+          "start_line": 20,
+          "end_line": 403
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Sept 27 Q&A (Part 1)",
+          "raw_heading": "Question: How do we know the human good? Is it available to man himself, or",
+          "level": 1,
+          "parent": null,
+          "start_line": 20,
+          "end_line": 403
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2961bdte070-method-1979-qa-sept27-pt2",
+      "filename": "bla-2961bdte070-method-1979-qa-sept27-pt2.txt",
+      "rel_path": "corpus/lectures/bla-2961bdte070-method-1979-qa-sept27-pt2.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2961BDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2961bdte070/",
+      "raw_sha256": "0a4e4a034a17356e4f240c76fdb3f59fdbc242dc94afd931a1e33fcfcbaa0906",
+      "title": "Method in Theology 1979 Course — Sept 27 Q&A (Part 2)",
+      "edition": "Bernard Lonergan Archive Q&A transcript (2961BDTE070, September 27, 1979)",
+      "sha256": "9150a2ff1fbf6f46547ef24693d3c573823705270ecc2392e92faab34b61fe25",
+      "total_lines": 96,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 25
+        },
+        {
+          "name": "body",
+          "start_line": 26,
+          "end_line": 96
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Sept 27 Q&A (Part 2)",
+          "raw_heading": "Lonergan: And the Scholastics had that idea too, although they used probable",
+          "level": 1,
+          "parent": null,
+          "start_line": 26,
+          "end_line": 96
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2962adte070-method-1979-qa-oct4-pt1",
+      "filename": "bla-2962adte070-method-1979-qa-oct4-pt1.txt",
+      "rel_path": "corpus/lectures/bla-2962adte070-method-1979-qa-oct4-pt1.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2962ADTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2962adte070/",
+      "raw_sha256": "d0971f5d30f4db4e67e374733137656815fc6d7cd2f2bed1c424e1cd02ee0008",
+      "title": "Method in Theology 1979 Course — Oct 4 Q&A (Part 1)",
+      "edition": "Bernard Lonergan Archive Q&A transcript (2962ADTE070, October 4, 1979)",
+      "sha256": "c315dcb09f32371fc7c564948a9946de6172c7f7a45a214015c7bec7066aab62",
+      "total_lines": 447,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 447
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Oct 4 Q&A (Part 1)",
+          "raw_heading": "Question: Would you comment on the second full paragraph on p. 106? ‘Though",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 447
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2962bdte070-method-1979-qa-oct4-pt2",
+      "filename": "bla-2962bdte070-method-1979-qa-oct4-pt2.txt",
+      "rel_path": "corpus/lectures/bla-2962bdte070-method-1979-qa-oct4-pt2.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2962BDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2962bdte070/",
+      "raw_sha256": "67e601607ac9fa2a2e48d6d334e6316bec3db15af38767fd55d60a36f22d7ce5",
+      "title": "Method in Theology 1979 Course — Oct 4 Q&A (Part 2)",
+      "edition": "Bernard Lonergan Archive Q&A transcript (2962BDTE070, October 4, 1979)",
+      "sha256": "94624b3f819a45534fa7f01058ed25b80e5170451a620baa798b4d6ebb3d7469",
+      "total_lines": 49,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 16
+        },
+        {
+          "name": "body",
+          "start_line": 17,
+          "end_line": 49
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Oct 4 Q&A (Part 2)",
+          "raw_heading": "He said, ‘Not in the vulgar notion of loving yourself’ in the sense of a selfish",
+          "level": 1,
+          "parent": null,
+          "start_line": 17,
+          "end_line": 49
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2963adte070-method-1979-qa-oct11",
+      "filename": "bla-2963adte070-method-1979-qa-oct11.txt",
+      "rel_path": "corpus/lectures/bla-2963adte070-method-1979-qa-oct11.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2963ADTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2963adte070/",
+      "raw_sha256": "d6c42a62c958c2c8e3d266c4fdf67a61f13027068f9fc80d5f0ea128a67a9890",
+      "title": "Method in Theology 1979 Course — Oct 11 Q&A",
+      "edition": "Bernard Lonergan Archive Q&A transcript (2963ADTE070, October 11, 1979)",
+      "sha256": "bb3aa62ec2a961cf10c4f17a0b50f452dd4eaeaae931b60b94e0d193f4509d98",
+      "total_lines": 388,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 388
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Oct 11 Q&A",
+          "raw_heading": "Question: Well, we’ve questions with lengthy preambles. The first: to what extent",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 388
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2963ddte070-method-1979-qa-oct18",
+      "filename": "bla-2963ddte070-method-1979-qa-oct18.txt",
+      "rel_path": "corpus/lectures/bla-2963ddte070-method-1979-qa-oct18.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2963DDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2963ddte070/",
+      "raw_sha256": "a26da6c9c7b09ba477bf0c88c770c4becca86e440d77efdfecf87bb6d03fa576",
+      "title": "Method in Theology 1979 Course — Oct 18 Q&A",
+      "edition": "Bernard Lonergan Archive Q&A transcript (2963DDTE070, October 18, 1979)",
+      "sha256": "4247b04d3aeddb478ea519f70ed0dea023efee4bff31def7ea5abc2d637eb1d4",
+      "total_lines": 47,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 16
+        },
+        {
+          "name": "body",
+          "start_line": 17,
+          "end_line": 47
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Oct 18 Q&A",
+          "raw_heading": "Question: Takes issue with, or seeks understanding of, Lonergan’s contention that",
+          "level": 1,
+          "parent": null,
+          "start_line": 17,
+          "end_line": 47
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2964adte070-method-1979-qa-nov1",
+      "filename": "bla-2964adte070-method-1979-qa-nov1.txt",
+      "rel_path": "corpus/lectures/bla-2964adte070-method-1979-qa-nov1.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2964ADTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2964adte070/",
+      "raw_sha256": "bc6497458fc883452b56ec9091f7a84e4c36355ae87f7745e5e0a7710d8c1c76",
+      "title": "Method in Theology 1979 Course — Nov 1 Q&A",
+      "edition": "Bernard Lonergan Archive Q&A transcript (2964ADTE070, November 1, 1979)",
+      "sha256": "f126f8bdf25b20bcb44bb2a692196d083bdc5424755b5adcbe8bf0eeecc76fd9",
+      "total_lines": 280,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 16
+        },
+        {
+          "name": "body",
+          "start_line": 17,
+          "end_line": 280
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Nov 1 Q&A",
+          "raw_heading": "Question: ‘a historical fact will have the stubbornness of what has been grasped as",
+          "level": 1,
+          "parent": null,
+          "start_line": 17,
+          "end_line": 280
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2966bdte070-method-1979-qa-nov8-pt2",
+      "filename": "bla-2966bdte070-method-1979-qa-nov8-pt2.txt",
+      "rel_path": "corpus/lectures/bla-2966bdte070-method-1979-qa-nov8-pt2.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2966BDTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2966bdte070/",
+      "raw_sha256": "a2df80e82b1d27e3e91cebc81e51b10b0d04537bfbc93046dd425f01c22f4b60",
+      "title": "Method in Theology 1979 Course — Nov 8 Q&A (Part 2)",
+      "edition": "Bernard Lonergan Archive Q&A transcript (2966BDTE070, November 8, 1979)",
+      "sha256": "79ae154675ee66b8c147ebbd233443779cce9a74f1501c74ec6917a7eb5b15bf",
+      "total_lines": 54,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 17
+        },
+        {
+          "name": "body",
+          "start_line": 18,
+          "end_line": 54
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Nov 8 Q&A (Part 2)",
+          "raw_heading": "Lonergan (continuing response from 2966ADTE070) But he (Voegelin) looks",
+          "level": 1,
+          "parent": null,
+          "start_line": 18,
+          "end_line": 54
+        }
+      ]
+    },
+    {
+      "book_id": "bla-2967adte070-method-1979-qa-class12",
+      "filename": "bla-2967adte070-method-1979-qa-class12.txt",
+      "rel_path": "corpus/lectures/bla-2967adte070-method-1979-qa-class12.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "2967ADTE070",
+      "archive_url": "https://bernardlonergan.com/archive/2967adte070/",
+      "raw_sha256": "e70c8cc03cd22f35ff1d56b296ef4045782b4677dcc55ff0ff629cf5c0929cef",
+      "title": "Method in Theology 1979 Course — Class 12 Q&A",
+      "edition": "Bernard Lonergan Archive Q&A transcript (2967ADTE070, Fall 1979)",
+      "sha256": "ec2fc46108de280fcab471146b2833794c599a1fec9c9479de1365e9f3d092ff",
+      "total_lines": 126,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 16
+        },
+        {
+          "name": "body",
+          "start_line": 17,
+          "end_line": 126
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Class 12 Q&A",
+          "raw_heading": "Question: How do you evaluate David Tracy’s Blessed Rage for Order? As the",
+          "level": 1,
+          "parent": null,
+          "start_line": 17,
+          "end_line": 126
+        }
+      ]
+    },
+    {
+      "book_id": "bla-1910adte070-method-1979-qa-dec6",
+      "filename": "bla-1910adte070-method-1979-qa-dec6.txt",
+      "rel_path": "corpus/lectures/bla-1910adte070-method-1979-qa-dec6.txt",
+      "collection": "lectures",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "1910ADTE070",
+      "archive_url": "https://bernardlonergan.com/archive/1910adte070/",
+      "raw_sha256": "3954353d0be842df873e683f7f1a7969c4511d70036e1e78e8afec59f731d7fc",
+      "title": "Method in Theology 1979 Course — Dec 6 Q&A",
+      "edition": "Bernard Lonergan Archive Q&A transcript (1910ADTE070, December 6, 1979)",
+      "sha256": "47597fe5a4fd57ffacedfbca911eb159a64620f0219049b8dc37ceb1e2bad332",
+      "total_lines": 353,
+      "zones": [
+        {
+          "name": "frontmatter",
+          "start_line": 1,
+          "end_line": 13
+        },
+        {
+          "name": "editors_preface",
+          "start_line": 14,
+          "end_line": 16
+        },
+        {
+          "name": "body",
+          "start_line": 17,
+          "end_line": 353
+        }
+      ],
+      "sections": [
+        {
+          "id": "body",
+          "zone": "body",
+          "kind": "section",
+          "number": null,
+          "title": "Method in Theology 1979 Course — Dec 6 Q&A",
+          "raw_heading": "Question: This is a request for elaboration of the status of married love, of the",
+          "level": 1,
+          "parent": null,
+          "start_line": 17,
+          "end_line": 353
+        }
+      ]
     }
   ]
 }
