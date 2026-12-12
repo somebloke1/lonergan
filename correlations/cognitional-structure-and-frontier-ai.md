@@ -130,6 +130,7 @@ related:
   - interpretations/implicit-definition-and-pure-conjugates.md
   - interpretations/cognitional-structure-and-verbum.md
   - phenomena/frontier-llm-and-agentic-ai.md
+  - correlations/circulation-analysis-bias-and-ai-capex.md
   - docs/METHOD.md
 ---
 
