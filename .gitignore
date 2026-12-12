@@ -1,0 +1,7 @@
+# Copyrighted primary book texts (tracked via corpus/CATALOG.md metadata)
+corpus/books/
+
+# Local tooling and Python artifacts
+__pycache__/
+.venv*/
+.serena/
