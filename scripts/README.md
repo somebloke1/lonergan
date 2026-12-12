@@ -1,60 +1,91 @@
 # Corpus Tools (`scripts/`)
 
-Deterministic structural indexing and citation CLI for the primary Bernard Lonergan texts in [`corpus/books/`](../corpus/books/). Both tools use Python 3 standard library only and treat `corpus/books/` as strictly read-only.
+Deterministic structural indexing, citation verification, and respectful archival ingestion utilities for the primary Bernard Lonergan texts in [`corpus/`](../corpus/). `index_corpus.py` and `cite.py` use the Python 3 standard library only; `ingest_archive.py` uses the Python 3 standard library plus Poppler (`pdfinfo`, `pdffonts`, `pdftotext`) and `/usr/share/dict/words`. All tools treat `corpus/books/` as strictly read-only and preserve public-repository copyright hygiene.
+
+## `scripts/ingest_archive.py`
+
+Implements the bounded, respectful, quality-gated ingestion pipeline for sole-authored primary texts from the Bernard Lonergan Archive (`docs/ARCHIVE_INGESTION_STRATEGY.md`):
+
+- **Strict sole-Lonergan filter:** Accepts only `"Lonergan, B."`, `"B. Lonergan"`, `"Bernard Lonergan"`, or `"Lonergan, B"`, and rejects student-compiled note reconstructions.
+- **Polite single-threaded fetcher:** Enforces `>= 1.5s` spacing between HTTP requests, uses a descriptive scholarly `User-Agent`, aborts immediately on HTTP `401`/`403`/`429` or anti-bot/CAPTCHA pages, and stores unmodified PDFs and fetch receipts in gitignored `corpus/_raw/bla/`.
+- **Deterministic Stage 3 quality gates:**
+  - PDFs (`probe_pdf` / `classify_pdf_metrics`): Inspects `pdfinfo`, `pdffonts`, `pdftotext` density/empty-page ratio, English dictionary OOV rate, and OmniPage artifact patterns, assigning `PASS_TIER1A`, `REVIEW_TIER2A`, `REOCR_TIER2B`, or `REJECT_TIER3`.
+  - Inline HTML (`probe_inline_transcription`): Requires `>= 500` clean unescaped chars and rejects Robert Doran editorial collation-note signatures (`\bpt\s+\d+,\s*l\.` / `\(ts\s+\d+\)`).
+- **Stage 4 promotion (`PASS_TIER1A` ONLY):** Writes normalized plain text with explicit `frontmatter` (`[Archival Provenance]`), optional `editors_preface` (`[Editorial / Transcriber Header]`), and `body` separation into gitignored `corpus/{essays,lectures,notes}/`. Non-`PASS_TIER1A` items (e.g., `REVIEW_TIER2A`) are never promoted.
+- **Metadata-only Git-trackable outputs:** Writes per-SKU provenance, gate metrics, and SHA-256 digests (zero full texts, zero copied Doran `© 2017` descriptions) to `corpus/manifests/<wave>.json` and updates the declarative registry `corpus/manifests/indexed_works.json`.
+
+```bash
+# Run the bounded 4+1 pilot (default target set)
+python3 scripts/ingest_archive.py
+
+# Dry-run specific SKUs without writing promoted texts or manifests
+python3 scripts/ingest_archive.py --skus 85300DTE070,23640DTE070 --dry-run
+
+# Run from an explicit wave manifest
+python3 scripts/ingest_archive.py --manifest corpus/manifests/pilot-v1.json --output-manifest corpus/manifests/pilot-v1.json --registry corpus/manifests/indexed_works.json
+```
 
 ## `scripts/index_corpus.py`
 
-Parses all four books in `corpus/books/`, cross-checks headings against each book's embedded table of contents (stripping glued footnote markers and OCR drift), verifies structural invariants, and writes or checks [`corpus/structure.json`](../corpus/structure.json).
+Parses all four books in `corpus/books/` (cross-checking headings against each book's embedded table of contents) plus all promoted archival works registered in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json), verifies structural invariants, and writes or checks [`corpus/structure.json`](../corpus/structure.json) (**Schema v2**).
 
 ```bash
-# Regenerate corpus/structure.json
+# Regenerate corpus/structure.json (Schema v2)
 python3 scripts/index_corpus.py --write
 
-# Verify corpus/structure.json matches a fresh parse and book SHA-256 checksums
+# Verify corpus/structure.json matches a fresh parse and SHA-256 checksums for all indexed works
 python3 scripts/index_corpus.py --check
+
+# In clean public checkouts without gitignored archival .txt files, validate stored archival schema while checking present texts
+python3 scripts/index_corpus.py --check --allow-missing-archival
 ```
 
-Optional overrides: `--corpus-dir <path>`, `--output <path>`.
+Optional overrides: `--corpus-dir <path>`, `--registry <path>`, `--output <path>`, `--allow-missing-archival`.
 
 ## `scripts/cite.py`
 
-Queries [`corpus/structure.json`](../corpus/structure.json) and `corpus/books/` for outlines, zone-filtered searches, exact passage excerpts, and citation verification.
+Queries [`corpus/structure.json`](../corpus/structure.json) and the local primary texts (`corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`) for outlines, zone- and collection-filtered searches, exact passage excerpts, and citation verification.
 
-### Currently indexed `book_id` values (extensible)
-- `cwl-02-verbum` — *Verbum: Word and Idea in Aquinas* (CWL Vol. 2)
-- `cwl-03-insight` — *Insight: A Study of Human Understanding* (CWL Vol. 3)
-- `cwl-15-macroeconomic-dynamics` — *Macroeconomic Dynamics: An Essay in Circulation Analysis* (CWL Vol. 15)
-- `method-in-theology-1973` — *Method in Theology* (2nd ed., 1973)
-
-Adding new texts to `corpus/` updates [`corpus/CATALOG.md`](../corpus/CATALOG.md), [`scripts/index_corpus.py`](index_corpus.py), and [`corpus/structure.json`](../corpus/structure.json).
+### Currently indexed `book_id` values (extensible via `corpus/manifests/indexed_works.json`)
+- **Books (`corpus/books/`):**
+  - `cwl-02-verbum` — *Verbum: Word and Idea in Aquinas* (CWL Vol. 2)
+  - `cwl-03-insight` — *Insight: A Study of Human Understanding* (CWL Vol. 3)
+  - `cwl-15-macroeconomic-dynamics` — *Macroeconomic Dynamics: An Essay in Circulation Analysis* (CWL Vol. 15)
+  - `method-in-theology-1973` — *Method in Theology* (2nd ed., 1973)
+- **Lectures & Q&As (`corpus/lectures/`):**
+  - `bla-85300dte070-healing-and-creating-in-history` — *Healing and Creating in History* (TC 853 A&b, 1975)
+  - `bla-87100dte070-ongoing-genesis-of-methods` — *The Ongoing Genesis of Methods* (TC 871 A&B, 1976)
+  - `bla-94700dte070-interview-on-mathematics` — *Interview on Mathematics* (A947, 1976)
+- **Archival Notes (`corpus/notes/`):**
+  - `bla-9a000d0e040-types-of-economic-law` — *Types of Economic Law* (A9a, 1940s)
 
 ### Subcommands
 
 ```bash
-# 1. Outline: list zones and body/appendix hierarchy with line ranges
-python3 scripts/cite.py outline cwl-03-insight
+# 1. Outline: list collection, archive provenance (if any), zones, and body/appendix hierarchy
 python3 scripts/cite.py outline cwl-03-insight --max-level 2
-python3 scripts/cite.py outline cwl-02-verbum --zone appendix --json
+python3 scripts/cite.py outline bla-85300dte070-healing-and-creating-in-history
+python3 scripts/cite.py outline bla-87100dte070-ongoing-genesis-of-methods
 
-# 2. Search: defaults to --zones body,appendix (excludes index, frontmatter, endnotes, etc.)
+# 2. Search: defaults to --zones body,appendix; supports --book and --collection filters
 python3 scripts/cite.py search "pure conjugates" --book cwl-03-insight
-python3 scripts/cite.py search "basic stage" --book cwl-15-macroeconomic-dynamics --context 2
+python3 scripts/cite.py search "healing" --collection lectures
+python3 scripts/cite.py search "functional economic" --collection notes,books
 python3 scripts/cite.py search "functional specialt(y|ies)" --book method-in-theology-1973 --regex
-python3 scripts/cite.py search "verbum" --book cwl-02-verbum --zones lexicon,endnotes --case-sensitive --limit 20
 
 # 3. Show: display exact lines with canonical citation header (colon ref or positional lines)
 python3 scripts/cite.py show cwl-03-insight:L1629-L1631
-python3 scripts/cite.py show cwl-03-insight 1629 1631
-python3 scripts/cite.py show cwl-15-macroeconomic-dynamics 995
+python3 scripts/cite.py show bla-85300dte070-healing-and-creating-in-history:L18-L25
+python3 scripts/cite.py show bla-9a000d0e040-types-of-economic-law:L28-L35
 
 # 4. Verify-ref: validate a line span and resolve its zone + section breadcrumb
 python3 scripts/cite.py verify-ref cwl-03-insight:L1629-L1631 --body-only
-python3 scripts/cite.py verify-ref cwl-03-insight 1629 1631 --body-only
-python3 scripts/cite.py verify-ref method-in-theology-1973 1102 1178 --body-only --json
+python3 scripts/cite.py verify-ref bla-94700dte070-interview-on-mathematics:L24-L35 --body-only
 ```
 
 ### `search` Options
-- `--book <id>`: restrict to one or more books (repeatable or comma-separated).
+- `--book <id>`: restrict to one or more work IDs (repeatable or comma-separated).
+- `--collection <list>`: restrict to one or more collections (`books`, `essays`, `lectures`, `notes`; repeatable or comma-separated).
 - `--zones <list>`: comma-separated zone names or `all` (default: `body,appendix`).
 - `--regex`: treat `<query>` as a Python regular expression.
 - `--case-sensitive`: case-sensitive match (default: case-insensitive).
@@ -67,25 +98,19 @@ python3 scripts/cite.py verify-ref method-in-theology-1973 1102 1178 --body-only
 - `0`: valid `book_id`, `1 <= start_line <= end_line <= total_lines`, and (when `--body-only` is set) the entire span lies strictly within the `body` zone.
 - `1`: unknown `book_id`, out-of-range or inverted line span, or non-`body` zone overlap when `--body-only` is set.
 
-## `corpus/structure.json` Schema
+## `corpus/structure.json` Schema (v2)
 
 Top-level object:
-- `schema_version` (`int`): currently `1`.
-- `corpus_dir` (`str`): relative path (`"corpus/books"`).
-- `books` (`list[object]`): ordered list of indexed books.
+- `schema_version` (`int`): currently `2`.
+- `corpus_dir` (`str`): relative default books path (`"corpus/books"`).
+- `books` (`list[object]`): ordered list of all indexed works across `books`, `essays`, `lectures`, and `notes` (key name retained for Schema v1 backward compatibility).
 
-Each book object contains:
-- `book_id` (`str`), `filename` (`str`), `title` (`str`), `edition` (`str`)
-- `sha256` (`str`): SHA-256 hex digest of the raw file bytes in `corpus/books/`
+Each work object contains:
+- `book_id` (`str`), `filename` (`str`), `rel_path` (`str`), `collection` (`"books" | "essays" | "lectures" | "notes"`)
+- `source_tier` (`"published_book" | "bla_tier1a_pdf" | "bla_tier1a_inline" | "bla_tier2a_qc"`)
+- `archive_sku` (`str | null`), `archive_url` (`str | null`), `raw_sha256` (`str | null`) — `null` for published books
+- `title` (`str`), `edition` (`str`)
+- `sha256` (`str`): SHA-256 hex digest of the normalized `.txt` bytes at `rel_path`
 - `total_lines` (`int`): 1-based line count (`splitlines()`)
-- `zones` (`list[object]`): contiguous, non-overlapping partition of `1..total_lines`, each with `name`, `start_line`, `end_line`. Zone names are drawn from: `frontmatter`, `editors_preface`, `body`, `appendix`, `lexicon`, `editorial_notes`, `index`, `endnotes` (only zones present in that book appear).
-- `sections` (`list[object]`): ordered hierarchical sections in `body` (and `appendix` where present), each with:
-  - `id` (`str`): unique section identifier within the book (e.g., `part-1`, `ch-03`, `ch-03-s-4-1`, `sec-15-appendix`)
-  - `zone` (`str`): owning zone (`"body"` or `"appendix"`)
-  - `kind` (`str`): structural role (`preface`, `summary`, `introduction`, `part`, `chapter`, `section`, `subsection`, `subsubsection`, `epilogue`, `appendix`)
-  - `number` (`str | null`): section/chapter number if numbered
-  - `title` (`str`): canonical cleaned title
-  - `raw_heading` (`str`): verbatim heading text from the source file
-  - `level` (`int`): 1-based hierarchy depth
-  - `parent` (`str | null`): parent section `id`
-  - `start_line` (`int`), `end_line` (`int`): inclusive 1-based line span (parent spans strictly enclose descendant spans)
+- `zones` (`list[object]`): contiguous, non-overlapping partition of `1..total_lines`, each with `name`, `start_line`, `end_line`. Zone names are drawn from: `frontmatter`, `editors_preface`, `body`, `appendix`, `lexicon`, `editorial_notes`, `index`, `endnotes`.
+- `sections` (`list[object]`): ordered hierarchical sections in `body` (and `appendix` where present), each with `id`, `zone`, `kind`, `number`, `title`, `raw_heading`, `level`, `parent`, `start_line`, `end_line`.

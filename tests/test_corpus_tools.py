@@ -22,6 +22,16 @@ CITE_SCRIPT = SCRIPTS_DIR / "cite.py"
 
 sys.path.insert(0, str(SCRIPTS_DIR))
 import index_corpus  # noqa: E402
+import ingest_archive  # noqa: E402
+
+MANIFEST_PATH = REPO_ROOT / "corpus" / "manifests" / "pilot-v1.json"
+REGISTRY_PATH = REPO_ROOT / "corpus" / "manifests" / "indexed_works.json"
+PILOT_PROMOTED_IDS = (
+    "bla-85300dte070-healing-and-creating-in-history",
+    "bla-87100dte070-ongoing-genesis-of-methods",
+    "bla-94700dte070-interview-on-mathematics",
+    "bla-9a000d0e040-types-of-economic-law",
+)
 
 
 def run_cli(script: pathlib.Path, *args: str) -> subprocess.CompletedProcess[str]:
@@ -41,29 +51,48 @@ class CorpusStructureTests(unittest.TestCase):
         cls.books_by_id = {b["book_id"]: b for b in cls.structure["books"]}
 
     def test_all_four_books_present_and_catalog_sha256_match(self) -> None:
-        expected_ids = {
+        self.assertEqual(self.structure["schema_version"], 2)
+        expected_book_ids = {
             "cwl-02-verbum",
             "cwl-03-insight",
             "cwl-15-macroeconomic-dynamics",
             "method-in-theology-1973",
         }
-        self.assertEqual(set(self.books_by_id.keys()), expected_ids)
+        self.assertTrue(expected_book_ids.issubset(set(self.books_by_id.keys())))
+        for pid in PILOT_PROMOTED_IDS:
+            self.assertIn(pid, self.books_by_id)
 
         catalog_text = CATALOG_PATH.read_text(encoding="utf-8")
+        # Matches both 7-column Books table and 9-column Archival tables (File ... | `sha256` |)
         catalog_hashes = dict(
             re.findall(
-                r"\|\s*\[`([^`]+)`\]\([^)]+\)\s*\|[^|]+\|[^|]+\|[^|]+\|[^|]+\|[^|]+\|\s*`([0-9a-f]{64})`\s*\|",
+                r"\|\s*\[`([^`]+)`\]\([^)]+\)\s*\|[^\n]*\|\s*`([0-9a-f]{64})`\s*\|",
                 catalog_text,
             )
         )
-        self.assertEqual(len(catalog_hashes), 4)
+        self.assertGreaterEqual(len(catalog_hashes), 8)
 
-        for book in self.structure["books"]:
-            book_path = CORPUS_DIR / book["filename"]
-            self.assertTrue(book_path.is_file(), f"Missing {book_path}")
-            actual_sha = hashlib.sha256(book_path.read_bytes()).hexdigest()
-            self.assertEqual(book["sha256"], actual_sha)
-            self.assertEqual(catalog_hashes[book["filename"]], actual_sha)
+        for work in self.structure["books"]:
+            # Schema v2 required fields
+            for key in ("rel_path", "collection", "source_tier", "archive_sku", "archive_url", "raw_sha256"):
+                self.assertIn(key, work, f"{work['book_id']}: missing Schema v2 field {key}")
+
+            work_path = REPO_ROOT / work["rel_path"]
+            self.assertIn(work["filename"], catalog_hashes)
+            if work["collection"] == "books":
+                self.assertTrue(work_path.is_file(), f"Missing {work_path}")
+                self.assertEqual(work["source_tier"], "published_book")
+                self.assertIsNone(work["archive_sku"])
+                self.assertIsNone(work["archive_url"])
+                self.assertIsNone(work["raw_sha256"])
+            elif not work_path.is_file():
+                # Gracefully allow missing gitignored archival texts in clean public CI checkouts
+                self.assertEqual(catalog_hashes[work["filename"]], work["sha256"])
+                continue
+
+            actual_sha = hashlib.sha256(work_path.read_bytes()).hexdigest()
+            self.assertEqual(work["sha256"], actual_sha)
+            self.assertEqual(catalog_hashes[work["filename"]], actual_sha)
 
     def test_zones_partition_every_book_without_gaps_or_overlaps(self) -> None:
         for book in self.structure["books"]:
@@ -78,11 +107,75 @@ class CorpusStructureTests(unittest.TestCase):
                     next_z["start_line"],
                     f"{book['book_id']}: gap/overlap between {prev_z['name']} and {next_z['name']}",
                 )
-            # Verify actual file line count matches total_lines
-            actual_lines = len(
-                (CORPUS_DIR / book["filename"]).read_text(encoding="utf-8").splitlines()
-            )
-            self.assertEqual(book["total_lines"], actual_lines)
+            # Verify actual file line count matches total_lines when locally present
+            work_path = REPO_ROOT / book["rel_path"] if "rel_path" in book else CORPUS_DIR / book["filename"]
+            if work_path.is_file():
+                actual_lines = len(work_path.read_text(encoding="utf-8").splitlines())
+                self.assertEqual(book["total_lines"], actual_lines)
+
+    def test_pilot_archival_works_zones_and_sections(self) -> None:
+        # 1. Healing and Creating in History (lecture, PDF Tier 1A)
+        hc = self.books_by_id["bla-85300dte070-healing-and-creating-in-history"]
+        self.assertEqual(hc["collection"], "lectures")
+        self.assertEqual(hc["source_tier"], "bla_tier1a_pdf")
+        self.assertEqual(hc["archive_sku"], "85300DTE070")
+        self.assertEqual([z["name"] for z in hc["zones"]], ["frontmatter", "editors_preface", "body"])
+        self.assertEqual([s["id"] for s in hc["sections"]], ["body"])
+
+        # 2. The Ongoing Genesis of Methods (lecture, PDF Tier 1A, numbered sections + Questions)
+        ogm = self.books_by_id["bla-87100dte070-ongoing-genesis-of-methods"]
+        self.assertEqual(ogm["collection"], "lectures")
+        self.assertEqual(ogm["source_tier"], "bla_tier1a_pdf")
+        self.assertEqual(ogm["archive_sku"], "87100DTE070")
+        self.assertEqual([z["name"] for z in ogm["zones"]], ["frontmatter", "body"])
+        self.assertEqual(
+            [s["id"] for s in ogm["sections"]],
+            ["intro", "sec-01", "sec-02", "sec-03", "sec-04", "sec-05", "sec-06", "sec-07", "questions"],
+        )
+
+        # 3. Interview on Mathematics (lecture Q&A, PDF Tier 1A, RD header in editors_preface)
+        im = self.books_by_id["bla-94700dte070-interview-on-mathematics"]
+        self.assertEqual(im["collection"], "lectures")
+        self.assertEqual(im["source_tier"], "bla_tier1a_pdf")
+        self.assertEqual(im["archive_sku"], "94700DTE070")
+        self.assertEqual([z["name"] for z in im["zones"]], ["frontmatter", "editors_preface", "body"])
+        im_path = REPO_ROOT / im["rel_path"]
+        if im_path.is_file():
+            im_lines = im_path.read_text(encoding="utf-8").splitlines()
+            body_zone = next(z for z in im["zones"] if z["name"] == "body")
+            body_slice = im_lines[body_zone["start_line"] - 1 : body_zone["end_line"]]
+            self.assertTrue(any(ln.startswith("Q:") for ln in body_slice))
+            self.assertTrue(any(ln.startswith("A:") for ln in body_slice))
+
+        # 4. Types of Economic Law (archival note, inline HTML Tier 1A)
+        tel = self.books_by_id["bla-9a000d0e040-types-of-economic-law"]
+        self.assertEqual(tel["collection"], "notes")
+        self.assertEqual(tel["source_tier"], "bla_tier1a_inline")
+        self.assertEqual(tel["archive_sku"], "9A000D0E040")
+        self.assertEqual([z["name"] for z in tel["zones"]], ["frontmatter", "editors_preface", "body"])
+        self.assertEqual([s["id"] for s in tel["sections"]], ["body"])
+
+    def test_tier2a_gate_hold_not_promoted(self) -> None:
+        self.assertTrue(MANIFEST_PATH.is_file(), f"Missing {MANIFEST_PATH}")
+        manifest_text = MANIFEST_PATH.read_text(encoding="utf-8")
+        # Public-repo copyright hygiene: no copied Robert Doran 2017 description notice in manifest
+        self.assertNotIn("Copyright 2017 by Robert M. Doran", manifest_text)
+
+        manifest = json.loads(manifest_text)
+        items_by_sku = {item["sku"]: item for item in manifest["items"]}
+        self.assertIn("23640DTE070", items_by_sku)
+        ir = items_by_sku["23640DTE070"]
+        self.assertEqual(ir["gate_verdict"], "REVIEW_TIER2A")
+        self.assertEqual(ir["ingest_status"], "held_for_review")
+        self.assertIsNone(ir["rel_path"])
+        self.assertIsNone(ir["text_sha256"])
+
+        # Must NOT be promoted to corpus/essays/, indexed_works.json, or structure.json
+        self.assertFalse((REPO_ROOT / "corpus" / "essays" / "bla-23640dte070-insight-revisited.txt").exists())
+        self.assertNotIn("bla-23640dte070-insight-revisited", self.books_by_id)
+        registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+        reg_ids = {w["book_id"] for w in registry["works"]}
+        self.assertNotIn("bla-23640dte070-insight-revisited", reg_ids)
 
     def test_verbum_body_counts_and_zones(self) -> None:
         book = self.books_by_id["cwl-02-verbum"]
@@ -380,10 +473,213 @@ class CiteCliTests(unittest.TestCase):
             bad_res = run_cli(CITE_SCRIPT, *bad_args)
             self.assertNotEqual(bad_res.returncode, 0)
 
+    def test_archival_outline_search_collection_show_and_verify_ref(self) -> None:
+        # Outline displays Collection, Archive SKU, and Archive URL
+        out = run_cli(
+            CITE_SCRIPT, "outline", "bla-85300dte070-healing-and-creating-in-history"
+        )
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn("Collection: lectures", out.stdout)
+        self.assertIn("Archive SKU: 85300DTE070", out.stdout)
+        self.assertIn("https://bernardlonergan.com/archive/85300dte070/", out.stdout)
+
+        # verify-ref --body-only passes on body and rejects frontmatter / editors_preface
+        for bid, body_span, header_span in (
+            ("bla-85300dte070-healing-and-creating-in-history", "L18-L25", "L1-L16"),
+            ("bla-87100dte070-ongoing-genesis-of-methods", "L55-L65", "L1-L10"),
+            ("bla-94700dte070-interview-on-mathematics", "L24-L35", "L15-L22"),
+            ("bla-9a000d0e040-types-of-economic-law", "L28-L35", "L15-L22"),
+        ):
+            ok = run_cli(CITE_SCRIPT, "verify-ref", f"{bid}:{body_span}", "--body-only")
+            self.assertEqual(ok.returncode, 0, ok.stderr)
+            self.assertIn(f"OK: {bid} | body |", ok.stdout)
+
+            rej = run_cli(CITE_SCRIPT, "verify-ref", f"{bid}:{header_span}", "--body-only")
+            self.assertNotEqual(rej.returncode, 0)
+            self.assertIn("non-body zone", rej.stderr)
+
+        # Search --collection lectures and show (when local gitignored archival texts exist)
+        lectures_dir = REPO_ROOT / "corpus" / "lectures"
+        notes_dir = REPO_ROOT / "corpus" / "notes"
+        if lectures_dir.is_dir():
+            lec_hits = self._search_json("healing", "--collection", "lectures")
+            self.assertGreater(lec_hits["total_matches"], 0)
+            self.assertTrue(
+                all(m["book_id"].startswith("bla-") for m in lec_hits["matches"])
+            )
+            show_res = run_cli(
+                CITE_SCRIPT, "show", "bla-94700dte070-interview-on-mathematics:L24-L28"
+            )
+            self.assertEqual(show_res.returncode, 0, show_res.stderr)
+            self.assertIn("Q:", show_res.stdout)
+            self.assertIn("A:", show_res.stdout)
+        if notes_dir.is_dir():
+            note_hits = self._search_json("antecedent", "--collection", "notes")
+            self.assertGreater(note_hits["total_matches"], 0)
+            self.assertEqual(
+                note_hits["matches"][0]["book_id"],
+                "bla-9a000d0e040-types-of-economic-law",
+            )
+
+        # Unknown collection fails cleanly
+        bad_col = run_cli(CITE_SCRIPT, "search", "insight", "--collection", "audio")
+        self.assertNotEqual(bad_col.returncode, 0)
+
+
+class ArchiveIngestQualityGateTests(unittest.TestCase):
+    def test_sole_lonergan_author_filter_and_student_note_rejection(self) -> None:
+        for ok_author in ("Lonergan, B.", "B. Lonergan", "Bernard Lonergan", "Lonergan, B", "  Lonergan,   B. "):
+            self.assertTrue(ingest_archive.is_sole_lonergan_author(ok_author))
+        for bad_author in (
+            "Crowe, F. and Lonergan, B.",
+            "Martin O'Hara/B. Lonergan",
+            "Thomas Aquinas",
+            "Unknown",
+            "",
+            None,
+        ):
+            self.assertFalse(ingest_archive.is_sole_lonergan_author(bad_author))
+
+        ok, _ = ingest_archive.check_author_and_provenance(
+            {
+                "author": "Lonergan, B.",
+                "title": "Course Notes",
+                "description": "There do not seem to be extant notes from Lonergan's own pen.",
+            }
+        )
+        self.assertFalse(ok)
+
+    def test_parse_pdffonts_handles_spaces_in_font_names(self) -> None:
+        sample = (
+            "name                                 type              encoding         emb sub uni object ID\n"
+            "------------------------------------ ----------------- ---------------- --- --- --- ---------\n"
+            "Times New Roman                      TrueType          WinAnsi          no  no  no       5  0\n"
+            "Times New Roman,Bold                 CID TrueType      Identity-H       yes no  yes      9  0\n"
+            "Courier                              Type 1            WinAnsi          no  no  yes     10  0\n"
+        )
+        fonts = ingest_archive.parse_pdffonts(sample)
+        self.assertEqual(len(fonts), 3)
+        self.assertEqual(fonts[0]["name"], "Times New Roman")
+        self.assertEqual(fonts[0]["type"], "TrueType")
+        self.assertFalse(fonts[0]["emb"])
+        self.assertEqual(fonts[1]["type"], "CID TrueType")
+        self.assertTrue(fonts[1]["emb"])
+        self.assertEqual(fonts[2]["type"], "Type 1")
+        self.assertFalse(fonts[2]["emb"])
+
+    def test_classify_pdf_metrics_all_four_verdicts(self) -> None:
+        # 1. PASS_TIER1A (born-digital Word PDF with TrueType/CID fonts, clean text)
+        t1a = ingest_archive.classify_pdf_metrics(
+            {
+                "creator": "Microsoft® Word 2013",
+                "producer": "Microsoft® Word 2013",
+                "pages": 10,
+                "total_fonts": 4,
+                "embedded_fonts": 2,
+                "truetype_or_cid_fonts": 4,
+                "embedded_tt_or_cid_fonts": 2,
+                "unembedded_type1_fonts": 0,
+                "non_ws_chars_per_page": 2100.0,
+                "empty_page_ratio": 0.0,
+                "oov_rate": 0.012,
+                "artifact_hits": 0,
+            }
+        )
+        self.assertEqual(t1a["verdict"], "PASS_TIER1A")
+
+        # 2. REVIEW_TIER2A (clean OmniPage 16 scan with unembedded Type 1 overlay, moderate OOV)
+        t2a = ingest_archive.classify_pdf_metrics(
+            {
+                "creator": "",
+                "producer": "ScanSoft OmniPage 16",
+                "pages": 15,
+                "total_fonts": 9,
+                "embedded_fonts": 0,
+                "truetype_or_cid_fonts": 0,
+                "embedded_tt_or_cid_fonts": 0,
+                "unembedded_type1_fonts": 9,
+                "non_ws_chars_per_page": 1750.0,
+                "empty_page_ratio": 0.0,
+                "oov_rate": 0.035,
+                "artifact_hits": 1,
+            }
+        )
+        self.assertEqual(t2a["verdict"], "REVIEW_TIER2A")
+
+        # 3. REOCR_TIER2B (degraded OmniPage 16 scan with high OOV and artifact hits)
+        t2b = ingest_archive.classify_pdf_metrics(
+            {
+                "creator": "",
+                "producer": "ScanSoft OmniPage 16",
+                "pages": 5,
+                "total_fonts": 3,
+                "embedded_fonts": 0,
+                "truetype_or_cid_fonts": 0,
+                "embedded_tt_or_cid_fonts": 0,
+                "unembedded_type1_fonts": 3,
+                "non_ws_chars_per_page": 1800.0,
+                "empty_page_ratio": 0.0,
+                "oov_rate": 0.092,
+                "artifact_hits": 4,
+            }
+        )
+        self.assertEqual(t2b["verdict"], "REOCR_TIER2B")
+
+        # 4. REJECT_TIER3 (image-only scan with zero fonts and < 100 chars/page)
+        t3 = ingest_archive.classify_pdf_metrics(
+            {
+                "creator": "",
+                "producer": "Scanner",
+                "pages": 8,
+                "total_fonts": 0,
+                "embedded_fonts": 0,
+                "truetype_or_cid_fonts": 0,
+                "embedded_tt_or_cid_fonts": 0,
+                "unembedded_type1_fonts": 0,
+                "non_ws_chars_per_page": 0.0,
+                "empty_page_ratio": 1.0,
+                "oov_rate": 0.0,
+                "artifact_hits": 0,
+            }
+        )
+        self.assertEqual(t3["verdict"], "REJECT_TIER3")
+
+    def test_text_quality_metrics_artifacts_and_page_break_safety(self) -> None:
+        # Page break "\x0c10\n\nThis..." must NOT trigger bad_list_prefix
+        clean_with_page10 = "First page content about human understanding.\x0c10\n\nSecond page starts cleanly."
+        m_clean = ingest_archive.compute_text_quality_metrics(clean_with_page10, page_count=2)
+        self.assertEqual(m_clean["artifact_hits"], 0)
+
+        # Real OmniPage artifacts DO trigger
+        garbled = "This was attempted°\nAo General Character\nBo Second item\nBad\uFFFDchar"
+        m_bad = ingest_archive.compute_text_quality_metrics(garbled, page_count=1)
+        self.assertEqual(m_bad["artifact_breakdown"]["degree_after_alpha"], 1)
+        self.assertEqual(m_bad["artifact_breakdown"]["bad_list_prefix"], 2)
+        self.assertEqual(m_bad["artifact_breakdown"]["replacement_char"], 1)
+        self.assertEqual(m_bad["artifact_hits"], 4)
+
+    def test_probe_inline_transcription_pass_short_and_collation_rejection(self) -> None:
+        clean_html = "<p>" + ("Economic laws govern production and exchange in human society. " * 15) + "</p>"
+        ok = ingest_archive.probe_inline_transcription(clean_html)
+        self.assertEqual(ok["verdict"], "PASS_TIER1A")
+
+        short = ingest_archive.probe_inline_transcription("<p>Corresponds to CWL 17 pp. 119-39.</p>")
+        self.assertEqual(short["verdict"], "REJECT_TIER3")
+
+        collation_html = (
+            "<p>pt 748, l. 7 (ts 28): ts: omits the final clause; "
+            + ("variant collation commentary on published text versus typescript. " * 12)
+            + "</p>"
+        )
+        coll = ingest_archive.probe_inline_transcription(collation_html)
+        self.assertEqual(coll["verdict"], "REJECT_TIER3")
+        self.assertGreater(coll["metrics"]["collation_pt_hits"], 0)
+        self.assertGreater(coll["metrics"]["collation_ts_hits"], 0)
+
 
 class WorkspaceIntegrityTests(unittest.TestCase):
     CANONICAL_REF_RE = re.compile(
-        r"\b(cwl-\d{2}-[a-z0-9-]+|method-in-theology-\d{4}):L(\d+)(?:-L(\d+))?\b"
+        r"\b(cwl-\d{2}-[a-z0-9-]+|method-in-theology-\d{4}|bla-[a-z0-9-]+):L(\d+)(?:-L(\d+))?\b"
     )
     MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
     SKIP_LINK_PREFIXES = ("http://", "https://", "mailto:", "#", "t3-thread://")
@@ -477,7 +773,12 @@ class WorkspaceIntegrityTests(unittest.TestCase):
                         f"{md_path.relative_to(REPO_ROOT)} -> {raw_target} (escapes repo)"
                     )
                     continue
-                if rel_to_repo.parts[:2] == ("corpus", "books") and not CORPUS_DIR.exists():
+                if (
+                    len(rel_to_repo.parts) >= 2
+                    and rel_to_repo.parts[0] == "corpus"
+                    and rel_to_repo.parts[1] in ("books", "essays", "lectures", "notes")
+                    and not (REPO_ROOT / "corpus" / rel_to_repo.parts[1]).exists()
+                ):
                     continue
                 checked_links += 1
                 if not resolved.exists():

@@ -2,8 +2,10 @@
 """Deterministic structural indexer for the Lonergan primary-text corpus.
 
 Parses the four plain-text primary works in ``corpus/books/`` (read-only)
-into ``corpus/structure.json`` with:
-  - Per-book metadata and SHA-256 checksums
+and any promoted archival works registered in ``corpus/manifests/indexed_works.json``
+(under ``corpus/{essays,lectures,notes}/``, read-only) into ``corpus/structure.json``
+(Schema v2) with:
+  - Per-work metadata, collection, source tier, archive provenance, and SHA-256 checksums
   - Contiguous, non-overlapping zone partitions covering lines 1..total_lines
   - Hierarchical section trees inside ``body`` (and ``appendix`` where present),
     cross-checked against each book's embedded table of contents.
@@ -21,7 +23,7 @@ import re
 import sys
 from typing import Any, Callable
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 VALID_ZONES = (
     "frontmatter",
@@ -34,10 +36,30 @@ VALID_ZONES = (
     "endnotes",
 )
 
-BOOK_SPECS: list[dict[str, str]] = [
+VALID_COLLECTIONS = (
+    "books",
+    "essays",
+    "lectures",
+    "notes",
+)
+
+VALID_SOURCE_TIERS = (
+    "published_book",
+    "bla_tier1a_pdf",
+    "bla_tier1a_inline",
+    "bla_tier2a_qc",
+)
+
+BOOK_SPECS: list[dict[str, Any]] = [
     {
         "book_id": "cwl-02-verbum",
         "filename": "cwl-02-verbum.txt",
+        "rel_path": "corpus/books/cwl-02-verbum.txt",
+        "collection": "books",
+        "source_tier": "published_book",
+        "archive_sku": None,
+        "archive_url": None,
+        "raw_sha256": None,
         "title": "Verbum: Word and Idea in Aquinas",
         "edition": "CWL Vol. 2 (1997, repr. 2005)",
         "parser": "verbum",
@@ -45,6 +67,12 @@ BOOK_SPECS: list[dict[str, str]] = [
     {
         "book_id": "cwl-03-insight",
         "filename": "cwl-03-insight.txt",
+        "rel_path": "corpus/books/cwl-03-insight.txt",
+        "collection": "books",
+        "source_tier": "published_book",
+        "archive_sku": None,
+        "archive_url": None,
+        "raw_sha256": None,
         "title": "Insight: A Study of Human Understanding",
         "edition": "CWL Vol. 3, 5th ed. rev. & aug. (1992, repr. 2005)",
         "parser": "insight",
@@ -52,6 +80,12 @@ BOOK_SPECS: list[dict[str, str]] = [
     {
         "book_id": "cwl-15-macroeconomic-dynamics",
         "filename": "cwl-15-macroeconomic-dynamics.txt",
+        "rel_path": "corpus/books/cwl-15-macroeconomic-dynamics.txt",
+        "collection": "books",
+        "source_tier": "published_book",
+        "archive_sku": None,
+        "archive_url": None,
+        "raw_sha256": None,
         "title": "Macroeconomic Dynamics: An Essay in Circulation Analysis",
         "edition": "CWL Vol. 15 (1999, repr. 2005)",
         "parser": "macroeconomic_dynamics",
@@ -59,6 +93,12 @@ BOOK_SPECS: list[dict[str, str]] = [
     {
         "book_id": "method-in-theology-1973",
         "filename": "method-in-theology-1973.txt",
+        "rel_path": "corpus/books/method-in-theology-1973.txt",
+        "collection": "books",
+        "source_tier": "published_book",
+        "archive_sku": None,
+        "archive_url": None,
+        "raw_sha256": None,
         "title": "Method in Theology",
         "edition": "2nd ed. (1973; UTP paperback repr. 2007, pre-CWL 14)",
         "parser": "method",
@@ -1232,6 +1272,127 @@ def parse_method(lines: list[str]) -> tuple[list[dict[str, Any]], list[dict[str,
     return zones, sections
 
 
+def parse_archival_document(
+    lines: list[str],
+    spec: dict[str, Any],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Deterministically parse a normalized archival document into zones and body sections."""
+    total = len(lines)
+    if total == 0:
+        raise ValueError(f"{spec['book_id']}: empty archival document")
+
+    sep_ln = find_line(
+        lines,
+        lambda s, _: s == "---",
+        start=1,
+        end=min(total, 80),
+        label="header separator '---'",
+    )
+    if sep_ln >= total:
+        raise ValueError(f"{spec['book_id']}: no body lines found after separator at L{sep_ln}")
+
+    ed_ln: int | None = None
+    for ln in range(2, sep_ln):
+        if lines[ln - 1].strip() == "[Editorial / Transcriber Header]":
+            ed_ln = ln
+            break
+
+    body_ln = sep_ln + 1
+    zone_starts: list[tuple[str, int]] = [("frontmatter", 1)]
+    if ed_ln is not None:
+        zone_starts.append(("editors_preface", ed_ln))
+    zone_starts.append(("body", body_ln))
+    zones = build_zones(zone_starts, total)
+
+    # Detect clean ascending numbered top-level headings (e.g., "1 Learning: Modern Style", "2 Foundations", ...)
+    numbered_candidates: list[tuple[int, int, str, str]] = []
+    expected_num = 1
+    heading_re = re.compile(r"^(\d{1,2})\.?\s+([A-Z][^\n]{1,75})$")
+    speaker_re = re.compile(r"^(?:Q|A|Question|Lonergan|Interviewer|Questioner)\s*:")
+    for ln in range(body_ln, total + 1):
+        s = lines[ln - 1].strip()
+        if not s or speaker_re.match(s):
+            continue
+        if s.endswith((".", ",", ";", "?", "!", ":")):
+            continue
+        m = heading_re.match(s)
+        if not m:
+            continue
+        num = int(m.group(1))
+        heading_title = m.group(2).strip()
+        if num == expected_num:
+            numbered_candidates.append((ln, num, heading_title, s))
+            expected_num += 1
+
+    sections: list[dict[str, Any]] = []
+    if len(numbered_candidates) >= 2:
+        first_num_ln = numbered_candidates[0][0]
+        if first_num_ln > body_ln:
+            sections.append(
+                {
+                    "id": "intro",
+                    "zone": "body",
+                    "kind": "introduction",
+                    "number": None,
+                    "title": "Introduction",
+                    "raw_heading": lines[body_ln - 1].strip(),
+                    "level": 1,
+                    "parent": None,
+                    "start_line": body_ln,
+                }
+            )
+        for ln, num, heading_title, raw_s in numbered_candidates:
+            sections.append(
+                {
+                    "id": f"sec-{num:02d}",
+                    "zone": "body",
+                    "kind": "section",
+                    "number": str(num),
+                    "title": f"{num}. {heading_title}",
+                    "raw_heading": raw_s,
+                    "level": 1,
+                    "parent": None,
+                    "start_line": ln,
+                }
+            )
+        # Optional trailing Q&A / Questions heading after the last numbered section
+        last_num_ln = numbered_candidates[-1][0]
+        for ln in range(last_num_ln + 1, total + 1):
+            s = lines[ln - 1].strip()
+            if re.match(r"^Questions(?:\s*\(|$)", s) and len(s) <= 100:
+                sections.append(
+                    {
+                        "id": "questions",
+                        "zone": "body",
+                        "kind": "section",
+                        "number": None,
+                        "title": "Questions",
+                        "raw_heading": s,
+                        "level": 1,
+                        "parent": None,
+                        "start_line": ln,
+                    }
+                )
+                break
+    else:
+        sections.append(
+            {
+                "id": "body",
+                "zone": "body",
+                "kind": "section",
+                "number": None,
+                "title": str(spec["title"]),
+                "raw_heading": lines[body_ln - 1].strip(),
+                "level": 1,
+                "parent": None,
+                "start_line": body_ln,
+            }
+        )
+
+    finalize_sections(sections, zones)
+    return zones, sections
+
+
 PARSERS: dict[str, Callable[[list[str]], tuple[list[dict[str, Any]], list[dict[str, Any]]]]] = {
     "verbum": parse_verbum,
     "insight": parse_insight,
@@ -1240,8 +1401,31 @@ PARSERS: dict[str, Callable[[list[str]], tuple[list[dict[str, Any]], list[dict[s
 }
 
 
+def load_archival_specs(registry_path: pathlib.Path | None) -> list[dict[str, Any]]:
+    if registry_path is None or not registry_path.is_file():
+        return []
+    raw = json.loads(registry_path.read_text(encoding="utf-8"))
+    works = raw.get("works", []) if isinstance(raw, dict) else []
+    specs: list[dict[str, Any]] = []
+    for entry in works:
+        collection = entry.get("collection")
+        source_tier = entry.get("source_tier")
+        if collection not in VALID_COLLECTIONS:
+            raise ValueError(f"Invalid collection {collection!r} in {registry_path}")
+        if source_tier not in VALID_SOURCE_TIERS:
+            raise ValueError(f"Invalid source_tier {source_tier!r} in {registry_path}")
+        spec = dict(entry)
+        spec.setdefault("parser", "archival_document")
+        specs.append(spec)
+    return specs
+
+
 def validate_book_structure(book: dict[str, Any]) -> None:
     book_id = book["book_id"]
+    if "collection" in book and book["collection"] not in VALID_COLLECTIONS:
+        raise ValueError(f"{book_id}: invalid collection {book['collection']!r}")
+    if "source_tier" in book and book["source_tier"] not in VALID_SOURCE_TIERS:
+        raise ValueError(f"{book_id}: invalid source_tier {book['source_tier']!r}")
     total = book["total_lines"]
     zones = book["zones"]
     if not zones:
@@ -1321,27 +1505,69 @@ def validate_book_structure(book: dict[str, Any]) -> None:
         sibs.append((s_ln, e_ln))
 
 
-def build_structure(corpus_dir: pathlib.Path) -> dict[str, Any]:
+def _parse_work_entry(
+    spec: dict[str, Any],
+    work_path: pathlib.Path,
+) -> dict[str, Any]:
+    digest, lines = read_book(work_path)
+    parser_name = spec["parser"]
+    if parser_name == "archival_document":
+        zones, sections = parse_archival_document(lines, spec)
+    else:
+        parser = PARSERS[parser_name]
+        zones, sections = parser(lines)
+
+    book_obj: dict[str, Any] = {
+        "book_id": spec["book_id"],
+        "filename": spec["filename"],
+        "rel_path": spec["rel_path"],
+        "collection": spec["collection"],
+        "source_tier": spec["source_tier"],
+        "archive_sku": spec.get("archive_sku"),
+        "archive_url": spec.get("archive_url"),
+        "raw_sha256": spec.get("raw_sha256"),
+        "title": spec["title"],
+        "edition": spec["edition"],
+        "sha256": digest,
+        "total_lines": len(lines),
+        "zones": zones,
+        "sections": sections,
+    }
+    validate_book_structure(book_obj)
+    return book_obj
+
+
+def default_registry_path() -> pathlib.Path:
+    return repo_root() / "corpus" / "manifests" / "indexed_works.json"
+
+
+def build_structure(
+    corpus_dir: pathlib.Path,
+    registry_path: pathlib.Path | None = None,
+    *,
+    allow_missing_archival: bool = False,
+) -> dict[str, Any]:
+    root = repo_root()
+    if registry_path is None:
+        registry_path = default_registry_path()
+
     books_data: list[dict[str, Any]] = []
     for spec in BOOK_SPECS:
         book_path = corpus_dir / spec["filename"]
         if not book_path.is_file():
             raise FileNotFoundError(f"Missing corpus file: {book_path}")
-        digest, lines = read_book(book_path)
-        parser = PARSERS[spec["parser"]]
-        zones, sections = parser(lines)
-        book_obj: dict[str, Any] = {
-            "book_id": spec["book_id"],
-            "filename": spec["filename"],
-            "title": spec["title"],
-            "edition": spec["edition"],
-            "sha256": digest,
-            "total_lines": len(lines),
-            "zones": zones,
-            "sections": sections,
-        }
-        validate_book_structure(book_obj)
-        books_data.append(book_obj)
+        books_data.append(_parse_work_entry(spec, book_path))
+
+    for spec in load_archival_specs(registry_path):
+        work_path = root / spec["rel_path"]
+        if not work_path.is_file():
+            if allow_missing_archival:
+                continue
+            raise FileNotFoundError(
+                f"Missing archival corpus file: {work_path} "
+                f"(pass --allow-missing-archival if checking without local gitignored archive texts)"
+            )
+        books_data.append(_parse_work_entry(spec, work_path))
 
     return {
         "schema_version": SCHEMA_VERSION,
@@ -1354,8 +1580,12 @@ def serialize_structure(data: dict[str, Any]) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
-def cmd_write(corpus_dir: pathlib.Path, output_path: pathlib.Path) -> int:
-    data = build_structure(corpus_dir)
+def cmd_write(
+    corpus_dir: pathlib.Path,
+    output_path: pathlib.Path,
+    registry_path: pathlib.Path | None = None,
+) -> int:
+    data = build_structure(corpus_dir, registry_path=registry_path, allow_missing_archival=False)
     rendered = serialize_structure(data)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(rendered, encoding="utf-8")
@@ -1363,7 +1593,7 @@ def cmd_write(corpus_dir: pathlib.Path, output_path: pathlib.Path) -> int:
         body_secs = sum(1 for s in b["sections"] if s["zone"] == "body")
         app_secs = sum(1 for s in b["sections"] if s["zone"] == "appendix")
         print(
-            f"Indexed {b['book_id']}: {b['total_lines']} lines, "
+            f"Indexed {b['book_id']} [{b['collection']}]: {b['total_lines']} lines, "
             f"{len(b['zones'])} zones, {body_secs} body sections"
             + (f", {app_secs} appendix sections" if app_secs else "")
         )
@@ -1371,13 +1601,16 @@ def cmd_write(corpus_dir: pathlib.Path, output_path: pathlib.Path) -> int:
     return 0
 
 
-def cmd_check(corpus_dir: pathlib.Path, output_path: pathlib.Path) -> int:
+def cmd_check(
+    corpus_dir: pathlib.Path,
+    output_path: pathlib.Path,
+    registry_path: pathlib.Path | None = None,
+    *,
+    allow_missing_archival: bool = False,
+) -> int:
     if not output_path.is_file():
         print(f"ERROR: Missing index file: {output_path}", file=sys.stderr)
         return 1
-
-    fresh = build_structure(corpus_dir)
-    fresh_text = serialize_structure(fresh)
 
     try:
         stored_text = output_path.read_text(encoding="utf-8")
@@ -1386,13 +1619,28 @@ def cmd_check(corpus_dir: pathlib.Path, output_path: pathlib.Path) -> int:
         print(f"ERROR: Could not read {output_path}: {exc}", file=sys.stderr)
         return 1
 
+    if stored.get("schema_version") != SCHEMA_VERSION:
+        print(
+            f"ERROR: {output_path} has schema_version={stored.get('schema_version')}, "
+            f"expected {SCHEMA_VERSION}. Run 'python3 scripts/index_corpus.py --write'.",
+            file=sys.stderr,
+        )
+        return 1
+
+    fresh = build_structure(
+        corpus_dir,
+        registry_path=registry_path,
+        allow_missing_archival=allow_missing_archival,
+    )
+    fresh_text = serialize_structure(fresh)
+
     # Explicitly check SHA-256 digests first for crisp error reporting
     stored_books = {b.get("book_id"): b for b in stored.get("books", []) if isinstance(b, dict)}
     for fb in fresh["books"]:
         bid = fb["book_id"]
         sb = stored_books.get(bid)
         if sb is None:
-            print(f"ERROR: Book {bid!r} missing from {output_path}", file=sys.stderr)
+            print(f"ERROR: Work {bid!r} missing from {output_path}", file=sys.stderr)
             return 1
         if sb.get("sha256") != fb["sha256"]:
             print(
@@ -1400,6 +1648,25 @@ def cmd_check(corpus_dir: pathlib.Path, output_path: pathlib.Path) -> int:
                 file=sys.stderr,
             )
             return 1
+
+    if allow_missing_archival:
+        # Validate structural invariants of every stored entry and exact parity for all locally present works
+        fresh_by_id = {fb["book_id"]: fb for fb in fresh["books"]}
+        for sb in stored.get("books", []):
+            validate_book_structure(sb)
+            bid = sb["book_id"]
+            if bid in fresh_by_id and sb != fresh_by_id[bid]:
+                print(
+                    f"ERROR: {output_path} entry for {bid!r} is out of date with fresh parse.",
+                    file=sys.stderr,
+                )
+                return 1
+        skipped = len(stored.get("books", [])) - len(fresh["books"])
+        print(
+            f"OK: {output_path} matches fresh parse and SHA-256 digests for {len(fresh['books'])} "
+            f"present work(s) ({skipped} missing gitignored archival work(s) schema-verified)."
+        )
+        return 0
 
     if stored != fresh or stored_text != fresh_text:
         print(
@@ -1410,7 +1677,7 @@ def cmd_check(corpus_dir: pathlib.Path, output_path: pathlib.Path) -> int:
         return 1
 
     print(
-        f"OK: {output_path} matches fresh parse and SHA-256 digests for all {len(fresh['books'])} books."
+        f"OK: {output_path} matches fresh parse and SHA-256 digests for all {len(fresh['books'])} works."
     )
     return 0
 
@@ -1424,12 +1691,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     mode.add_argument(
         "--write",
         action="store_true",
-        help="Parse corpus/books/ and write corpus/structure.json.",
+        help="Parse corpus/books/ and registered archival works, writing corpus/structure.json.",
     )
     mode.add_argument(
         "--check",
         action="store_true",
-        help="Verify corpus/structure.json matches fresh parse and book SHA-256s.",
+        help="Verify corpus/structure.json matches fresh parse and SHA-256s for all indexed works.",
     )
     parser.add_argument(
         "--corpus-dir",
@@ -1438,10 +1705,21 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Path to corpus books directory (default: corpus/books).",
     )
     parser.add_argument(
+        "--registry",
+        type=pathlib.Path,
+        default=root / "corpus" / "manifests" / "indexed_works.json",
+        help="Path to archival works registry JSON (default: corpus/manifests/indexed_works.json).",
+    )
+    parser.add_argument(
         "--output",
         type=pathlib.Path,
         default=root / "corpus" / "structure.json",
         help="Path to structure.json (default: corpus/structure.json).",
+    )
+    parser.add_argument(
+        "--allow-missing-archival",
+        action="store_true",
+        help="In --check mode, allow missing gitignored archival .txt files (still validates stored structure and all present files).",
     )
     return parser.parse_args(argv)
 
@@ -1450,8 +1728,13 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     try:
         if args.write:
-            return cmd_write(args.corpus_dir, args.output)
-        return cmd_check(args.corpus_dir, args.output)
+            return cmd_write(args.corpus_dir, args.output, registry_path=args.registry)
+        return cmd_check(
+            args.corpus_dir,
+            args.output,
+            registry_path=args.registry,
+            allow_missing_archival=args.allow_missing_archival,
+        )
     except Exception as exc:  # noqa: BLE001
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

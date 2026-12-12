@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "works": [
+    {
+      "book_id": "bla-85300dte070-healing-and-creating-in-history",
+      "filename": "bla-85300dte070-healing-and-creating-in-history.txt",
+      "rel_path": "corpus/lectures/bla-85300dte070-healing-and-creating-in-history.txt",
+      "collection": "lectures",
+      "title": "Healing and Creating in History",
+      "edition": "Bernard Lonergan Archive transcription (TC 853 A&b, June 19, 1975)",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "85300DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/85300dte070/",
+      "raw_sha256": "95068ab2a93aa48d6b11e342f6d1673cc9e64d7d5e47a9aaad258446b9b35f26",
+      "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-87100dte070-ongoing-genesis-of-methods",
+      "filename": "bla-87100dte070-ongoing-genesis-of-methods.txt",
+      "rel_path": "corpus/lectures/bla-87100dte070-ongoing-genesis-of-methods.txt",
+      "collection": "lectures",
+      "title": "The Ongoing Genesis of Methods",
+      "edition": "Bernard Lonergan Archive transcription (TC 871 A&B, March 4, 1976)",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "87100DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/87100dte070/",
+      "raw_sha256": "c340879fe1f5db008debf773b821a960fbc83019467172ceaf0b554c7c74d54e",
+      "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-94700dte070-interview-on-mathematics",
+      "filename": "bla-94700dte070-interview-on-mathematics.txt",
+      "rel_path": "corpus/lectures/bla-94700dte070-interview-on-mathematics.txt",
+      "collection": "lectures",
+      "title": "Interview on Mathematics",
+      "edition": "Bernard Lonergan Archive transcript (A947, August 30, 1976)",
+      "source_tier": "bla_tier1a_pdf",
+      "archive_sku": "94700DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/94700dte070/",
+      "raw_sha256": "b51f91e411dd53287a8388511d9a38c5ef97c3e15f798a654394c2f9e839b433",
+      "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-9a000d0e040-types-of-economic-law",
+      "filename": "bla-9a000d0e040-types-of-economic-law.txt",
+      "rel_path": "corpus/notes/bla-9a000d0e040-types-of-economic-law.txt",
+      "collection": "notes",
+      "title": "Types of Economic Law",
+      "edition": "Bernard Lonergan Archive inline transcription (A9a, 1940s)",
+      "source_tier": "bla_tier1a_inline",
+      "archive_sku": "9A000D0E040",
+      "archive_url": "https://bernardlonergan.com/archive/9a000d0e040/",
+      "raw_sha256": "b88478890da908bbe5a94520e35a0eec010ba23f9f2deb91d98440259a196876",
+      "parser": "archival_document"
+    }
+  ]
+}

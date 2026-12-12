@@ -28,6 +28,13 @@ VALID_ZONES = (
     "endnotes",
 )
 
+VALID_COLLECTIONS = (
+    "books",
+    "essays",
+    "lectures",
+    "notes",
+)
+
 
 def repo_root() -> pathlib.Path:
     return pathlib.Path(__file__).resolve().parent.parent
@@ -54,7 +61,12 @@ def resolve_book(books: dict[str, dict[str, Any]], book_id: str) -> dict[str, An
 
 
 def read_book_lines(corpus_dir: pathlib.Path, book: dict[str, Any]) -> list[str]:
-    book_path = corpus_dir / book["filename"]
+    default_books_dir = (repo_root() / "corpus" / "books").resolve()
+    rel_path = book.get("rel_path")
+    if rel_path and corpus_dir.resolve() == default_books_dir:
+        book_path = repo_root() / rel_path
+    else:
+        book_path = corpus_dir / book["filename"]
     if not book_path.is_file():
         raise FileNotFoundError(f"Corpus text not found: {book_path}")
     return book_path.read_text(encoding="utf-8").splitlines()
@@ -222,6 +234,10 @@ def cmd_outline(args: argparse.Namespace, data: dict[str, Any]) -> int:
             "book_id": book["book_id"],
             "title": book["title"],
             "edition": book["edition"],
+            "collection": book.get("collection", "books"),
+            "source_tier": book.get("source_tier"),
+            "archive_sku": book.get("archive_sku"),
+            "archive_url": book.get("archive_url"),
             "total_lines": book["total_lines"],
             "zones": book["zones"],
             "sections": sections,
@@ -231,6 +247,12 @@ def cmd_outline(args: argparse.Namespace, data: dict[str, Any]) -> int:
 
     print(f"{book['book_id']} | {book['title']}")
     print(f"Edition: {book['edition']}")
+    if book.get("collection"):
+        print(f"Collection: {book['collection']}")
+    if book.get("archive_sku"):
+        print(f"Archive SKU: {book['archive_sku']}")
+    if book.get("archive_url"):
+        print(f"Archive URL: {book['archive_url']}")
     print(f"Lines: {book['total_lines']} | SHA-256: {book['sha256']}")
     print()
     print("Zones:")
@@ -277,7 +299,23 @@ def cmd_search(
                         target_ids.append(item)
         target_books = [books_map[bid] for bid in target_ids]
     else:
-        target_books = data["books"]
+        target_books = list(data["books"])
+
+    if args.collection:
+        allowed_collections: set[str] = set()
+        for entry in args.collection:
+            for item in entry.split(","):
+                col = item.strip()
+                if not col:
+                    continue
+                if col not in VALID_COLLECTIONS:
+                    raise ValueError(
+                        f"Unknown collection {col!r}. Valid collections: {', '.join(VALID_COLLECTIONS)}"
+                    )
+                allowed_collections.add(col)
+        target_books = [
+            b for b in target_books if b.get("collection", "books") in allowed_collections
+        ]
 
     raw_zones = [z.strip() for z in args.zones.split(",") if z.strip()]
     if not raw_zones:
@@ -523,7 +561,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_search.add_argument(
         "--book",
         action="append",
-        help="Limit search to one or more book IDs (repeatable or comma-separated).",
+        help="Limit search to one or more work/book IDs (repeatable or comma-separated).",
+    )
+    p_search.add_argument(
+        "--collection",
+        action="append",
+        help="Limit search to one or more collections: books, essays, lectures, notes (repeatable or comma-separated).",
     )
     p_search.add_argument(
         "--zones",
