@@ -63,19 +63,18 @@ All primary references to Lonergan's ingested works MUST match [`scripts/cite.py
 - **Structural accompaniment:** Pair the code-formatted reference with its verified structural breadcrumb (Part / Chapter / Section, or Preface / Appendix / archival section name) as reported by `scripts/cite.py show` or `scripts/cite.py verify-ref`.
   - Example: `cwl-03-insight:L1625-L1629` (*Insight*, Part One, Ch. 3, §4.1 "Classical Laws").
 
-### Currently Ingested Work IDs (8 Works; Extensible)
-The canonical list of locally ingested texts is governed by [`corpus/CATALOG.md`](../corpus/CATALOG.md) and indexed in [`corpus/structure.json`](../corpus/structure.json) (Schema v2). Currently ingested:
-- **Books (`corpus/books/`):**
+### Currently Ingested Work IDs (31 Works; Registry-Backed)
+The canonical list of locally ingested texts is governed by [`corpus/CATALOG.md`](../corpus/CATALOG.md), registered in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json), and indexed in [`corpus/structure.json`](../corpus/structure.json) (Schema v2). Currently ingested:
+- **Books (`corpus/books/`, 4 works):**
   - `cwl-02-verbum` — *Verbum: Word and Idea in Aquinas* (CWL Vol. 2, 1997/2005)
   - `cwl-03-insight` — *Insight: A Study of Human Understanding* (CWL Vol. 3, 5th ed., 1992/2005)
   - `cwl-15-macroeconomic-dynamics` — *Macroeconomic Dynamics: An Essay in Circulation Analysis* (CWL Vol. 15, 1999/2005)
   - `method-in-theology-1973` — *Method in Theology* (2nd ed., 1973/2007 — pre-CWL, distinct from CWL Vol. 14)
-- **Lectures & Interviews (`corpus/lectures/`):**
-  - `bla-85300dte070-healing-and-creating-in-history` — *Healing and Creating in History* (June 19, 1975 Lonergan Workshop lecture transcription; `85300DTE070`)
-  - `bla-87100dte070-ongoing-genesis-of-methods` — *The Ongoing Genesis of Methods* (March 4, 1976 Mathers Lecture 3 transcription; `87100DTE070`)
-  - `bla-94700dte070-interview-on-mathematics` — *Interview on Mathematics* (August 30, 1976 interview with Paul Manning; `94700DTE070`)
-- **Archival Notes (`corpus/notes/`):**
-  - `bla-9a000d0e040-types-of-economic-law` — *Types of Economic Law* (1940s archival note fragment; `9A000D0E040`)
+- **Promoted Bernard Lonergan Archive works (`bla-<sku>-<slug>`, 27 works: 21 in `corpus/lectures/`, 6 in `corpus/notes/`):**
+  - Acquired across [`corpus/manifests/pilot-v1.json`](../corpus/manifests/pilot-v1.json) (4 works) and [`corpus/manifests/wave-1.json`](../corpus/manifests/wave-1.json) (23 promoted `PASS_TIER1A` works; `8630ADTE060` held at `REOCR_TIER2B`).
+  - Representative `corpus/lectures/` IDs: `bla-85300dte070-healing-and-creating-in-history`, `bla-86700dte070-religious-experience`, `bla-87100dte070-ongoing-genesis-of-methods`, `bla-94700dte070-interview-on-mathematics`, `bla-43200dte060-qa-dimensions-of-meaning`, `bla-809a0dte070-lw-1974-qa-1`.
+  - Representative `corpus/notes/` IDs: `bla-9a000d0e040-types-of-economic-law`, `bla-8730adte060-mediation-notes`, `bla-35100dte050-practical-value-of-insight-fragment`, `bla-38100dte050-insight-ch10-s8-deleted-fragment`, `bla-472a0dte060-method-internal-problem-rejected-page`.
+  - Use [`corpus/CATALOG.md`](../corpus/CATALOG.md) and [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json) as the authoritative registry for all 27 archival IDs rather than duplicating them across notes.
 
 ### Referencing Uningested Lonergan Works
 - Explicitly tag references to Lonergan works not yet ingested into `corpus/` as `[not yet locally ingested]`.
@@ -88,8 +87,9 @@ The canonical list of locally ingested texts is governed by [`corpus/CATALOG.md`
 3. **Distinguish textual strata explicitly:**
    - **Lonergan's body text (`body` zone):** Primary authorial argument. Must pass `python3 scripts/cite.py verify-ref <ref> --body-only`.
    - **Lonergan's authorial endnotes / appendices (`endnotes`, `appendix` zones):** Permitted *only* when explicitly labeled as `[authorial endnote]` or `[appendix]` (and verified without `--body-only`).
-   - **Editorial apparatus (`editors_preface`, `editorial_notes`, `lexicon`, or bracketed editorial insertions inside CWL or archival texts):** Always attribute explicitly to the editors or transcribers (e.g., Crowe & Doran in CWL 2/3; Lawrence, Byrne & Hefling in CWL 15; archive transcriber headers in `bla-*` files), never to Lonergan. Where CWL 15 preserves composition-date markers (`[1944]`, `[1978]`, `[1980]`, `|1982|`), note the stratum when tracing development.
-   - **Speaker-turn attribution in interviews and Q&A transcripts (`Q:` / `A:`, `Question:` / `Lonergan:`):** Preserve verbatim speaker labels when quoting interviews or workshop Q&As (such as `bla-94700dte070-interview-on-mathematics` or closing Q&A turns in lecture transcripts). **Never attribute interviewer or questioner (`Q:` / `Question:`) prompts, premises, or terminology to Lonergan**; anchor claims about Lonergan's own position strictly to his `A:` / `Lonergan:` responses, and explicitly note when a questioner supplied the framing.
+   - **Editorial apparatus (`editors_preface`, `editorial_notes`, `lexicon`, or inline editorial insertions inside `body`):** Always attribute explicitly to the editors or transcribers (e.g., Crowe & Doran in CWL 2/3; Lawrence, Byrne & Hefling in CWL 15; archive transcriber headers in `bla-*` files), never to Lonergan. Where CWL 15 preserves composition-date markers (`[1944]`, `[1978]`, `[1980]`, `|1982|`), note the stratum when tracing development. Likewise, inline bracketed editorial glosses (`[RD: ...]`) or closing archival remarks embedded inside `body` (e.g., in `bla-472a0dte060-method-internal-problem-rejected-page` or `bla-35100dte050-practical-value-of-insight-fragment`) must be treated strictly as editorial apparatus, never as Lonergan's own prose.
+   - **Speaker-turn attribution in interviews and Q&A transcripts (`Q:` / `A:`, `Question:` / `Lonergan:`):** Preserve verbatim speaker labels when quoting interviews or workshop Q&As (such as `bla-94700dte070-interview-on-mathematics` or the 1974–1979 Lonergan Workshop Q&As). **Never attribute interviewer or questioner (`Q:` / `Question:`) prompts, premises, or terminology to Lonergan**; anchor claims about Lonergan's own position strictly to his `A:` / `Lonergan:` responses, and explicitly note when a questioner supplied the framing. In early transcripts where questioner and Lonergan paragraphs alternate without explicit speaker prefixes (e.g., `bla-43200dte060-qa-dimensions-of-meaning`), verify speaker identity from surrounding context before citing and note the unlabelled turn structure explicitly.
+   - **Pre-publication and deleted archival draft witnesses:** Drafts, rejected pages, and deleted typescript sheaves (`bla-35100dte050-practical-value-of-insight-fragment`, `bla-38100dte050-insight-ch10-s8-deleted-fragment`, `bla-472a0dte060-method-internal-problem-rejected-page`) must always be cited explicitly as pre-publication or deleted archival draft witnesses and **never conflated with published CWL editions**.
    - **Our interpretive synthesis:** Clearly separate workspace reconstruction, paraphrase, and contemporary application from primary quotations and verified citations.
 
 ### Verification Commands

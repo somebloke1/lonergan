@@ -9,7 +9,7 @@ updated: 2026-12-12
 
 This document proposes a concrete, repeatable, and legally conservative strategy for identifying, triaging, and ingesting **easily-ingested primary sources authored by Bernard Lonergan** from the Bernard Lonergan Archive (`https://bernardlonergan.com/search/`). It aligns with [`AGENTS.md`](../AGENTS.md), [`docs/METHOD.md`](METHOD.md), [`docs/CONVENTIONS.md`](CONVENTIONS.md), [`corpus/CATALOG.md`](../corpus/CATALOG.md), and [`scripts/README.md`](../scripts/README.md).
 
-**Scope boundary:** This strategy is grounded in respectful public inspection conducted on `2026-12-12` (metadata queries, public UI/sitemap/RSS inspection, and a bounded 5-PDF text-layer probe cleaned up immediately from `/tmp`). **No bulk crawl has been executed.** On `2026-12-12`, the bounded 4+1 Archive Pilot defined in Section 6.2–6.3 was executed via [`scripts/ingest_archive.py`](../scripts/ingest_archive.py) and passed all acceptance criteria (4 Tier 1A works promoted; `23640DTE070` held at `REVIEW_TIER2A` and not promoted).
+**Scope boundary:** This strategy is grounded in respectful public inspection conducted on `2026-12-12` (metadata queries, public UI/sitemap/RSS inspection, and a bounded 5-PDF text-layer probe cleaned up immediately from `/tmp`). **No bulk crawl has been executed.** On `2026-12-12`, both the bounded 4+1 Archive Pilot (Section 6.2–6.3; 4 Tier 1A works promoted, `23640DTE070` held at `REVIEW_TIER2A`) and the **Wave 1 Tier 1A Batch** (Section 6.4; [`corpus/manifests/wave-1.json`](../corpus/manifests/wave-1.json); 23 Tier 1A works promoted, `8630ADTE060` held at `REOCR_TIER2B` due to multi-page German historical-theology quotations) were executed via [`scripts/ingest_archive.py`](../scripts/ingest_archive.py), bringing the indexed corpus to **31 works total** (4 books, 21 lectures/Q&As, 6 archival notes).
 
 ---
 
@@ -154,7 +154,9 @@ To establish objective extraction gates rather than guessing from catalog descri
 
 The following five waves target **verified sole-Lonergan primary items** on `bernardlonergan.com` that directly extend our four-book corpus (`cwl-02-verbum`, `cwl-03-insight`, `cwl-15-macroeconomic-dynamics`, `method-in-theology-1973`) and reinforce active workspace vertical slices ([`interpretations/implicit-definition-and-pure-conjugates.md`](../interpretations/implicit-definition-and-pure-conjugates.md), [`interpretations/cognitional-structure-and-verbum.md`](../interpretations/cognitional-structure-and-verbum.md), [`correlations/cognitional-structure-and-frontier-ai.md`](../correlations/cognitional-structure-and-frontier-ai.md), [`interpretations/macroeconomic-circulation-analysis.md`](../interpretations/macroeconomic-circulation-analysis.md), [`interpretations/bias-decline-and-healing-in-history.md`](../interpretations/bias-decline-and-healing-in-history.md), and [`phenomena/ai-capex-cycle-and-financialization.md`](../phenomena/ai-capex-cycle-and-financialization.md)).
 
-### Wave 1 — Born-Digital Lecture & Interview Transcripts (Expected Tier 1A-PDF, Highest Immediate Leverage)
+### Wave 1 — Born-Digital Lecture & Interview Transcripts (Tier 1A-PDF — **100% Ingested**)
+
+*Status (`2026-12-12`): All 6 Wave 1 candidates are now promoted and indexed (`85300DTE070`, `87100DTE070`, and `94700DTE070` in [`pilot-v1.json`](../corpus/manifests/pilot-v1.json); `86700DTE070`, `86900DTE070`, and `99100DTE080` in [`wave-1.json`](../corpus/manifests/wave-1.json)), alongside `814A0DTE070` (*Sacralization and Secularization*, June 20, 1974) added in Wave 1.*
 
 | SKU | Archival Ref / Date | Title | Permalink | Workspace Alignment |
 |---|---|---|---|---|
@@ -165,7 +167,9 @@ The following five waves target **verified sole-Lonergan primary items** on `ber
 | `94700DTE070` | `A947` (Aug 30, 1976) | *Interview on Mathematics - Transcript* *(Paul Manning; probed: Tier 1A)* | `https://bernardlonergan.com/archive/94700dte070/` | Primary biographical/methodological witness on Lonergan's mathematical training and formal reasoning for Slice 1. |
 | `99100DTE080` | `TC 991` (1980s) | *Transcript of excerpt from Morfin Interview* | `https://bernardlonergan.com/archive/99100dte080/` | Late-career retrospective interview clarifying methodological shifts. |
 
-### Wave 2 — Lonergan Workshop & Institute Q&A / Course Transcripts (Expected Tier 1A-PDF)
+### Wave 2 — Lonergan Workshop & Institute Q&A / Course Transcripts (Tier 1A-PDF — **14 Q&As Ingested; 1970 BC Institute Deferred**)
+
+*Status (`2026-12-12`): All 14 Q&A transcripts in rows 1–5 (`43200DTE060`, `91800DTE070`, 1974 LW Q&As 1–5 including `813A0ATE070`, 1975 LW Q&As 1/2/4/5, and 1979 BC Q&As `96300DTE070`, `96400DTE070`, `2966ADTE070`) are now promoted and indexed via [`wave-1.json`](../corpus/manifests/wave-1.json). The 1970 Boston College Institute series (`597BCDTE070`–`609BCDTE070`) remains queued for a future wave.*
 
 | SKU(s) | Archival Ref / Date | Title / Series | Permalink(s) | Workspace Alignment |
 |---|---|---|---|---|
@@ -176,7 +180,9 @@ The following five waves target **verified sole-Lonergan primary items** on `ber
 | `96300DTE070`, `96400DTE070`, `2966ADTE070` | `TC 963–964`, `966_M10A` (1979) | *1979 LW Q&As 1–2 & 1979 Method Course Q&A* | `https://bernardlonergan.com/archive/96300dte070/` (etc.) | Late Boston College clarifications on method and praxis. |
 | `597BCDTE070`–`609BCDTE070` | `BC70-4A`..`10B` (June 1970) | *1970 Boston College Institute on Method in Theology* | `https://bernardlonergan.com/archive/597bcdte070/` (etc.) | Pre-publication spoken exposition of `method-in-theology-1973` drafts. |
 
-### Wave 3 — Inline Plain-Text Archival Notes & Early Fragments (Verified Tier 1A-HTML)
+### Wave 3 — Inline Plain-Text Archival Notes & Early Fragments (Tier 1A-HTML — **100% Ingested**)
+
+*Status (`2026-12-12`): All 5 Wave 3 inline archival notes are now promoted and indexed (`9A000D0E040` in [`pilot-v1.json`](../corpus/manifests/pilot-v1.json); `52700DTEL60`, `472A0DTE060`, `35100DTE050`, and `38100DTE050` in [`wave-1.json`](../corpus/manifests/wave-1.json)). Wave 1 also tested two 1960s Georgetown Institute PDF notes: `8730ADTE060` (*Mediation*) promoted as `PASS_TIER1A`, while `8630ADTE060` (*History*) was held at `REOCR_TIER2B` (`13.33%` English OOV due to multi-page German historical-theology quotations).*
 
 | SKU | Archival Ref / Date | Title | Inline Chars | Permalink | Workspace Alignment |
 |---|---|---|---:|---|---|
@@ -355,4 +361,14 @@ On `2026-12-12`, the bounded **4+1 Archive Pilot** was executed via [`scripts/in
 3. **[PASS]** Automated quality gates returned `PASS_TIER1A` for items 1–4 (promoted and registered in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json)) and `REVIEW_TIER2A` for item 5 (`23640DTE070`, held out of `corpus/essays/` and `corpus/structure.json`).
 4. **[PASS]** Schema v2 indexing (`corpus/structure.json`, 8 total indexed works), `python3 scripts/index_corpus.py --check`, `python3 scripts/cite.py verify-ref <work-id>:L<start>-L<end> --body-only`, and `python3 -m unittest discover -s tests` all pass with zero regressions and zero copyrighted full texts tracked in Git.
 
-**Status:** 4+1 Archive Pilot completed and verified on `2026-12-12` (4 Tier 1A works promoted; `23640DTE070` held at `REVIEW_TIER2A`). Pipeline implementation lives in [`scripts/ingest_archive.py`](../scripts/ingest_archive.py), pilot manifest in [`corpus/manifests/pilot-v1.json`](../corpus/manifests/pilot-v1.json), and active archival index registry in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json). Ready for future approved waves under the same gating and zero-leak rules.
+### 6.4 Executed Wave 1 Tier 1A Batch (24 SKUs — Completed `2026-12-12`)
+
+On `2026-12-12`, the bounded **Wave 1 Tier 1A Batch** (24 curated sole-Lonergan SKUs) was executed via [`scripts/ingest_archive.py`](../scripts/ingest_archive.py) with full per-SKU metrics and SHA-256 digests recorded in [`corpus/manifests/wave-1.json`](../corpus/manifests/wave-1.json) and promoted works registered in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json):
+
+- **Promoted (`23` `PASS_TIER1A` works):**
+  - **Major lectures (`3`, `corpus/lectures/`):** `86700DTE070` (*Religious Experience*), `86900DTE070` (*Religious Knowledge*), and `814A0DTE070` (*Sacralization and Secularization*).
+  - **Interviews & Q&A transcripts (`15`, `corpus/lectures/`):** `99100DTE080`, `43200DTE060`, `91800DTE070`, 1974 LW Q&As 1–5 (`809A0DTE070`, `810A0DTE070`, `812A0DTE070`, `813A0ATE070`, `815A0DTE070`), 1975 LW Q&As 1, 2, 4, 5 (`84900DTE070`, `85000DTE070`, `85200DTE070`, `85400DTE070`, with deterministic Word margin line-number stripping on `85200DTE070`), and 1979 BC Q&As (`96300DTE070`, `96400DTE070`, `2966ADTE070`).
+  - **Archival notes & pre-publication draft witnesses (`5`, `corpus/notes/`):** `8730ADTE060` (*Mediation*), `52700DTEL60`, `472A0DTE060`, `35100DTE050`, and `38100DTE050`.
+- **Held (`1` item, NOT promoted):** `8630ADTE060` (*History*, Georgetown Institute Notes) was automatically held at `REOCR_TIER2B` (`13.33%` OOV `> 6%`) because pages 12 and 18–21 contain multi-page German historical-theology quotations alongside Latin/French terms. Held pending multilingual gate support rather than relaxing English OOV thresholds.
+
+**Status:** Both the 4+1 Archive Pilot ([`corpus/manifests/pilot-v1.json`](../corpus/manifests/pilot-v1.json)) and the Wave 1 Tier 1A Batch ([`corpus/manifests/wave-1.json`](../corpus/manifests/wave-1.json)) are completed and verified on `2026-12-12`: **31 indexed works total** (4 books in `corpus/books/`, 21 lectures/Q&As in `corpus/lectures/`, 6 archival notes in `corpus/notes/`), with `23640DTE070` (`REVIEW_TIER2A`) and `8630ADTE060` (`REOCR_TIER2B`) held out of the indexed corpus. Pipeline implementation lives in [`scripts/ingest_archive.py`](../scripts/ingest_archive.py) and the active archival index registry in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json). Strategy Waves 1 and 3 are 100% ingested; future waves (1970 BC Institute, Tier 2A QC, multilingual gate support) remain gated under the same zero-leak rules.

@@ -8,7 +8,7 @@ This workspace integrates rigorous textual interpretation of Bernard Lonergan's 
 
 | Path | Ownership & Purpose | Constraints |
 |---|---|---|
-| `corpus/` | Read-only primary source texts (`corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`), raw archive staging (`corpus/_raw/`), and tracked provenance metadata (`corpus/CATALOG.md`, `corpus/structure.json`, `corpus/manifests/`). Currently indexes 8 works (4 books, 3 lectures, 1 archival note). | **Read-only & gitignored primary texts.** Never edit, reformat, strip, or overwrite bytes in `corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`, or `corpus/_raw/`. All five directories are gitignored because they hold copyrighted texts or raw downloads; `corpus/CATALOG.md`, `corpus/structure.json`, and `corpus/manifests/` remain tracked. Place derived indexes and metadata outside those gitignored directories. |
+| `corpus/` | Read-only primary source texts (`corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`), raw archive staging (`corpus/_raw/`), and tracked provenance metadata (`corpus/CATALOG.md`, `corpus/structure.json`, `corpus/manifests/`). Currently indexes 31 works (4 books, 21 lectures/Q&As, 6 archival notes). | **Read-only & gitignored primary texts.** Never edit, reformat, strip, or overwrite bytes in `corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`, or `corpus/_raw/`. All five directories are gitignored because they hold copyrighted texts or raw downloads; `corpus/CATALOG.md`, `corpus/structure.json`, and `corpus/manifests/` remain tracked. Place derived indexes and metadata outside those gitignored directories. |
 | `interpretations/` | Close readings and explanatory studies of Lonergan's texts (implicit definitions, pure conjugates, heuristic structures, functional specialties, cross-work development). | Ground all claims in exact primary passages and distinguish textual strata. |
 | `phenomena/` | Grounded empirical and technical accounts of contemporary phenomena studied on their own terms. | Cite explicit, verifiable external sources; do not force Lonerganian vocabulary onto raw empirical documentation. |
 | `correlations/` | Integrated studies bringing Lonergan's explanatory structures into bidirectional contact with documented phenomena. | Must build on grounded textual and empirical evidence and satisfy the correlation discipline in `docs/METHOD.md`. |
@@ -20,15 +20,14 @@ This workspace integrates rigorous textual interpretation of Bernard Lonergan's 
 
 ### Canonical Reference Format
 Anchor every textual claim about Lonergan to:
-1. **Edition-explicit work ID** matching the file stem in `corpus/CATALOG.md` — **Currently ingested work IDs (8 indexed works; extensible via `corpus/CATALOG.md` and `corpus/manifests/indexed_works.json`)**:
-   - `cwl-02-verbum` (*Verbum: Word and Idea in Aquinas*, CWL Vol. 2, 1997/2005, `corpus/books/`)
-   - `cwl-03-insight` (*Insight*, CWL Vol. 3, 5th ed., 1992/2005, `corpus/books/`)
-   - `cwl-15-macroeconomic-dynamics` (*Macroeconomic Dynamics*, CWL Vol. 15, 1999/2005, `corpus/books/`)
-   - `method-in-theology-1973` (*Method in Theology*, 2nd ed., 1973/2007 — **pre-CWL**, distinct from CWL Vol. 14, `corpus/books/`)
-   - `bla-85300dte070-healing-and-creating-in-history` (*Healing and Creating in History*, 1975 lecture transcription, `corpus/lectures/`)
-   - `bla-87100dte070-ongoing-genesis-of-methods` (*The Ongoing Genesis of Methods*, 1976 Mathers Lecture 3, `corpus/lectures/`)
-   - `bla-94700dte070-interview-on-mathematics` (*Interview on Mathematics*, 1976 Paul Manning interview, `corpus/lectures/`)
-   - `bla-9a000d0e040-types-of-economic-law` (*Types of Economic Law*, 1940s archival note fragment, `corpus/notes/`)
+1. **Edition-explicit work ID** matching the file stem in [`corpus/CATALOG.md`](corpus/CATALOG.md) — **Currently ingested work IDs (31 indexed works; authoritative registry in [`corpus/CATALOG.md`](corpus/CATALOG.md) and [`corpus/manifests/indexed_works.json`](corpus/manifests/indexed_works.json))**:
+   - **Published books (`corpus/books/`, 4 works):**
+     - `cwl-02-verbum` (*Verbum: Word and Idea in Aquinas*, CWL Vol. 2, 1997/2005)
+     - `cwl-03-insight` (*Insight*, CWL Vol. 3, 5th ed., 1992/2005)
+     - `cwl-15-macroeconomic-dynamics` (*Macroeconomic Dynamics*, CWL Vol. 15, 1999/2005)
+     - `method-in-theology-1973` (*Method in Theology*, 2nd ed., 1973/2007 — **pre-CWL**, distinct from CWL Vol. 14)
+   - **Promoted Bernard Lonergan Archive works (`bla-<sku>-<slug>`, 27 works: 21 in `corpus/lectures/`, 6 in `corpus/notes/`):**
+     - Named by immutable archive SKU (`bla-<sku-lowercase>-<short-kebab-slug>`) across [`corpus/manifests/pilot-v1.json`](corpus/manifests/pilot-v1.json) (4 works) and [`corpus/manifests/wave-1.json`](corpus/manifests/wave-1.json) (23 promoted works; `8630ADTE060` held at `REOCR_TIER2B`). Representative examples: `bla-85300dte070-healing-and-creating-in-history`, `bla-86700dte070-religious-experience`, `bla-87100dte070-ongoing-genesis-of-methods`, `bla-94700dte070-interview-on-mathematics` (`corpus/lectures/`); `bla-9a000d0e040-types-of-economic-law`, `bla-38100dte050-insight-ch10-s8-deleted-fragment` (`corpus/notes/`). Consult [`corpus/CATALOG.md`](corpus/CATALOG.md) and [`corpus/manifests/indexed_works.json`](corpus/manifests/indexed_works.json) for the full authoritative list.
 2. **Structural location**: Part, chapter, and section heading (or preface, appendix, or archival fragment/section name).
 3. **Exact 1-based line range** in `corpus/<collection>/<work-id>.txt` (where `<collection>` is `books`, `essays`, `lectures`, or `notes`), formatted as `<work-id>:L<start>-L<end>` (e.g., `cwl-03-insight:L1234-L1240`, or single line `cwl-03-insight:L1234`).
 4. **Archive catalog copyright boundary:** Never copy Robert M. Doran's `© Copyright 2017` Bernard Lonergan Archive catalog `description` text into tracked files (`corpus/CATALOG.md`, `corpus/manifests/`, `docs/`, `interpretations/`, etc.); write concise original provenance notes instead.
@@ -49,7 +48,7 @@ Every interpretation or correlation must keep four strata visibly distinct:
 - You may use indexes and lexicons to locate candidate topics, but every substantive citation must resolve to body text or explicitly labeled authorial/editorial notes.
 
 ### Corpus-Boundary Humility
-- **Never claim Lonergan "never addressed X" or treat the locally ingested subset as his complete oeuvre.** The eight works currently ingested across `corpus/books/`, `corpus/lectures/`, and `corpus/notes/` are only an initial subset of Lonergan's broader corpus (the 25-volume *Collected Works*, standalone editions, essays, lectures, Q&A transcripts, interviews, and archival manuscripts cataloged in `corpus/CATALOG.md`).
+- **Never claim Lonergan "never addressed X" or treat the locally ingested subset as his complete oeuvre.** The 31 works currently ingested across `corpus/books/`, `corpus/lectures/`, and `corpus/notes/` are only an initial subset of Lonergan's broader corpus (the 25-volume *Collected Works*, standalone editions, essays, lectures, Q&A transcripts, interviews, and archival manuscripts cataloged in `corpus/CATALOG.md`).
 - Scope every textual claim, developmental thesis, and perceived gap strictly to the works actually inspected, and flag relevant uningested CWL or archival works as open checkpoints for future verification.
 
 ### Referencing Uningested Lonergan Works
