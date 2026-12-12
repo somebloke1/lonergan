@@ -23,9 +23,11 @@ CITE_SCRIPT = SCRIPTS_DIR / "cite.py"
 sys.path.insert(0, str(SCRIPTS_DIR))
 import index_corpus  # noqa: E402
 import ingest_archive  # noqa: E402
+import qc_tier2  # noqa: E402
 
 MANIFEST_PATH = REPO_ROOT / "corpus" / "manifests" / "pilot-v1.json"
 WAVE1_MANIFEST_PATH = REPO_ROOT / "corpus" / "manifests" / "wave-1.json"
+TIER2_MANIFEST_PATH = REPO_ROOT / "corpus" / "manifests" / "tier2-qc-pilot.json"
 REGISTRY_PATH = REPO_ROOT / "corpus" / "manifests" / "indexed_works.json"
 PILOT_PROMOTED_IDS = (
     "bla-85300dte070-healing-and-creating-in-history",
@@ -160,23 +162,126 @@ class CorpusStructureTests(unittest.TestCase):
         self.assertTrue(MANIFEST_PATH.is_file(), f"Missing {MANIFEST_PATH}")
         manifest_text = MANIFEST_PATH.read_text(encoding="utf-8")
         # Public-repo copyright hygiene: no copied Robert Doran 2017 description notice in manifest
-        self.assertNotIn("Copyright 2017 by Robert M. Doran", manifest_text)
+        for notice in qc_tier2.DORAN_COPYRIGHT_SUBSTRINGS:
+            self.assertNotIn(notice, manifest_text.lower())
 
         manifest = json.loads(manifest_text)
         items_by_sku = {item["sku"]: item for item in manifest["items"]}
         self.assertIn("23640DTE070", items_by_sku)
         ir = items_by_sku["23640DTE070"]
+        # Immutable Stage 3 pilot-v1.json record must STILL prove ingest_archive.py held 23640DTE070
         self.assertEqual(ir["gate_verdict"], "REVIEW_TIER2A")
         self.assertEqual(ir["ingest_status"], "held_for_review")
         self.assertIsNone(ir["rel_path"])
         self.assertIsNone(ir["text_sha256"])
 
-        # Must NOT be promoted to corpus/essays/, indexed_works.json, or structure.json
-        self.assertFalse((REPO_ROOT / "corpus" / "essays" / "bla-23640dte070-insight-revisited.txt").exists())
-        self.assertNotIn("bla-23640dte070-insight-revisited", self.books_by_id)
+        # Subsequent promotion is governed strictly by corpus/manifests/tier2-qc-pilot.json
+        self.assertTrue(TIER2_MANIFEST_PATH.is_file(), f"Missing {TIER2_MANIFEST_PATH}")
+        tier2_manifest = json.loads(TIER2_MANIFEST_PATH.read_text(encoding="utf-8"))
+        t2_by_sku = {item["sku"]: item for item in tier2_manifest["items"]}
+        self.assertIn("23640DTE070", t2_by_sku)
+        t2_ir = t2_by_sku["23640DTE070"]
+        self.assertEqual(t2_ir["source_tier"], "bla_tier2a_qc")
+        self.assertEqual(t2_ir["ingest_status"], "promoted")
+        self.assertTrue(t2_ir["qc_summary"]["second_pass_verified"])
+
+        cid = "bla-23640dte070-insight-revisited"
+        expected_rel = "corpus/essays/bla-23640dte070-insight-revisited.txt"
+        self.assertIn(cid, self.books_by_id)
+        self.assertEqual(self.books_by_id[cid]["collection"], "essays")
+        self.assertEqual(self.books_by_id[cid]["source_tier"], "bla_tier2a_qc")
+        self.assertEqual(self.books_by_id[cid]["rel_path"], expected_rel)
+        self.assertEqual(self.books_by_id[cid]["sha256"], t2_ir["text_sha256"])
+
         registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
-        reg_ids = {w["book_id"] for w in registry["works"]}
-        self.assertNotIn("bla-23640dte070-insight-revisited", reg_ids)
+        reg_by_id = {w["book_id"]: w for w in registry["works"]}
+        self.assertIn(cid, reg_by_id)
+        self.assertEqual(reg_by_id[cid]["collection"], "essays")
+        self.assertEqual(reg_by_id[cid]["source_tier"], "bla_tier2a_qc")
+        self.assertEqual(reg_by_id[cid]["rel_path"], expected_rel)
+
+        ir_path = REPO_ROOT / expected_rel
+        if (REPO_ROOT / "corpus" / "essays").is_dir():
+            self.assertTrue(ir_path.is_file(), f"Missing promoted local file {ir_path}")
+            self.assertEqual(hashlib.sha256(ir_path.read_bytes()).hexdigest(), t2_ir["text_sha256"])
+
+    def test_tier2_qc_pilot_manifest_hygiene_and_promotion_boundary(self) -> None:
+        self.assertTrue(TIER2_MANIFEST_PATH.is_file(), f"Missing {TIER2_MANIFEST_PATH}")
+        manifest_text = TIER2_MANIFEST_PATH.read_text(encoding="utf-8")
+        manifest_lower = manifest_text.lower()
+        for notice in qc_tier2.DORAN_COPYRIGHT_SUBSTRINGS:
+            self.assertNotIn(notice, manifest_lower, f"Doran copyright text leaked in {TIER2_MANIFEST_PATH.name}")
+
+        manifest = json.loads(manifest_text)
+        items_by_sku = {item["sku"]: item for item in manifest["items"]}
+        forbidden_keys = set(qc_tier2.FORBIDDEN_MANIFEST_ITEM_KEYS) | {
+            "full_text",
+            "body_text",
+            "raw_ocr_text",
+        }
+        for item in manifest["items"]:
+            self.assertTrue(
+                set(item.keys()).isdisjoint(forbidden_keys),
+                f"Forbidden text/snippet key in {item.get('sku')}: {set(item.keys()) & forbidden_keys}",
+            )
+
+        registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+        reg_by_id = {w["book_id"]: w for w in registry["works"]}
+
+        expected_specs = (
+            (
+                "23640DTE070",
+                "bla-23640dte070-insight-revisited",
+                "bla_tier2a_qc",
+                "essays",
+                "corpus/essays/bla-23640dte070-insight-revisited.txt",
+                "L22-L28",
+            ),
+            (
+                "18420DTE050",
+                "bla-18420dte050-general-character-of-mathematical-logic",
+                "bla_tier2b_reocr_qc",
+                "notes",
+                "corpus/notes/bla-18420dte050-general-character-of-mathematical-logic.txt",
+                "L31-L35",
+            ),
+        )
+        for sku, cid, tier, collection, expected_rel, body_span in expected_specs:
+            self.assertIn(sku, items_by_sku)
+            item = items_by_sku[sku]
+            self.assertEqual(item["corpus_id"], cid)
+            self.assertEqual(item["source_tier"], tier)
+            self.assertEqual(item["collection"], collection)
+            self.assertEqual(item["ingest_status"], "promoted")
+            self.assertTrue(item["qc_summary"]["second_pass_verified"])
+            self.assertEqual(item["qc_summary"]["post_qc_artifact_hits"], 0)
+
+            self.assertIn(cid, reg_by_id)
+            reg_entry = reg_by_id[cid]
+            self.assertEqual(reg_entry["rel_path"], expected_rel)
+            self.assertEqual(reg_entry["collection"], collection)
+            self.assertEqual(reg_entry["source_tier"], tier)
+            self.assertEqual(reg_entry["archive_sku"], sku)
+            self.assertEqual(reg_entry["raw_sha256"], item["raw_sha256"])
+
+            self.assertIn(cid, self.books_by_id)
+            struct_entry = self.books_by_id[cid]
+            self.assertEqual(struct_entry["rel_path"], expected_rel)
+            self.assertEqual(struct_entry["collection"], collection)
+            self.assertEqual(struct_entry["source_tier"], tier)
+            self.assertEqual(struct_entry["sha256"], item["text_sha256"])
+
+            local_path = REPO_ROOT / expected_rel
+            if local_path.is_file():
+                self.assertEqual(hashlib.sha256(local_path.read_bytes()).hexdigest(), item["text_sha256"])
+
+            ok = run_cli(CITE_SCRIPT, "verify-ref", f"{cid}:{body_span}", "--body-only")
+            self.assertEqual(ok.returncode, 0, ok.stderr)
+            self.assertIn(f"OK: {cid} | body |", ok.stdout)
+
+            rej = run_cli(CITE_SCRIPT, "verify-ref", f"{cid}:L1-L5", "--body-only")
+            self.assertNotEqual(rej.returncode, 0)
+            self.assertIn("non-body zone", rej.stderr)
 
     def test_wave_manifests_hygiene_and_promotion_boundary(self) -> None:
         wave_paths = sorted((REPO_ROOT / "corpus" / "manifests").glob("wave-*.json"))
@@ -1309,6 +1414,464 @@ class WorkspaceIntegrityTests(unittest.TestCase):
 
         self.assertGreaterEqual(checked_notes, 5)
         self.assertEqual(unknown, [], "Unknown register_terms:\n" + "\n".join(unknown))
+
+
+class Tier2QcWorkflowTests(unittest.TestCase):
+    def _build_passing_fixture(
+        self,
+        tmp_root: pathlib.Path,
+        *,
+        sku: str,
+        corpus_id: str,
+        collection: str,
+        tier: str,
+        body_text: str,
+        editorial_header: str = "",
+        illegible_count: int = 0,
+        notation_conventions: list[str] | None = None,
+    ) -> tuple[pathlib.Path, pathlib.Path]:
+        """Create a complete, self-consistent synthetic QC workspace ready to pass all 5 gates."""
+        from PIL import Image
+
+        raw_pdf_path, _ = qc_tier2.raw_sku_paths(tmp_root, sku)
+        raw_pdf_path.parent.mkdir(parents=True, exist_ok=True)
+        pdf_bytes = f"%PDF-1.4 synthetic {sku}\n".encode("utf-8")
+        raw_pdf_path.write_bytes(pdf_bytes)
+        pdf_sha = qc_tier2.sha256_bytes(pdf_bytes)
+
+        sku_dir = qc_tier2.qc_sku_dir(tmp_root, sku)
+        raw_pages_dir = sku_dir / "raw_pages"
+        working_dir = sku_dir / "working_pages"
+        strips_subdir = "strips" if tier == "bla_tier2a_qc" else "bands"
+        strips_dir = sku_dir / strips_subdir
+        cand_pages_dir = sku_dir / "candidate_pages"
+        for d in (raw_pages_dir, working_dir, strips_dir, cand_pages_dir):
+            d.mkdir(parents=True, exist_ok=True)
+
+        raw_png = raw_pages_dir / "p-001.png"
+        w1_png = working_dir / "p-001-masked-1x.png"
+        w2_png = working_dir / "p-001-masked-2x.png"
+        strip_name = "p001-h001.png" if tier == "bla_tier2a_qc" else "p-001-b1.png"
+        strip_png = strips_dir / strip_name
+
+        Image.new("L", (200, 300), color=255).save(raw_png, format="PNG")
+        Image.new("L", (248, 348), color=255).save(w1_png, format="PNG")
+        Image.new("L", (448, 648), color=255).save(w2_png, format="PNG")
+        Image.new("L", (448, 120), color=255).save(strip_png, format="PNG")
+
+        crop_manifest = {
+            "schema_version": 1,
+            "sku": sku,
+            "raw_pdf_sha256": pdf_sha,
+            "created_utc": "2026-12-12T00:00:00Z",
+            "pdfinfo": {"creator": "", "producer": "ScanSoft OmniPage 16", "pages": 1},
+            "pdffonts_summary": {"total_fonts": 1, "embedded_fonts": 0, "unembedded_type1_fonts": 1, "font_types": ["Type 1"]},
+            "geometry_anomalies": [],
+            "pages": [
+                {
+                    "page": 1,
+                    "orig_size": [200, 300],
+                    "crop_box": [0, 0, 200, 300],
+                    "pad_px": 24,
+                    "scale_factor": 2,
+                    "extraction_mode": "pdfimages_native",
+                    "raw_path": "raw_pages/p-001.png",
+                    "raw_sha256": qc_tier2.sha256_bytes(raw_png.read_bytes()),
+                    "working_1x_path": "working_pages/p-001-masked-1x.png",
+                    "working_1x_sha256": qc_tier2.sha256_bytes(w1_png.read_bytes()),
+                    "working_2x_path": "working_pages/p-001-masked-2x.png",
+                    "working_2x_sha256": qc_tier2.sha256_bytes(w2_png.read_bytes()),
+                }
+            ],
+        }
+        crop_sha = qc_tier2._write_json(sku_dir / "crop_manifest.json", crop_manifest)
+
+        metadata = {
+            "schema_version": 1,
+            "sku": sku,
+            "corpus_id": corpus_id,
+            "collection": collection,
+            "source_tier": tier,
+            "title": f"Synthetic Study {sku}",
+            "archive_title": f"Synthetic Study {sku}",
+            "author_raw": "Lonergan, B.",
+            "archivalnum": "A9999",
+            "decade": "1970s",
+            "date_venue": "1972 typescript (A9999)",
+            "edition": f"Bernard Lonergan Archive typescript (A9999; {tier})",
+            "languages": ["English"],
+            "media_type": "PDF",
+            "archive_url": f"https://bernardlonergan.com/archive/{sku.lower()}/",
+            "media_url": f"https://media.bernardlonergan.com/media/pdf/{sku}.pdf",
+            "cwl_correspondence": "Synthetic test correspondence [not yet locally ingested]",
+            "license_status": "copyrighted_local_only",
+            "provenance_note": "Original synthetic test provenance note for unit verification.",
+            "raw_pdf_sha256": pdf_sha,
+            "raw_bytes": len(pdf_bytes),
+            "pdf_pages": 1,
+            "cached_pdf_reused": True,
+            "crop_manifest_sha256": crop_sha,
+            "prepared_utc": "2026-12-12T00:00:00Z",
+        }
+        qc_tier2._write_json(sku_dir / "metadata.json", metadata)
+
+        (cand_pages_dir / "p-001.txt").write_text(body_text, encoding="utf-8")
+        (sku_dir / "candidate_body.txt").write_text(body_text, encoding="utf-8")
+        if editorial_header:
+            (sku_dir / "editorial_header.txt").write_text(editorial_header, encoding="utf-8")
+
+        hotspot_id = "p001-h001" if tier == "bla_tier2a_qc" else "p001-b1"
+        hotspot_status = "verified_illegible" if (illegible_count == 1 and tier == "bla_tier2a_qc") else "resolved"
+        illegible_entries = (
+            [{"hotspot_id": hotspot_id, "page": 1, "reason": "Faded ink confirmed unreadable on raw scan"}]
+            if (illegible_count > 0 and hotspot_status != "verified_illegible")
+            else []
+        )
+        ledger = {
+            "schema_version": 1,
+            "sku": sku,
+            "corpus_id": corpus_id,
+            "tier": tier,
+            "adjudication_mode": "native_multimodal_agent" if tier == "bla_tier2a_qc" else "native_multimodal_agent_banded",
+            "raw_pdf_sha256": pdf_sha,
+            "crop_manifest_sha256": crop_sha,
+            "created_utc": "2026-12-12T00:00:00Z",
+            "witness_engines": {
+                "primary_embedded": "ScanSoft OmniPage 16",
+                "secondary_ocr": "tesseract 5.5.0",
+                "adjudication_mode": "native_multimodal_agent" if tier == "bla_tier2a_qc" else "native_multimodal_agent_banded",
+            },
+            "alignment_summary": {
+                "pages": 1,
+                "exact_token_agreement": 0.95,
+                "norm_token_agreement": 0.98,
+                "exact_line_agreement": 0.80,
+                "total_lines": 10,
+                "agreed_lines": 8,
+            },
+            "notation_conventions": notation_conventions or [],
+            "hotspots": [
+                {
+                    "id": hotspot_id,
+                    "page": 1,
+                    "line_hint": 1,
+                    "category": "engine_disagreement" if tier == "bla_tier2a_qc" else "band_transcription",
+                    "categories": ["engine_disagreement"] if tier == "bla_tier2a_qc" else ["band_transcription"],
+                    "strip_path": f"{strips_subdir}/{strip_name}",
+                    "strip_sha256": qc_tier2.sha256_bytes(strip_png.read_bytes()),
+                    "omni_text": "Loriergan" if tier == "bla_tier2a_qc" else None,
+                    "tess_text": "Lonergan" if tier == "bla_tier2a_qc" else None,
+                    "tess_1x_text": "Lonergan" if tier == "bla_tier2a_qc" else None,
+                    "adjudicated_text": "Lonergan",
+                    "resolution": "accepted_tess" if tier == "bla_tier2a_qc" else "transcribed_from_pixels",
+                    "status": hotspot_status,
+                    "evidence_note": "Verified directly against native 1x and 2x scan pixels.",
+                    "adjudicator": "pass1-agent",
+                    "adjudicated_utc": "2026-12-12T00:01:00Z",
+                    "second_pass_status": "verified",
+                    "second_pass_reviewer": "pass2-independent-auditor",
+                    "second_pass_utc": "2026-12-12T00:02:00Z",
+                }
+            ],
+            "verified_oov_whitelist": [],
+            "verified_headings": [],
+            "illegible_spans": illegible_entries,
+            "second_pass_audit": {
+                "verified": True,
+                "reviewer": "pass2-independent-auditor",
+                "verified_utc": "2026-12-12T00:02:00Z",
+                "hotspots_checked": 1,
+                "agreed_lines_spot_checked": 2 if tier == "bla_tier2a_qc" else 0,
+                "discrepancies_reopened": 0,
+                "notes": "Independent verification against raw_pages/p-001.png complete.",
+            },
+            "summary": {
+                "total_hotspots": 1,
+                "resolved_hotspots": 1,
+                "unresolved_hotspots": 0,
+                "dropped_margin_noise": 0,
+                "illegible_spans": illegible_count,
+            },
+        }
+        qc_tier2._write_json(sku_dir / "qc_ledger.json", ledger)
+        return sku_dir, raw_pdf_path
+
+    def test_gitignore_ignores_corpus_qc(self) -> None:
+        proc = subprocess.run(
+            ["git", "check-ignore", "-v", "corpus/_qc/x.png"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertIn("corpus/_qc/", proc.stdout)
+
+    def test_bounded_6pct_dark_band_masking_preserves_interior_ink(self) -> None:
+        from PIL import Image, ImageDraw
+
+        w, h = 1000, 1500
+        img = Image.new("L", (w, h), color=255)
+        draw = ImageDraw.Draw(img)
+        # Solid black microfilm shadow bars inside the outer 4% right and 4% bottom margins
+        draw.rectangle([w - 40, 0, w - 1, h - 1], fill=0)
+        draw.rectangle([0, h - 60, w - 1, h - 1], fill=0)
+        # Interior body ink block safely inside [150..850, 150..1350]
+        draw.rectangle([150, 150, 850, 180], fill=0)
+
+        masked_1x, masked_2x, crop_box = qc_tier2.mask_dark_border_bands(img, pad_px=24, scale_factor=2)
+        x0, y0, x1, y1 = crop_box
+        # Right and bottom shadow bars cropped off (<= 6% cap) without touching interior ink at x=850 / y=180
+        self.assertEqual(x0, 0)
+        self.assertEqual(y0, 0)
+        self.assertLessEqual(x1, w - 40)
+        self.assertGreaterEqual(x1, w - int(w * 0.06))
+        self.assertLessEqual(y1, h - 60)
+        self.assertGreaterEqual(y1, h - int(h * 0.06))
+
+        # Verify 1x and 2x dimensions match exact crop + 24px white padding
+        cw, ch = x1 - x0, y1 - y0
+        self.assertEqual(masked_1x.size, (cw + 48, ch + 48))
+        self.assertEqual(masked_2x.size, (cw * 2 + 48, ch * 2 + 48))
+
+        # Outer border of masked_1x is pure white (255) and interior ink remains dark (< 64)
+        self.assertEqual(masked_1x.getpixel((masked_1x.width - 5, masked_1x.height // 2)), 255)
+        self.assertEqual(masked_1x.getpixel((masked_1x.width // 2, masked_1x.height - 5)), 255)
+        self.assertLess(masked_1x.getpixel((24 + 500, 24 + 165)), 64)
+
+    def test_tier2a_dual_witness_diff_and_hotspot_categories(self) -> None:
+        omni_page = "\n".join(
+            [
+                "Insight Revisited by Bernard Loriergan.",
+                "Human understanding develops through attentive experience.",
+                "The scholastikate method was attempted° in this draft.",
+                "47 ' )",
+                "When p ⊃ q holds we infer q from p.",
+                "The café discussion remained lively.",
+            ]
+        )
+        tess_page = "\n".join(
+            [
+                "Insight Revisited by Bernard Lonergan.",
+                "Human understanding develops through attentive experience.",
+                "The scholastikate method was attempted° in this draft.",
+                "When p ⊃ q holds we infer q from p.",
+                "The café discussion remained lively.",
+            ]
+        )
+        tess_1x = "\n".join(
+            [
+                "Insight Revisited by Bernard Lonergan.",
+                "Human understanding develops through attentive experience.",
+            ]
+        )
+
+        align, hotspots = qc_tier2.align_and_detect_tier2a_hotspots(
+            [omni_page],
+            [tess_page],
+            [tess_1x],
+        )
+        self.assertEqual(align["pages"], 1)
+        self.assertGreater(align["exact_token_agreement"], 0.80)
+        self.assertGreater(align["norm_token_agreement"], 0.85)
+        self.assertEqual(align["agreed_lines"], 4)
+
+        all_cats = {cat for h in hotspots for cat in h["categories"]}
+        for expected_cat in (
+            "engine_disagreement",
+            "oov_token",
+            "ocr_artifact",
+            "non_ascii_symbol",
+            "margin_noise_line",
+            "math_logic_symbol",
+        ):
+            self.assertIn(expected_cat, all_cats, f"Missing expected category {expected_cat}")
+
+        # Clean agreed line ("Human understanding develops...") should NOT emit a hotspot
+        self.assertFalse(any("attentive experience" in (h["omni_text"] or "") for h in hotspots))
+        # Disagreement line captures 1x tie-breaker witness
+        dis_h = next(h for h in hotspots if "Loriergan" in (h["omni_text"] or ""))
+        self.assertEqual(dis_h["tess_text"], "Insight Revisited by Bernard Lonergan.")
+        self.assertEqual(dis_h["tess_1x_text"], "Insight Revisited by Bernard Lonergan.")
+        self.assertEqual(dis_h["status"], "unresolved")
+
+    def test_adjudicate_check_and_promote_fail_closed_on_all_gate_violations(self) -> None:
+        clean_body = (
+            "Human understanding develops through attentive experience, intelligent inquiry, "
+            "reasonable judgment, and responsible decision in concrete historical communities.\n"
+        ) * 5
+
+        def mutate_and_assert_blocked(mutator, expected_failed_gate: str) -> None:
+            with tempfile.TemporaryDirectory() as tmp:
+                tmp_root = pathlib.Path(tmp)
+                sku = "99001DTE070"
+                cid = "bla-99001dte070-synthetic-fail-closed"
+                sku_dir, raw_pdf = self._build_passing_fixture(
+                    tmp_root,
+                    sku=sku,
+                    corpus_id=cid,
+                    collection="essays",
+                    tier="bla_tier2a_qc",
+                    body_text=clean_body,
+                )
+                mutator(sku_dir, raw_pdf)
+                manifest_out = tmp_root / "corpus" / "manifests" / "tier2-test.json"
+                reg_out = tmp_root / "corpus" / "manifests" / "indexed_works.json"
+
+                ok, report = qc_tier2.promote_sku(sku, tmp_root, manifest_out, reg_out)
+                self.assertFalse(ok, f"Expected failure on {expected_failed_gate}")
+                self.assertFalse(report["gates"][expected_failed_gate]["passed"], report["gates"][expected_failed_gate])
+                # Zero files written on refusal
+                self.assertFalse((tmp_root / "corpus" / "essays" / f"{cid}.txt").exists())
+                self.assertFalse(manifest_out.exists())
+                self.assertFalse(reg_out.exists())
+
+        # 1. Unresolved hotspot
+        def m_unresolved(sku_dir: pathlib.Path, _: pathlib.Path) -> None:
+            lp = sku_dir / "qc_ledger.json"
+            data = json.loads(lp.read_text(encoding="utf-8"))
+            data["hotspots"][0]["status"] = "unresolved"
+            data["summary"]["resolved_hotspots"] = 0
+            data["summary"]["unresolved_hotspots"] = 1
+            qc_tier2._write_json(lp, data)
+
+        mutate_and_assert_blocked(m_unresolved, "gate_1_zero_unresolved_hotspots")
+
+        # 2. second_pass_audit.verified == False
+        def m_unverified_pass2(sku_dir: pathlib.Path, _: pathlib.Path) -> None:
+            lp = sku_dir / "qc_ledger.json"
+            data = json.loads(lp.read_text(encoding="utf-8"))
+            data["second_pass_audit"]["verified"] = False
+            qc_tier2._write_json(lp, data)
+
+        mutate_and_assert_blocked(m_unverified_pass2, "gate_3_independent_second_pass_audit")
+
+        # 3. reviewer == adjudicator
+        def m_same_reviewer(sku_dir: pathlib.Path, _: pathlib.Path) -> None:
+            lp = sku_dir / "qc_ledger.json"
+            data = json.loads(lp.read_text(encoding="utf-8"))
+            data["second_pass_audit"]["reviewer"] = "pass1-agent"
+            data["hotspots"][0]["second_pass_reviewer"] = "pass1-agent"
+            qc_tier2._write_json(lp, data)
+
+        mutate_and_assert_blocked(m_same_reviewer, "gate_3_independent_second_pass_audit")
+
+        # 4. Post-QC artifact_hits > 0
+        def m_artifact_hit(sku_dir: pathlib.Path, _: pathlib.Path) -> None:
+            (sku_dir / "candidate_body.txt").write_text(
+                clean_body + "This was attempted° with a residual OCR artifact.\n",
+                encoding="utf-8",
+            )
+
+        mutate_and_assert_blocked(m_artifact_hit, "gate_2_clean_post_qc_metrics")
+
+        # 5. [illegible] count mismatch
+        def m_illegible_mismatch(sku_dir: pathlib.Path, _: pathlib.Path) -> None:
+            (sku_dir / "candidate_body.txt").write_text(
+                clean_body + "An unaccounted [illegible] span appeared here.\n",
+                encoding="utf-8",
+            )
+
+        mutate_and_assert_blocked(m_illegible_mismatch, "gate_4_illegible_span_accounting")
+
+        # 6. Hash drift on raw PDF
+        def m_hash_drift(_: pathlib.Path, raw_pdf: pathlib.Path) -> None:
+            raw_pdf.write_bytes(raw_pdf.read_bytes() + b"tampered")
+
+        mutate_and_assert_blocked(m_hash_drift, "gate_5_immutable_hash_chain")
+
+    def test_synthetic_promote_tier2a_and_tier2b_index_parity_and_zero_leak(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = pathlib.Path(tmp)
+            manifest_out = tmp_root / "corpus" / "manifests" / "tier2-qc-pilot.json"
+            reg_out = tmp_root / "corpus" / "manifests" / "indexed_works.json"
+
+            body_2a = (
+                "1 First Section\n\n"
+                + (
+                    "Human understanding develops through attentive experience, intelligent inquiry, "
+                    "reasonable judgment, and responsible decision in concrete historical communities. "
+                )
+                * 4
+                + "\n\n2 Second Section\n\n"
+                + "Self-appropriation grounds methodological clarity across empirical and human sciences.\n"
+            )
+            body_2b = (
+                "General Character of Mathematical Logic\n\n"
+                "If p ⊃ q and p, then q; formal deductive systems isolate symbolic operations "
+                "without replacing intelligent insight into concrete empirical problems.\n"
+            )
+
+            self._build_passing_fixture(
+                tmp_root,
+                sku="23640DTE070",
+                corpus_id="bla-23640dte070-insight-revisited",
+                collection="essays",
+                tier="bla_tier2a_qc",
+                body_text=body_2a,
+            )
+            self._build_passing_fixture(
+                tmp_root,
+                sku="18420DTE050",
+                corpus_id="bla-18420dte050-general-character-of-mathematical-logic",
+                collection="notes",
+                tier="bla_tier2b_reocr_qc",
+                body_text=body_2b,
+                editorial_header="Archival header note (1957 Boston College)",
+                notation_conventions=["Typed horseshoe rendered as Unicode '⊃' matching scan ink"],
+            )
+
+            ok_2a, res_2a = qc_tier2.promote_sku("23640DTE070", tmp_root, manifest_out, reg_out)
+            self.assertTrue(ok_2a, res_2a)
+            ok_2b, res_2b = qc_tier2.promote_sku("18420DTE050", tmp_root, manifest_out, reg_out)
+            self.assertTrue(ok_2b, res_2b)
+
+            # Verify Schema v2 indexing parity via index_corpus.load_archival_specs + parse_archival_document
+            specs = index_corpus.load_archival_specs(reg_out)
+            self.assertEqual(len(specs), 2)
+            self.assertEqual({s["source_tier"] for s in specs}, {"bla_tier2a_qc", "bla_tier2b_reocr_qc"})
+
+            for spec in specs:
+                txt_path = tmp_root / spec["rel_path"]
+                self.assertTrue(txt_path.is_file())
+                digest, lines = index_corpus.read_book(txt_path)
+                zones, sections = index_corpus.parse_archival_document(lines, spec)
+                book_obj = {
+                    "book_id": spec["book_id"],
+                    "filename": spec["filename"],
+                    "rel_path": spec["rel_path"],
+                    "collection": spec["collection"],
+                    "source_tier": spec["source_tier"],
+                    "archive_sku": spec["archive_sku"],
+                    "archive_url": spec["archive_url"],
+                    "raw_sha256": spec["raw_sha256"],
+                    "title": spec["title"],
+                    "edition": spec["edition"],
+                    "sha256": digest,
+                    "total_lines": len(lines),
+                    "zones": zones,
+                    "sections": sections,
+                }
+                index_corpus.validate_book_structure(book_obj)
+                if spec["source_tier"] == "bla_tier2b_reocr_qc":
+                    self.assertEqual([z["name"] for z in zones], ["frontmatter", "editors_preface", "body"])
+                    self.assertTrue(any(ln.startswith("Notation Note:") for ln in lines[:20]))
+                else:
+                    self.assertEqual([z["name"] for z in zones], ["frontmatter", "body"])
+                    self.assertEqual([s["id"] for s in sections], ["sec-01", "sec-02"])
+
+            # Verify metadata-only manifest hygiene: zero Doran 2017 descriptions, zero full text/OCR snippets
+            manifest_raw = manifest_out.read_text(encoding="utf-8")
+            self.assertNotIn("Copyright 2017 by Robert M. Doran", manifest_raw)
+            self.assertNotIn("attentive experience", manifest_raw)
+            self.assertNotIn("If p ⊃ q", manifest_raw)
+            manifest_data = json.loads(manifest_raw)
+            self.assertEqual(len(manifest_data["items"]), 2)
+            for item in manifest_data["items"]:
+                self.assertEqual(item["ingest_status"], "promoted")
+                self.assertEqual(item["license_status"], "copyrighted_local_only")
+                self.assertTrue(item["qc_summary"]["second_pass_verified"])
+                self.assertTrue(set(item.keys()).isdisjoint(qc_tier2.FORBIDDEN_MANIFEST_ITEM_KEYS))
 
 
 if __name__ == "__main__":

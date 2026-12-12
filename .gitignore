@@ -4,6 +4,7 @@ corpus/essays/
 corpus/lectures/
 corpus/notes/
 corpus/_raw/
+corpus/_qc/
 
 # Local tooling and Python artifacts
 __pycache__/

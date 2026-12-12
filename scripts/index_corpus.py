@@ -48,6 +48,7 @@ VALID_SOURCE_TIERS = (
     "bla_tier1a_pdf",
     "bla_tier1a_inline",
     "bla_tier2a_qc",
+    "bla_tier2b_reocr_qc",
 )
 
 BOOK_SPECS: list[dict[str, Any]] = [

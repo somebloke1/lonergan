@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "wave": "tier2-qc-pilot",
+  "generated_utc": "2026-12-12T23:46:15Z",
+  "policy": {
+    "sole_lonergan_allowlist": [
+      "B. Lonergan",
+      "Bernard Lonergan",
+      "Lonergan, B",
+      "Lonergan, B."
+    ],
+    "public_repo_rule": "Metadata only; full texts, raw PDFs, and corpus/_qc/ working artifacts are strictly gitignored."
+  },
+  "items": [
+    {
+      "sku": "23640DTE070",
+      "corpus_id": "bla-23640dte070-insight-revisited",
+      "collection": "essays",
+      "title": "Insight Revisited",
+      "author_raw": "Lonergan, B.",
+      "archivalnum": "A2364",
+      "date_venue": "1972/1973 typescript (A2364)",
+      "archive_url": "https://bernardlonergan.com/archive/23640dte070/",
+      "media_url": "https://media.bernardlonergan.com/media/pdf/23640DTE070.pdf",
+      "source_tier": "bla_tier2a_qc",
+      "cwl_correspondence": "Later published in CWL 13 (A Second Collection) [not yet locally ingested]",
+      "license_status": "copyrighted_local_only",
+      "provenance_note": "Archival typescript of Lonergan's 1972/1973 retrospective on Insight (A2364), processed via dual-witness OCR and pixel-grounded two-pass QC.",
+      "raw_sha256": "fa2f128fe7c5a171435013bc85c9a235edac98e6742989c232b96c6060bda0f9",
+      "crop_manifest_sha256": "cf82d1737f3b35488d539c5100560a95bcf0dd2e3fe09c53f74c5fb0a8269d38",
+      "qc_ledger_sha256": "36ceeba040d6b884957651620262e05bb4dbc05d5f5ce1f08fb7184d3846a4cc",
+      "text_sha256": "21f30603da3352019e0f7ca4ca61fd461a3bc54f0819ff30c3eb20f1d23ca5b7",
+      "qc_summary": {
+        "pages": 15,
+        "exact_token_agreement": 0.9189,
+        "norm_token_agreement": 0.9461,
+        "exact_line_agreement": 0.4927,
+        "total_hotspots": 356,
+        "resolved_hotspots": 356,
+        "dropped_margin_noise": 55,
+        "illegible_spans": 0,
+        "post_qc_oov_rate": 0.0,
+        "post_qc_artifact_hits": 0,
+        "second_pass_verified": true
+      },
+      "ingest_status": "promoted"
+    },
+    {
+      "sku": "18420DTE050",
+      "corpus_id": "bla-18420dte050-general-character-of-mathematical-logic",
+      "collection": "notes",
+      "title": "General Character of Mathematical Logic",
+      "author_raw": "Lonergan, B.",
+      "archivalnum": "A1842",
+      "date_venue": "1957 (Boston College Institute on Mathematical Logic)",
+      "archive_url": "https://bernardlonergan.com/archive/18420dte050/",
+      "media_url": "https://media.bernardlonergan.com/media/pdf/18420DTE050.pdf",
+      "source_tier": "bla_tier2b_reocr_qc",
+      "cwl_correspondence": "Related to 1957 Boston College lectures published in CWL 18 (Phenomenology and Logic) [not yet locally ingested]",
+      "license_status": "copyrighted_local_only",
+      "provenance_note": "Archival 1957 mimeographed lecture notes on mathematical logic (A1842), processed via banded visual transcription and independent pixel-grounded Pass 2 audit.",
+      "raw_sha256": "23ea13e5d1aeadb0b4cc22e19aafe8135501f797035961e539b96e787b21d44e",
+      "crop_manifest_sha256": "33df927daf23966f04cbdb6642f016b93e9e68df80b8bd30e1f62a6c305aa024",
+      "qc_ledger_sha256": "1caaea07385e261de45b2e3d0ec6f6db5357143173332386dfbd3cfda91653a6",
+      "text_sha256": "83d661833d96e3a056b278dd2ec0dfef20f883dae326cd8a13f776f1a4d1a199",
+      "qc_summary": {
+        "pages": 5,
+        "exact_token_agreement": 0.7311,
+        "norm_token_agreement": 0.7859,
+        "exact_line_agreement": 0.1053,
+        "total_hotspots": 15,
+        "resolved_hotspots": 15,
+        "dropped_margin_noise": 0,
+        "illegible_spans": 0,
+        "post_qc_oov_rate": 0.0019,
+        "post_qc_artifact_hits": 0,
+        "second_pass_verified": true
+      },
+      "ingest_status": "promoted"
+    }
+  ]
+}

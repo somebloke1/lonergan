@@ -1118,6 +1118,32 @@
       "archive_url": "https://bernardlonergan.com/archive/1910adte070/",
       "raw_sha256": "3954353d0be842df873e683f7f1a7969c4511d70036e1e78e8afec59f731d7fc",
       "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-23640dte070-insight-revisited",
+      "filename": "bla-23640dte070-insight-revisited.txt",
+      "rel_path": "corpus/essays/bla-23640dte070-insight-revisited.txt",
+      "collection": "essays",
+      "title": "Insight Revisited",
+      "edition": "Bernard Lonergan Archive typescript (A2364, 1972/1973; QC'd OCR)",
+      "source_tier": "bla_tier2a_qc",
+      "archive_sku": "23640DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/23640dte070/",
+      "raw_sha256": "fa2f128fe7c5a171435013bc85c9a235edac98e6742989c232b96c6060bda0f9",
+      "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-18420dte050-general-character-of-mathematical-logic",
+      "filename": "bla-18420dte050-general-character-of-mathematical-logic.txt",
+      "rel_path": "corpus/notes/bla-18420dte050-general-character-of-mathematical-logic.txt",
+      "collection": "notes",
+      "title": "General Character of Mathematical Logic",
+      "edition": "Bernard Lonergan Archive typescript (A1842, 1957; visual re-OCR QC)",
+      "source_tier": "bla_tier2b_reocr_qc",
+      "archive_sku": "18420DTE050",
+      "archive_url": "https://bernardlonergan.com/archive/18420dte050/",
+      "raw_sha256": "23ea13e5d1aeadb0b4cc22e19aafe8135501f797035961e539b96e787b21d44e",
+      "parser": "archival_document"
     }
   ]
 }
