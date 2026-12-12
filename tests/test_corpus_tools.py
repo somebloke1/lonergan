@@ -381,5 +381,188 @@ class CiteCliTests(unittest.TestCase):
             self.assertNotEqual(bad_res.returncode, 0)
 
 
+class WorkspaceIntegrityTests(unittest.TestCase):
+    CANONICAL_REF_RE = re.compile(
+        r"\b(cwl-02-verbum|cwl-03-insight|cwl-15-macroeconomic-dynamics|method-in-theology-1973)"
+        r":L(\d+)(?:-L(\d+))?\b"
+    )
+    MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+    SKIP_LINK_PREFIXES = ("http://", "https://", "mailto:", "#", "t3-thread://")
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.structure = json.loads(STRUCTURE_PATH.read_text(encoding="utf-8"))
+        cls.books_by_id = {b["book_id"]: b for b in cls.structure["books"]}
+
+    @staticmethod
+    def _strip_fenced_code_blocks(text: str) -> str:
+        out_lines: list[str] = []
+        in_fence = False
+        for line in text.splitlines():
+            if re.match(r"^\s*```", line):
+                in_fence = not in_fence
+                continue
+            if not in_fence:
+                out_lines.append(line)
+        return "\n".join(out_lines)
+
+    @staticmethod
+    def _parse_frontmatter_list(text: str, key: str) -> list[str] | None:
+        if not text.startswith("---\n"):
+            return None
+        end_idx = text.find("\n---", 4)
+        if end_idx == -1:
+            return None
+        fm_lines = text[4:end_idx].splitlines()
+        for i, line in enumerate(fm_lines):
+            m = re.match(rf"^{re.escape(key)}:\s*(.*)$", line)
+            if not m:
+                continue
+            rest = m.group(1).strip()
+            if rest == "[]":
+                return []
+            if rest.startswith("[") and rest.endswith("]"):
+                inner = rest[1:-1].strip()
+                if not inner:
+                    return []
+                return [item.strip().strip("'\"") for item in inner.split(",")]
+            items: list[str] = []
+            for sub in fm_lines[i + 1 :]:
+                item_m = re.match(r"^\s+-\s+(.+?)\s*$", sub)
+                if item_m:
+                    items.append(item_m.group(1).strip().strip("'\""))
+                elif sub.strip() == "":
+                    continue
+                else:
+                    break
+            return items
+        return None
+
+    @staticmethod
+    def _tracked_markdown_files() -> list[pathlib.Path]:
+        files: list[pathlib.Path] = [
+            REPO_ROOT / "README.md",
+            REPO_ROOT / "AGENTS.md",
+            REPO_ROOT / "scripts" / "README.md",
+            REPO_ROOT / "corpus" / "CATALOG.md",
+        ]
+        for folder in ("docs", "interpretations", "phenomena", "correlations"):
+            folder_path = REPO_ROOT / folder
+            if folder_path.is_dir():
+                files.extend(sorted(folder_path.glob("*.md")))
+        return [p for p in files if p.is_file()]
+
+    def test_markdown_relative_links_resolve(self) -> None:
+        md_files = self._tracked_markdown_files()
+        self.assertGreater(len(md_files), 0)
+        broken: list[str] = []
+        checked_links = 0
+
+        for md_path in md_files:
+            cleaned = self._strip_fenced_code_blocks(
+                md_path.read_text(encoding="utf-8")
+            )
+            for match in self.MD_LINK_RE.finditer(cleaned):
+                raw_target = match.group(1).strip()
+                if not raw_target or raw_target.startswith(self.SKIP_LINK_PREFIXES):
+                    continue
+                target_no_frag = raw_target.split("#", 1)[0]
+                if not target_no_frag:
+                    continue
+                resolved = (md_path.parent / target_no_frag).resolve()
+                try:
+                    rel_to_repo = resolved.relative_to(REPO_ROOT.resolve())
+                except ValueError:
+                    broken.append(
+                        f"{md_path.relative_to(REPO_ROOT)} -> {raw_target} (escapes repo)"
+                    )
+                    continue
+                if rel_to_repo.parts[:2] == ("corpus", "books") and not CORPUS_DIR.exists():
+                    continue
+                checked_links += 1
+                if not resolved.exists():
+                    broken.append(
+                        f"{md_path.relative_to(REPO_ROOT)} -> {raw_target} (missing {rel_to_repo})"
+                    )
+
+        self.assertGreater(checked_links, 0)
+        self.assertEqual(broken, [], f"Broken relative Markdown links:\n" + "\n".join(broken))
+
+    def test_corpus_citations_valid_and_exclude_index_and_frontmatter(self) -> None:
+        disallowed_zones = {"index", "frontmatter"}
+        failures: list[str] = []
+        checked_refs = 0
+
+        for folder in ("docs", "interpretations", "phenomena", "correlations"):
+            folder_path = REPO_ROOT / folder
+            if not folder_path.is_dir():
+                continue
+            for md_path in sorted(folder_path.glob("*.md")):
+                text = md_path.read_text(encoding="utf-8")
+                rel_path = md_path.relative_to(REPO_ROOT)
+                for m in self.CANONICAL_REF_RE.finditer(text):
+                    checked_refs += 1
+                    book_id = m.group(1)
+                    start_line = int(m.group(2))
+                    end_line = int(m.group(3)) if m.group(3) else start_line
+                    book = self.books_by_id.get(book_id)
+                    if book is None:
+                        failures.append(f"{rel_path}: unknown book_id {book_id}")
+                        continue
+                    total = book["total_lines"]
+                    if not (1 <= start_line <= end_line <= total):
+                        failures.append(
+                            f"{rel_path}: out-of-range citation {m.group(0)} (total_lines={total})"
+                        )
+                        continue
+                    overlapping = [
+                        z["name"]
+                        for z in book["zones"]
+                        if z["start_line"] <= end_line and z["end_line"] >= start_line
+                    ]
+                    bad_zones = [z for z in overlapping if z in disallowed_zones]
+                    if bad_zones:
+                        failures.append(
+                            f"{rel_path}: citation {m.group(0)} overlaps disallowed zone(s) {bad_zones}"
+                        )
+
+        self.assertGreater(checked_refs, 0)
+        self.assertEqual(failures, [], "Invalid corpus citations:\n" + "\n".join(failures))
+
+    def test_register_terms_belong_to_canonical_register(self) -> None:
+        register_path = REPO_ROOT / "interpretations" / "register.md"
+        self.assertTrue(register_path.is_file(), "Missing interpretations/register.md")
+        register_text = register_path.read_text(encoding="utf-8")
+
+        canonical_ids = set(
+            re.findall(
+                r"^\|\s*\d+\.\s+[^|]+\|\s*`([a-z0-9-]+)`\s*\|",
+                register_text,
+                flags=re.MULTILINE,
+            )
+        )
+        self.assertGreater(len(canonical_ids), 0, "No canonical register_id entries parsed")
+
+        unknown: list[str] = []
+        checked_notes = 0
+        for folder in ("interpretations", "phenomena", "correlations"):
+            folder_path = REPO_ROOT / folder
+            if not folder_path.is_dir():
+                continue
+            for md_path in sorted(folder_path.glob("*.md")):
+                text = md_path.read_text(encoding="utf-8")
+                terms = self._parse_frontmatter_list(text, "register_terms")
+                if terms is None:
+                    continue
+                checked_notes += 1
+                rel_path = md_path.relative_to(REPO_ROOT)
+                for term in terms:
+                    if term not in canonical_ids:
+                        unknown.append(f"{rel_path}: unknown register_term '{term}'")
+
+        self.assertGreaterEqual(checked_notes, 5)
+        self.assertEqual(unknown, [], "Unknown register_terms:\n" + "\n".join(unknown))
+
+
 if __name__ == "__main__":
     unittest.main()

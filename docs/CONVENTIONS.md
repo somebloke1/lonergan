@@ -1,0 +1,214 @@
+---
+id: conventions
+title: Workspace Conventions & Note Schema
+status: working
+updated: 2026-12-12
+---
+
+# Workspace Conventions & Note Schema
+
+This document defines the minimal, durable Markdown and YAML frontmatter specification for notes in `interpretations/`, `phenomena/`, and `correlations/`. It operationalizes [`AGENTS.md`](../AGENTS.md) and [`docs/METHOD.md`](METHOD.md), and aligns directly with the verification CLI in [`scripts/cite.py`](../scripts/cite.py) and the shared Explanatory Register in [`interpretations/register.md`](../interpretations/register.md).
+
+---
+
+## 1. File Naming & Directory Placement
+
+| Directory | `kind` | Purpose | Naming Pattern |
+|---|---|---|---|
+| `interpretations/` | `interpretation` | Close readings, implicit-definition studies, cross-work developmental reconstructions, and the shared Explanatory Register (`register.md`). | `<kebab-case-slug>.md` |
+| `phenomena/` | `phenomenon` | Empirical, technical, institutional, or historical dossiers studied on their own terms with verifiable external sources. | `<kebab-case-slug>.md` |
+| `correlations/` | `correlation` | Bidirectional studies bringing grounded Lonerganian explanatory structures into contact with documented phenomena. | `<kebab-case-slug>.md` |
+
+Rules:
+- Filename stem MUST match frontmatter `id` exactly (e.g., `interpretations/implicit-definition-and-pure-conjugates.md` has `id: implicit-definition-and-pure-conjugates`).
+- Use lowercase ASCII letters, digits, and hyphens only (`^[a-z0-9]+(?:-[a-z0-9]+)*$`).
+- Never place derived files, notes, or indexes inside `corpus/books/`.
+
+---
+
+## 2. Minimal YAML Frontmatter Specification
+
+Every substantive note in `interpretations/`, `phenomena/`, and `correlations/` begins with a YAML frontmatter block delimited by `---`.
+
+### Required and Conditional Fields
+
+| Field | Type | Requirement | Description |
+|---|---|---|---|
+| `id` | `string` | Required (all) | Unique kebab-case slug matching the filename stem. |
+| `kind` | `enum` | Required (all) | Exactly one of `interpretation`, `phenomenon`, or `correlation`. |
+| `title` | `string` | Required (all) | Concise human-readable title. |
+| `status` | `enum` | Required (all) | Exactly one of `draft`, `working`, or `reviewed`. |
+| `updated` | `YYYY-MM-DD` | Required (all) | ISO-8601 calendar date of last substantive update. |
+| `register_terms` | `list[string]` | Required (all) | Canonical `register_id` values from [`interpretations/register.md`](../interpretations/register.md) engaged by the note. May be `[]` for a purely raw phenomenon dossier prior to correlation, though usually linked when relevant. |
+| `corpus_refs` | `list[string]` | Required for `interpretation` and `correlation`; optional or `[]` for `phenomenon` | Verified `<book-id>:L<start>-L<end>` (or `<book-id>:L<line>`) references anchoring the note's core textual claims. |
+| `external_refs` | `list[string]` | Required for `phenomenon` and `correlation`; optional or `[]` for `interpretation` | Verifiable external citations (DOIs, stable URLs, arXiv/RFC/filing IDs, or full bibliographic keys with dates). |
+| `related` | `list[string]` | Required (all; `[]` if none) | Workspace-relative paths to linked notes across `interpretations/`, `phenomena/`, and `correlations/` (e.g., `interpretations/register.md`). |
+
+### Field Hygiene
+- Do not invent ad-hoc `register_terms` IDs; register new mutually-defining clusters in [`interpretations/register.md`](../interpretations/register.md) first.
+- Keep `corpus_refs` in frontmatter representative of the note's primary anchors (every inline corpus reference in the body must still satisfy the citation rules below).
+- Keep frontmatter flat and parseable with standard YAML (no custom tags, anchors, or multiline prose blocks).
+
+---
+
+## 3. Canonical Corpus Citation Syntax
+
+All primary references to Lonergan's ingested works MUST match [`scripts/cite.py`](../scripts/cite.py) and [`corpus/CATALOG.md`](../corpus/CATALOG.md).
+
+### Syntax
+- **Line range:** `` `<book-id>:L<start>-L<end>` `` (1-based inclusive line numbers in `corpus/books/<book-id>.txt`).
+- **Single line:** `` `<book-id>:L<line>` ``.
+- **Structural accompaniment:** Pair the code-formatted reference with its verified structural breadcrumb (Part / Chapter / Section, or Preface / Appendix name) as reported by `scripts/cite.py show` or `scripts/cite.py verify-ref`.
+  - Example: `cwl-03-insight:L1625-L1629` (*Insight*, Part One, Ch. 3, §4.1 "Classical Laws").
+
+### Valid `book_id` Values
+- `cwl-02-verbum` — *Verbum: Word and Idea in Aquinas* (CWL Vol. 2, 1997/2005)
+- `cwl-03-insight` — *Insight: A Study of Human Understanding* (CWL Vol. 3, 5th ed., 1992/2005)
+- `cwl-15-macroeconomic-dynamics` — *Macroeconomic Dynamics: An Essay in Circulation Analysis* (CWL Vol. 15, 1999/2005)
+- `method-in-theology-1973` — *Method in Theology* (2nd ed., 1973/2007 — pre-CWL, distinct from CWL Vol. 14)
+
+### Hard Provenance Constraints
+1. **Never fabricate printed page numbers.** Do not guess, recall from memory, or extrapolate CWL or 1973 pagination. Cite printed pages *only* if an explicitly verified paginated source or inline page marker has been directly inspected.
+2. **Never cite `index` or `frontmatter` as primary evidence.** Back-of-book indexes and frontmatter tables of contents are discovery aids only.
+3. **Distinguish textual strata explicitly:**
+   - **Lonergan's body text (`body` zone):** Primary authorial argument. Must pass `python3 scripts/cite.py verify-ref <ref> --body-only`.
+   - **Lonergan's authorial endnotes / appendices (`endnotes`, `appendix` zones):** Permitted *only* when explicitly labeled as `[authorial endnote]` or `[appendix]` (and verified without `--body-only`).
+   - **Editorial apparatus (`editors_preface`, `editorial_notes`, `lexicon`, or bracketed editorial insertions inside CWL texts):** Always attribute explicitly to the editors (e.g., Crowe & Doran in CWL 2/3; Lawrence, Byrne & Hefling in CWL 15), never to Lonergan. Where CWL 15 preserves composition-date markers (`[1944]`, `[1978]`, `[1980]`, `|1982|`), note the stratum when tracing development.
+   - **Our interpretive synthesis:** Clearly separate workspace reconstruction, paraphrase, and contemporary application from primary quotations and verified citations.
+
+### Verification Commands
+Before marking any note `working` or `reviewed`, run:
+```bash
+python3 scripts/index_corpus.py --check
+python3 scripts/cite.py verify-ref <book-id>:L<start>-L<end> --body-only
+python3 scripts/cite.py show <book-id>:L<start>-L<end>
+```
+Omit `--body-only` *only* for explicitly annotated `appendix` or authorial `endnotes` references, and confirm that the reported zone is never `index` or `frontmatter`.
+
+---
+
+## 4. Separation-of-Layers Conventions Inside Notes
+
+Following functional differentiation in [`docs/METHOD.md`](METHOD.md), every note MUST use explicit top-level section boundaries so a reader can always distinguish which cognitive operation is active:
+
+1. **Primary Evidence (`Research` / Textual or Empirical Assembly)**
+   - In `interpretations/`: verified passages from Lonergan's `body` text (with any `endnotes` or editorial apparatus visibly separated and labeled).
+   - In `phenomena/`: empirical facts, technical architectures, datasets, primary filings, and dated external sources—described on their own terms without premature Lonerganian vocabulary.
+   - In `correlations/`: pointer summary to the grounded interpretation note(s) and phenomenon dossier(s) being brought into contact.
+2. **Explanatory / Heuristic Analysis (`Interpretation` & `History`)**
+   - Implicit definitions, systems of pure conjugates, functional relations, schemes of recurrence, or domain-native causal/formal mechanisms, situated developmentally over time.
+3. **Dialectical Conflicts & Discontinuities (`Dialectic`)**
+   - Competing empirical or interpretive accounts, horizon clashes, bias diagnoses, structural discontinuities, and explicit guardrails against category mistakes or loose analogizing.
+4. **Normative Evaluations & Open Questions (`Foundations` / Reciprocal Critique)**
+   - Explicit statement of evaluative criteria (e.g., transcendental precepts, scale of values, macroeconomic norms, or domain-specific standards) separated from descriptive reporting, plus unresolved tensions and reciprocal questions raised back to Lonergan or to the empirical field.
+
+---
+
+## 5. Minimal Note Templates
+
+### 5.1 Interpretation Note (`interpretations/<slug>.md`)
+
+```markdown
+---
+id: implicit-definition-and-pure-conjugates
+kind: interpretation
+title: Implicit Definition and Pure Conjugates in Insight
+status: draft
+updated: 2026-12-12
+register_terms:
+  - implicit-definition-conjugates
+  - heuristic-structures
+corpus_refs:
+  - cwl-03-insight:L1021-L1029
+  - cwl-03-insight:L1617-L1631
+external_refs: []
+related:
+  - interpretations/register.md
+---
+
+# Implicit Definition and Pure Conjugates in *Insight*
+
+## 1. Primary Textual Evidence
+<!-- Keep textual strata visibly distinct: Lonergan body text, Lonergan endnotes, editorial apparatus. -->
+- **Lonergan body text:** `cwl-03-insight:L1025-L1029` (*Insight*, Part One, Ch. 1, §2.8 "Implicit Definition") defines implicit definition as explanatory definition without nominal restriction.
+- **Lonergan body text:** `cwl-03-insight:L1617-L1631` (*Insight*, Part One, Ch. 3, §4.1 "Classical Laws") contrasts experiential conjugates (relations to sense) with pure conjugates (correlatives implicitly defined by verified equations).
+- **Editorial / Endnote stratum:** *(None cited, or explicitly attributed to editors / authorial endnotes.)*
+
+## 2. Explanatory & Developmental Analysis
+<!-- State the system of mutually defining terms and relations, contrast with commonsense usage, and trace cross-work development. -->
+
+## 3. Dialectical Conflicts & Boundary Conditions
+<!-- Competing readings, counterpositions (e.g., Galileo's primary/secondary quality split), and misuse risks. -->
+
+## 4. Open Questions & Normative Implications
+<!-- Unresolved interpretive questions and links to phenomena or correlations. -->
+```
+
+### 5.2 Phenomenon Dossier (`phenomena/<slug>.md`)
+
+```markdown
+---
+id: example-contemporary-phenomenon
+kind: phenomenon
+title: Empirical Dossier on a Contemporary Phenomenon
+status: draft
+updated: 2026-12-12
+register_terms: []
+corpus_refs: []
+external_refs:
+  - "Author (YYYY), 'Title', Venue/URL/DOI (accessed YYYY-MM-DD)"
+related: []
+---
+
+# Empirical Dossier on a Contemporary Phenomenon
+
+## 1. Empirical & Technical Documentation
+<!-- Document verifiable facts, primary artifacts, datasets, dates, and institutional/technical mechanisms strictly in domain-native terms. Do NOT import Lonerganian labels here. -->
+
+## 2. Domain-Native Explanatory Models & Trajectory
+<!-- Summarize how domain practitioners and researchers model the mechanism and its historical evolution. -->
+
+## 3. Competing Accounts, Counter-Evidence & Limits
+<!-- Include rival empirical explanations, negative/mixed results, measurement boundaries, and unresolved anomalies. -->
+
+## 4. Open Empirical Questions
+<!-- Questions that remain unsettled within the phenomenon's own technical or empirical literature. -->
+```
+
+### 5.3 Correlation Study (`correlations/<slug>.md`)
+
+```markdown
+---
+id: example-explanatory-correlation
+kind: correlation
+title: Bidirectional Correlation Between [Lonergan Structure] and [Phenomenon]
+status: draft
+updated: 2026-12-12
+register_terms:
+  - emergent-probability
+  - bias-and-decline
+corpus_refs:
+  - cwl-03-insight:L2013-L2017
+  - cwl-03-insight:L2877-L2887
+external_refs:
+  - "Author (YYYY), 'Title', Venue/URL/DOI (accessed YYYY-MM-DD)"
+related:
+  - interpretations/register.md
+  - phenomena/example-contemporary-phenomenon.md
+---
+
+# Bidirectional Correlation: [Lonergan Structure] and [Phenomenon]
+
+## 1. Grounded Inputs
+- **Textual basis:** Linked interpretation note(s) and verified `corpus_refs` (body stratum).
+- **Empirical basis:** Linked phenomenon dossier(s) and verified `external_refs`.
+
+## 2. Explanatory Fit: What Lonergan's Structures Clarify
+<!-- Show non-obvious structural relations (schemes of recurrence, conjugate correlations, bias dynamics, circuit crossovers) rather than swapping ordinary words for Lonerganian labels. -->
+
+## 3. Dialectical Conflicts, Discontinuities & Category Mistakes
+<!-- State explicitly where Lonergan's categories do NOT map onto the phenomenon, guard against false analogies, and identify competing theoretical horizons. -->
+
+## 4. Normative Evaluation & Reciprocal Questions Back to Lonergan
+<!-- Separate explicit normative grounds (transcendental precepts, scale of values, economic norms) from empirical facts, and specify what genuine open problems or limits the phenomenon exposes in Lonergan's framework. -->
+```
