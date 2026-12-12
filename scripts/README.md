@@ -20,11 +20,13 @@ Optional overrides: `--corpus-dir <path>`, `--output <path>`.
 
 Queries [`corpus/structure.json`](../corpus/structure.json) and `corpus/books/` for outlines, zone-filtered searches, exact passage excerpts, and citation verification.
 
-### Valid `book_id` values
+### Currently indexed `book_id` values (extensible)
 - `cwl-02-verbum` — *Verbum: Word and Idea in Aquinas* (CWL Vol. 2)
 - `cwl-03-insight` — *Insight: A Study of Human Understanding* (CWL Vol. 3)
 - `cwl-15-macroeconomic-dynamics` — *Macroeconomic Dynamics: An Essay in Circulation Analysis* (CWL Vol. 15)
 - `method-in-theology-1973` — *Method in Theology* (2nd ed., 1973)
+
+Adding new texts to `corpus/` updates [`corpus/CATALOG.md`](../corpus/CATALOG.md), [`scripts/index_corpus.py`](index_corpus.py), and [`corpus/structure.json`](../corpus/structure.json).
 
 ### Subcommands
 

@@ -39,7 +39,9 @@ Lonergan's core concepts are not standalone dictionary items; they are **implici
 
 Lonergan's thought developed substantially over four decades through real differentiations, transpositions (notably from medieval faculty psychology to intentionality analysis and from a primarily cognitional-metaphysical focus to existential value, feelings, and historical meaning), and methodological refinements. Do not flatten passages from different periods into a single static glossary.
 
-Track continuity, differentiation, and shifts across the cataloged corpus:
+### Currently Ingested Anchor Texts Within Lonergan's Broader Trajectory
+
+Track continuity, differentiation, and shifts across the currently ingested anchor texts in [`corpus/CATALOG.md`](../corpus/CATALOG.md):
 
 | Book ID | Work | Core Explanatory Focus | Key Developmental Markers |
 |---|---|---|---|
@@ -48,7 +50,9 @@ Track continuity, differentiation, and shifts across the cataloged corpus:
 | `method-in-theology-1973` | *Method in Theology* (1973 2nd ed., pre-CWL 14) | Four-level intentional consciousness (adding responsible deliberation/decision); intentional responses of feeling and the scale of values; realms and stages of meaning (common sense, theory, interiority, transcendence); intellectual, moral, and religious conversion; dialectics and the eight functional specialties. | Explicit differentiation of the fourth level as distinct from judgment of fact; explicit role of feelings as apprehending values; historical-mindedness and collaborative division of labor via functional specialization. |
 | `cwl-15-macroeconomic-dynamics` | *Macroeconomic Dynamics: An Essay in Circulation Analysis* | Pure circulation analysis: basic vs. surplus productive circuits, monetary circulation and crossovers, pure cycles vs. trade cycles, and the need for macroeconomic norms grounded in real production and exchange variables. | Concrete exemplar of explanatory conjugates applied to an empirical social science; resists both equilibrium-abstraction divorced from productive phases and bureaucratic command solutions. |
 
-**Practice rule:** Always situate a concept in its specific work and developmental stage. When drawing across works, note explicitly whether a later text *extends*, *differentiates*, *transposes*, or *corrects* an earlier formulation (for example, how `method-in-theology-1973`'s account of feelings and value reshapes the ethical framework of `cwl-03-insight`, or how `cwl-15-macroeconomic-dynamics` operationalizes pure conjugates in economics).
+These four anchor texts sit within a much wider developmental arc across the 25-volume *Collected Works* and archival materials (see [`corpus/CATALOG.md`](../corpus/CATALOG.md)). Major uningested milestones include *Grace and Freedom* [CWL 1], *Collection* / *A Second Collection* / *A Third Collection* [CWL 4, 13, 16], *Understanding and Being* [CWL 5], *Topics in Education* [CWL 10], *Phenomenology and Logic* [CWL 18], *For a New Political Economy* [CWL 21], *Early Works on Theological Method* [CWL 22–24], and *Early Papers on History* [CWL 25], alongside Latin theological treatises (CWL 7–9, 11–12, 19), philosophical and theological papers (CWL 6, 17, 20), lectures, Q&A transcripts, interviews, and archival manuscripts.
+
+**Practice rule:** Always situate a concept in its specific work and developmental stage. When drawing across works, note explicitly whether a later text *extends*, *differentiates*, *transposes*, or *corrects* an earlier formulation (for example, how `method-in-theology-1973`'s account of feelings and value reshapes the ethical framework of `cwl-03-insight`, or how `cwl-15-macroeconomic-dynamics` operationalizes pure conjugates in economics). Scope every developmental or gap claim strictly to the local texts actually inspected rather than generalizing silently across Lonergan's entire oeuvre, and flag relevant uningested works as open checkpoints.
 
 ---
 

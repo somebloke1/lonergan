@@ -20,7 +20,7 @@ This workspace integrates rigorous textual interpretation of Bernard Lonergan's 
 
 ### Canonical Reference Format
 Anchor every textual claim about Lonergan to:
-1. **Edition-explicit book ID** matching the file stem in `corpus/CATALOG.md`:
+1. **Edition-explicit book ID** matching the file stem in `corpus/CATALOG.md` — **Currently ingested book IDs (extensible via `corpus/CATALOG.md`)**:
    - `cwl-02-verbum` (*Verbum: Word and Idea in Aquinas*, CWL Vol. 2, 1997/2005)
    - `cwl-03-insight` (*Insight*, CWL Vol. 3, 5th ed., 1992/2005)
    - `cwl-15-macroeconomic-dynamics` (*Macroeconomic Dynamics*, CWL Vol. 15, 1999/2005)
@@ -42,6 +42,14 @@ Every interpretation or correlation must keep four strata visibly distinct:
 ### Back-of-Book Indexes Are Not Primary Evidence
 - **Never cite back-of-book `Index` entries as textual evidence** (e.g., `cwl-03-insight` Index begins at `L6871`, `cwl-15-macroeconomic-dynamics` at `L3779`, `method-in-theology-1973` at `L2762`).
 - You may use indexes and lexicons to locate candidate topics, but every substantive citation must resolve to body text or explicitly labeled authorial/editorial notes.
+
+### Corpus-Boundary Humility
+- **Never claim Lonergan "never addressed X" or treat the locally ingested subset as his complete oeuvre.** The four books currently in `corpus/books/` are only an initial subset of Lonergan's broader corpus (the 25-volume *Collected Works*, standalone editions, essays, lectures, Q&A transcripts, interviews, and archival manuscripts cataloged in `corpus/CATALOG.md`).
+- Scope every textual claim, developmental thesis, and perceived gap strictly to the works actually inspected, and flag relevant uningested CWL or archival works as open checkpoints for future verification.
+
+### Referencing Uningested Lonergan Works
+- **Never fabricate `<book-id>:L<start>-L<end>` line ranges or unverified printed page numbers for works not yet in `corpus/`.**
+- When referencing an uningested Lonergan work (for example, to mark a developmental milestone or open checkpoint), cite it using standard bibliographic details explicitly tagged `[not yet locally ingested]`, and record any directly cited external bibliographic source in `external_refs`.
 
 ## 3. Empirical Hygiene (`phenomena/` and `correlations/`)
 

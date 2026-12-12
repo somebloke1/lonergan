@@ -5,7 +5,7 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
 ## Structure
 
 - [`corpus/`](corpus/CATALOG.md) — Primary expressions of Bernard Lonergan, preserved as unmodified source texts, cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md), and structurally indexed in [`corpus/structure.json`](corpus/structure.json).
-  - `corpus/books/` — Book-length works (CWL volumes and standalone editions), strictly read-only.
+  - `corpus/books/` — Currently holds an initial 4-book subset of Bernard Lonergan's broader oeuvre (the 25-volume *Collected Works*, standalone editions, essays, lectures, and archival manuscripts cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md)), strictly read-only.
   - Future expression types (e.g., `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`) follow the same cataloged layout as they are added.
 - `docs/` — Operating contract and methodological discipline:
   - [`AGENTS.md`](AGENTS.md) — Workspace boundaries, citation/provenance rules, empirical hygiene, and verification discipline.
@@ -15,7 +15,7 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
 - `tests/` — Automated `unittest` suite (`tests/test_corpus_tools.py`) validating corpus structure, SHA-256 integrity, citation CLI behavior, and workspace link/citation/register invariants.
 - `interpretations/` — Close readings, explanatory analyses, and the integration spine:
   - [`interpretations/register.md`](interpretations/register.md) — Shared Explanatory Register mapping mutually defining systems of terms and relations across the corpus.
-  - [`interpretations/implicit-definition-and-pure-conjugates.md`](interpretations/implicit-definition-and-pure-conjugates.md) — Implicit Definition and Systems of Pure Conjugates Across Lonergan's Corpus.
+  - [`interpretations/implicit-definition-and-pure-conjugates.md`](interpretations/implicit-definition-and-pure-conjugates.md) — Implicit Definition and Systems of Pure Conjugates Across the Currently Ingested Works.
   - [`interpretations/cognitional-structure-and-verbum.md`](interpretations/cognitional-structure-and-verbum.md) — Cognitional Structure, Inner Word, and Four-Level Intentionality Across *Verbum*, *Insight*, and *Method*.
 - `phenomena/` — Grounded empirical and technical dossiers on contemporary phenomena studied on their own terms:
   - [`phenomena/frontier-llm-and-agentic-ai.md`](phenomena/frontier-llm-and-agentic-ai.md) — Empirical and Technical Dossier on Frontier LLMs and Agentic AI Systems.

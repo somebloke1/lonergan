@@ -1,6 +1,6 @@
 # Corpus Catalog
 
-Inventory of primary Bernard Lonergan texts ingested into `corpus/`. All four files were moved from `~/Downloads/` on 2026-12-12 (with the extraneous prompt wrapper stripped from `cwl-03-insight.txt`).
+Inventory of primary Bernard Lonergan texts ingested into `corpus/`. The four files currently in `corpus/books/` are the **currently ingested initial subset** of Bernard Lonergan's broader oeuvre—not his complete corpus. All four initial files were moved from `~/Downloads/` on 2026-12-12 (with the extraneous prompt wrapper stripped from `cwl-03-insight.txt`).
 
 ## Books (`corpus/books/`)
 
@@ -35,3 +35,52 @@ All four files are valid UTF-8 plain text with CRLF line endings (ebook/Calibre 
 - **Original filename:** `Method in Theology_ (Lonergan S - Bernard Lonergan.txt`
 - **Edition:** 2nd ed. (London: Darton, Longman & Todd / New York: Herder and Herder, 1973; 1st ed. 1972; UTP paperback repr. 1990–2007 for Lonergan Research Institute). ISBN `0-8020-6809-X`. Note: this is the standard pre-CWL edition, not CWL Vol. 14.
 - **Structure:** Preface at L316, Introduction at L333, Part One (Background) at L356, Part Two (Foreground) at L1277, Index at L2762, followed by endnotes.
+
+## Broader Lonergan Oeuvre (Not Yet Locally Ingested)
+
+The four locally ingested texts above are anchor works within a much larger body of published and archival writings. Interpretive claims, developmental syntheses, and statements about gaps in Lonergan's thought must remain strictly scoped to the works actually inspected and treat uningested volumes below as open checkpoints.
+
+### *Collected Works of Bernard Lonergan* (University of Toronto Press / Lonergan Research Institute)
+
+| Vol. | Work | UTP Edition | Local Ingestion Status |
+|---:|---|---|---|
+| 1 | *Grace and Freedom: Operative Grace in the Thought of St Thomas Aquinas* | UTP 2000 | Not yet ingested |
+| 2 | *Verbum: Word and Idea in Aquinas* | UTP 1997 | **Ingested** (`cwl-02-verbum.txt`) |
+| 3 | *Insight: A Study of Human Understanding* | UTP 1992 | **Ingested** (`cwl-03-insight.txt`) |
+| 4 | *Collection* | UTP 1988 | Not yet ingested |
+| 5 | *Understanding and Being* | UTP 1990 | Not yet ingested |
+| 6 | *Philosophical and Theological Papers, 1958–1964* | UTP 1996 | Not yet ingested |
+| 7 | *The Ontological and Psychological Constitution of Christ* | UTP 2002 | Not yet ingested |
+| 8 | *The Incarnate Word* | UTP 2016 | Not yet ingested |
+| 9 | *The Redemption* | UTP 2018 | Not yet ingested |
+| 10 | *Topics in Education* | UTP 1993 | Not yet ingested |
+| 11 | *The Triune God: Doctrines* | UTP 2009 | Not yet ingested |
+| 12 | *The Triune God: Systematics* | UTP 2007 | Not yet ingested |
+| 13 | *A Second Collection* | UTP 2016 | Not yet ingested |
+| 14 | *Method in Theology* | UTP 2017 | Pre-CWL 1973 2nd ed. ingested (`method-in-theology-1973.txt`); CWL 14 not yet ingested |
+| 15 | *Macroeconomic Dynamics: An Essay in Circulation Analysis* | UTP 1999 | **Ingested** (`cwl-15-macroeconomic-dynamics.txt`) |
+| 16 | *A Third Collection* | UTP 2017 | Not yet ingested |
+| 17 | *Philosophical and Theological Papers, 1965–1980* | UTP 2004 | Not yet ingested |
+| 18 | *Phenomenology and Logic* | UTP 2001 | Not yet ingested |
+| 19 | *Early Latin Theology* | UTP 2011 | Not yet ingested |
+| 20 | *Shorter Papers* | UTP 2007 | Not yet ingested |
+| 21 | *For a New Political Economy* | UTP 1998 | Not yet ingested |
+| 22 | *Early Works on Theological Method I* | UTP 2010 | Not yet ingested |
+| 23 | *Early Works on Theological Method II* | UTP 2013 | Not yet ingested |
+| 24 | *Early Works on Theological Method III* | UTP 2013 | Not yet ingested |
+| 25 | *Archival Material: Early Papers on History* | UTP 2019 | Not yet ingested |
+
+### Non-CWL Expressions & Archival Sources
+
+Beyond the 25-volume *Collected Works*, Lonergan's broader oeuvre includes:
+- Standalone pre-CWL editions (such as the 1973 2nd ed. of *Method in Theology* currently ingested, or earlier editions of *Insight*, *Collection*, *A Second Collection*, and *A Third Collection*).
+- Uncollected lectures, institute courses, Q&A transcripts, interviews, and correspondence.
+- Archival manuscripts, audio recordings, and working notes preserved at the **Bernard Lonergan Archive** (`https://www.bernardlonergan.com`).
+
+### Workflow for Adding Future Works
+
+When ingesting additional Lonergan texts into this workspace:
+1. Place unmodified primary source files in the appropriate read-only expression folder (`corpus/books/`, `corpus/essays/`, `corpus/lectures/`, or `corpus/notes/`) using edition-explicit filenames (`cwl-<nn>-<slug>.txt` for CWL volumes; `<slug>-<year>.txt` for standalone/pre-CWL editions).
+2. Record provenance, edition details, byte/line/word counts, SHA-256 checksums, and ingestion notes in `corpus/CATALOG.md`, updating the ingestion status table above.
+3. Add structural parsing support in [`scripts/index_corpus.py`](../scripts/index_corpus.py) and regenerate [`corpus/structure.json`](structure.json) via `python3 scripts/index_corpus.py --write`.
+4. Verify integrity with `python3 scripts/index_corpus.py --check` and `python3 -m unittest discover -s tests`.

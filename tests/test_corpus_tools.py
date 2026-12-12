@@ -383,8 +383,7 @@ class CiteCliTests(unittest.TestCase):
 
 class WorkspaceIntegrityTests(unittest.TestCase):
     CANONICAL_REF_RE = re.compile(
-        r"\b(cwl-02-verbum|cwl-03-insight|cwl-15-macroeconomic-dynamics|method-in-theology-1973)"
-        r":L(\d+)(?:-L(\d+))?\b"
+        r"\b(cwl-\d{2}-[a-z0-9-]+|method-in-theology-\d{4}):L(\d+)(?:-L(\d+))?\b"
     )
     MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
     SKIP_LINK_PREFIXES = ("http://", "https://", "mailto:", "#", "t3-thread://")
@@ -393,6 +392,7 @@ class WorkspaceIntegrityTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.structure = json.loads(STRUCTURE_PATH.read_text(encoding="utf-8"))
         cls.books_by_id = {b["book_id"]: b for b in cls.structure["books"]}
+        cls.ingested_book_ids = set(cls.books_by_id.keys())
 
     @staticmethod
     def _strip_fenced_code_blocks(text: str) -> str:
@@ -505,10 +505,12 @@ class WorkspaceIntegrityTests(unittest.TestCase):
                     book_id = m.group(1)
                     start_line = int(m.group(2))
                     end_line = int(m.group(3)) if m.group(3) else start_line
-                    book = self.books_by_id.get(book_id)
-                    if book is None:
-                        failures.append(f"{rel_path}: unknown book_id {book_id}")
+                    if book_id not in self.ingested_book_ids:
+                        failures.append(
+                            f"{rel_path}: uningested or unknown book_id {book_id} in {m.group(0)}"
+                        )
                         continue
+                    book = self.books_by_id[book_id]
                     total = book["total_lines"]
                     if not (1 <= start_line <= end_line <= total):
                         failures.append(

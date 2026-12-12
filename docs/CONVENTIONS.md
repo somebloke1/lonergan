@@ -61,11 +61,17 @@ All primary references to Lonergan's ingested works MUST match [`scripts/cite.py
 - **Structural accompaniment:** Pair the code-formatted reference with its verified structural breadcrumb (Part / Chapter / Section, or Preface / Appendix name) as reported by `scripts/cite.py show` or `scripts/cite.py verify-ref`.
   - Example: `cwl-03-insight:L1625-L1629` (*Insight*, Part One, Ch. 3, §4.1 "Classical Laws").
 
-### Valid `book_id` Values
+### Currently Ingested `book_id` Values (Extensible)
+The canonical list of locally ingested texts is governed by [`corpus/CATALOG.md`](../corpus/CATALOG.md) and indexed in [`corpus/structure.json`](../corpus/structure.json). Currently ingested:
 - `cwl-02-verbum` — *Verbum: Word and Idea in Aquinas* (CWL Vol. 2, 1997/2005)
 - `cwl-03-insight` — *Insight: A Study of Human Understanding* (CWL Vol. 3, 5th ed., 1992/2005)
 - `cwl-15-macroeconomic-dynamics` — *Macroeconomic Dynamics: An Essay in Circulation Analysis* (CWL Vol. 15, 1999/2005)
 - `method-in-theology-1973` — *Method in Theology* (2nd ed., 1973/2007 — pre-CWL, distinct from CWL Vol. 14)
+
+### Referencing Uningested Lonergan Works
+- Explicitly tag references to Lonergan works not yet ingested into `corpus/` as `[not yet locally ingested]`.
+- Record full bibliographic citations in `external_refs` (verified whenever cited directly for substantive claims).
+- **Never** invent `<book-id>:L<start>-L<end>` line citations or unverified printed page numbers for uningested works.
 
 ### Hard Provenance Constraints
 1. **Never fabricate printed page numbers.** Do not guess, recall from memory, or extrapolate CWL or 1973 pagination. Cite printed pages *only* if an explicitly verified paginated source or inline page marker has been directly inspected.

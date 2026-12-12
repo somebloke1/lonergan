@@ -1,7 +1,7 @@
 ---
 id: implicit-definition-and-pure-conjugates
 kind: interpretation
-title: Implicit Definition and Systems of Pure Conjugates Across Lonergan's Corpus
+title: Implicit Definition and Systems of Pure Conjugates Across the Currently Ingested Works
 status: working
 updated: 2026-12-12
 register_terms:
@@ -65,9 +65,11 @@ related:
   - docs/CONVENTIONS.md
 ---
 
-# Implicit Definition and Systems of Pure Conjugates Across Lonergan's Corpus
+# Implicit Definition and Systems of Pure Conjugates Across the Currently Ingested Works
 
-This study examines Bernard Lonergan's methodological doctrine of **implicit definition** and **systems of pure (explanatory) conjugates** in *Insight* (`cwl-03-insight`), applies that explanatory discipline directly to map the core mutually defining systems within *Insight* itself, and traces its cross-work continuity and operationalization from *Verbum* (`cwl-02-verbum`) through *Method in Theology* (`method-in-theology-1973`) to *Macroeconomic Dynamics* (`cwl-15-macroeconomic-dynamics`).
+This study examines Bernard Lonergan's methodological doctrine of **implicit definition** and **systems of pure (explanatory) conjugates** in *Insight* (`cwl-03-insight`), applies that explanatory discipline directly to map the core mutually defining systems within *Insight* itself, and traces its cross-work continuity and operationalization across the four works currently ingested in this workspace: from *Verbum* (`cwl-02-verbum`) through *Method in Theology* (`method-in-theology-1973`) to *Macroeconomic Dynamics* (`cwl-15-macroeconomic-dynamics`).
+
+**Corpus scope note:** Because these four books are only an initial subset of Lonergan's broader oeuvre (see [`corpus/CATALOG.md`](../corpus/CATALOG.md)), all cross-work claims below are strictly scoped to the four inspected works. Relevant uningested works—such as *Phenomenology and Logic* [CWL 18, not yet locally ingested] on mathematical logic and formal systems, *Understanding and Being* [CWL 5, not yet locally ingested] on *Insight*'s lectures and Q&A clarifications, and *For a New Political Economy* [CWL 21, not yet locally ingested] on earlier economic writings—remain open checkpoints for future expansion.
 
 Following [`docs/METHOD.md`](../docs/METHOD.md) and [`docs/CONVENTIONS.md`](../docs/CONVENTIONS.md), textual reporting (`§1`), explanatory and developmental analysis (`§2`), dialectical critique (`§3`), and open questions with normative guardrails (`§4`) are kept formally distinct, and textual strata (Lonergan's body text, compositional date layers in CWL 15, and editorial apparatus) are separated explicitly throughout.
 

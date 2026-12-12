@@ -102,7 +102,7 @@ related:
 
 # Shared Explanatory Register
 
-This register is the integration spine for `/home/dgk/workspace/lonergan`. Rather than an alphabetical glossary of isolated terms, it maps Bernard Lonergan's foundational **systems of mutually defining terms and relations** (pure conjugates and heuristic structures) across all four ingested works (`cwl-02-verbum`, `cwl-03-insight`, `method-in-theology-1973`, and `cwl-15-macroeconomic-dynamics`).
+This register is the integration spine for `/home/dgk/workspace/lonergan`. Rather than an alphabetical glossary of isolated terms, it maps Bernard Lonergan's foundational **systems of mutually defining terms and relations** (pure conjugates and heuristic structures). It is anchored initially in the four currently ingested works (`cwl-02-verbum`, `cwl-03-insight`, `method-in-theology-1973`, and `cwl-15-macroeconomic-dynamics`) and expands as additional *Collected Works* volumes, essays, lectures, and archival works from [`corpus/CATALOG.md`](../corpus/CATALOG.md) are ingested.
 
 **Strata discipline:** Every prose definition and developmental note below is *our interpretive synthesis* grounded strictly in verified `body`-zone passages from Lonergan's own text. Where an editorial apparatus or composition-date stratum (such as `[1944]` vs. `[1978]`–`|1982|` in CWL 15) bears on interpretation, it is marked explicitly and never conflated with undifferentiated authorial text.
 
