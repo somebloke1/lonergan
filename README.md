@@ -4,10 +4,10 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
 
 ## Structure
 
-- [`corpus/`](corpus/CATALOG.md) — Primary expressions of Bernard Lonergan, preserved as unmodified source texts, cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md), and structurally indexed in [`corpus/structure.json`](corpus/structure.json) (Schema v2; 31 indexed works total: 4 books, 21 lectures & Q&As, 6 archival notes).
+- [`corpus/`](corpus/CATALOG.md) — Primary expressions of Bernard Lonergan, preserved as unmodified source texts, cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md), and structurally indexed in [`corpus/structure.json`](corpus/structure.json) (Schema v2; 57 indexed works total: 4 books, 46 lectures & Q&As, 7 archival notes).
   - `corpus/books/` — Initial 4-book subset of Bernard Lonergan's broader oeuvre (the 25-volume *Collected Works*, standalone editions, essays, lectures, and archival manuscripts cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md)), strictly read-only.
-  - `corpus/lectures/` & `corpus/notes/` — Promoted Bernard Lonergan Archive texts (21 lecture, interview, and Q&A transcripts and 6 archival notes/drafts across the pilot and Wave 1 batches), strictly read-only; future `corpus/essays/` items follow the same cataloged layout.
-  - `corpus/manifests/` — Git-tracked, metadata-only acquisition manifests ([`corpus/manifests/pilot-v1.json`](corpus/manifests/pilot-v1.json), [`corpus/manifests/wave-1.json`](corpus/manifests/wave-1.json)) and the archival indexing registry ([`corpus/manifests/indexed_works.json`](corpus/manifests/indexed_works.json)).
+  - `corpus/lectures/` & `corpus/notes/` — Promoted Bernard Lonergan Archive texts (46 lecture, interview, and Q&A transcripts and 7 archival notes/drafts across the pilot, Wave 1, and Wave 2 batches), strictly read-only; future `corpus/essays/` items follow the same cataloged layout.
+  - `corpus/manifests/` — Git-tracked, metadata-only acquisition manifests ([`corpus/manifests/pilot-v1.json`](corpus/manifests/pilot-v1.json), [`corpus/manifests/wave-1.json`](corpus/manifests/wave-1.json), [`corpus/manifests/wave-2.json`](corpus/manifests/wave-2.json)) and the archival indexing registry ([`corpus/manifests/indexed_works.json`](corpus/manifests/indexed_works.json)).
 - `docs/` — Operating contract, methodological discipline, and corpus expansion notes:
   - [`AGENTS.md`](AGENTS.md) — Workspace boundaries, citation/provenance rules, empirical hygiene, and verification discipline.
   - [`docs/METHOD.md`](docs/METHOD.md) — Methodological discipline (descriptive vs. explanatory knowledge, developmental reading, functional differentiation, correlation standards).
@@ -31,7 +31,7 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
 ## Quick Start & Verification
 
 ```bash
-# Verify corpus/structure.json (Schema v2) and SHA-256 integrity across all 31 indexed works
+# Verify corpus/structure.json (Schema v2) and SHA-256 integrity across all 57 indexed works
 python3 scripts/index_corpus.py --check
 
 # Inspect work zones and structural hierarchy

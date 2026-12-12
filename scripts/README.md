@@ -9,7 +9,7 @@ Implements the bounded, respectful, quality-gated ingestion pipeline for sole-au
 - **Strict sole-Lonergan filter:** Accepts only `"Lonergan, B."`, `"B. Lonergan"`, `"Bernard Lonergan"`, or `"Lonergan, B"`, and rejects student-compiled note reconstructions.
 - **Polite single-threaded fetcher:** Enforces `>= 1.5s` spacing between HTTP requests, uses a descriptive scholarly `User-Agent`, aborts immediately on HTTP `401`/`403`/`429` or anti-bot/CAPTCHA pages, and stores unmodified PDFs and fetch receipts in gitignored `corpus/_raw/bla/`.
 - **Deterministic Stage 3 quality gates:**
-  - PDFs (`probe_pdf` / `classify_pdf_metrics`): Inspects `pdfinfo`, `pdffonts`, `pdftotext` density/empty-page ratio, English dictionary OOV rate, and OmniPage artifact patterns, assigning `PASS_TIER1A`, `REVIEW_TIER2A`, `REOCR_TIER2B`, or `REJECT_TIER3`.
+  - PDFs (`probe_pdf` / `classify_pdf_metrics`): Inspects `pdfinfo`, `pdffonts`, `pdftotext` density/empty-page ratio, Unicode diacritic-aware English dictionary OOV rate (preserving intact German/French/Latin words such as *Göttingen* or *problématique* while still catching mid-word mixed-case OCR garble), multilingual born-digital scholarly quotation gating (allowing born-digital Word/TrueType PDFs with `0` OCR artifacts, clean English `median_page_oov_rate < 3%`, `oov_rate <= 20%`, and `multilingual_oov_share >= 15%` to pass `PASS_TIER1A` while keeping OmniPage scans and ToUnicode gibberish strictly gated), and OmniPage artifact patterns (`num10_prefix` `10 <Heading>` is penalized only on non-born-digital/OCR PDFs so born-digital chapter headings like `10 Foundations` do not false-positive), assigning `PASS_TIER1A`, `REVIEW_TIER2A`, `REOCR_TIER2B`, or `REJECT_TIER3`.
   - Inline HTML (`probe_inline_transcription`): Requires `>= 500` clean unescaped chars and rejects Robert Doran editorial collation-note signatures (`\bpt\s+\d+,\s*l\.` / `\(ts\s+\d+\)`).
 - **Stage 4 promotion (`PASS_TIER1A` ONLY):** Writes normalized plain text with explicit `frontmatter` (`[Archival Provenance]`), optional `editors_preface` (`[Editorial / Transcriber Header]`), and `body` separation into gitignored `corpus/{essays,lectures,notes}/`, including deterministic stripping of Microsoft Word per-page margin line-number columns (e.g., `1..45` on `85200DTE070`) without altering transcript text. Non-`PASS_TIER1A` items (e.g., `REVIEW_TIER2A` or `REOCR_TIER2B`) are never promoted.
 - **Metadata-only Git-trackable outputs:** Writes per-SKU provenance, gate metrics, and SHA-256 digests (zero full texts, zero copied Doran `© 2017` descriptions) to `corpus/manifests/<wave>.json` and updates the declarative registry `corpus/manifests/indexed_works.json`.
@@ -21,9 +21,10 @@ python3 scripts/ingest_archive.py
 # Dry-run specific SKUs without writing promoted texts or manifests
 python3 scripts/ingest_archive.py --skus 85300DTE070,23640DTE070 --dry-run
 
-# Run from an explicit wave manifest (pilot or Wave 1)
+# Run from an explicit wave manifest (pilot, Wave 1, or Wave 2)
 python3 scripts/ingest_archive.py --manifest corpus/manifests/pilot-v1.json --output-manifest corpus/manifests/pilot-v1.json --registry corpus/manifests/indexed_works.json
 python3 scripts/ingest_archive.py --manifest corpus/manifests/wave-1.json --output-manifest corpus/manifests/wave-1.json --registry corpus/manifests/indexed_works.json
+python3 scripts/ingest_archive.py --manifest corpus/manifests/wave-2.json --output-manifest corpus/manifests/wave-2.json --registry corpus/manifests/indexed_works.json
 ```
 
 ## `scripts/index_corpus.py`
@@ -47,17 +48,17 @@ Optional overrides: `--corpus-dir <path>`, `--registry <path>`, `--output <path>
 
 Queries [`corpus/structure.json`](../corpus/structure.json) and the local primary texts (`corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`) for outlines, zone- and collection-filtered searches, exact passage excerpts, and citation verification.
 
-### Currently indexed `book_id` values (31 works; authoritative registry in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json) and [`corpus/CATALOG.md`](../corpus/CATALOG.md))
+### Currently indexed `book_id` values (57 works; authoritative registry in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json) and [`corpus/CATALOG.md`](../corpus/CATALOG.md))
 - **Books (`corpus/books/`, 4 works):**
   - `cwl-02-verbum` — *Verbum: Word and Idea in Aquinas* (CWL Vol. 2)
   - `cwl-03-insight` — *Insight: A Study of Human Understanding* (CWL Vol. 3)
   - `cwl-15-macroeconomic-dynamics` — *Macroeconomic Dynamics: An Essay in Circulation Analysis* (CWL Vol. 15)
   - `method-in-theology-1973` — *Method in Theology* (2nd ed., 1973)
-- **Lectures & Q&As (`corpus/lectures/`, 21 works):**
-  - Representative IDs: `bla-85300dte070-healing-and-creating-in-history`, `bla-86700dte070-religious-experience`, `bla-86900dte070-religious-knowledge`, `bla-87100dte070-ongoing-genesis-of-methods`, `bla-814a0dte070-sacralization-and-secularization`, `bla-94700dte070-interview-on-mathematics`, `bla-43200dte060-qa-dimensions-of-meaning`, `bla-809a0dte070-lw-1974-qa-1`..`bla-2966adte070-method-1979-qa`.
-- **Archival Notes (`corpus/notes/`, 6 works):**
-  - Representative IDs: `bla-9a000d0e040-types-of-economic-law`, `bla-8730adte060-mediation-notes`, `bla-52700dtel60-two-apprehensions-of-man`, `bla-472a0dte060-method-internal-problem-rejected-page`, `bla-35100dte050-practical-value-of-insight-fragment`, `bla-38100dte050-insight-ch10-s8-deleted-fragment`.
-- See [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json) and [`corpus/CATALOG.md`](../corpus/CATALOG.md) for the complete list of all 31 indexed IDs.
+- **Lectures & Q&As (`corpus/lectures/`, 46 works):**
+  - Representative IDs: `bla-85300dte070-healing-and-creating-in-history`, `bla-86700dte070-religious-experience`, `bla-86900dte070-religious-knowledge`, `bla-87100dte070-ongoing-genesis-of-methods`, `bla-814a0dte070-sacralization-and-secularization`, `bla-94700dte070-interview-on-mathematics`, `bla-43200dte060-qa-dimensions-of-meaning`, `bla-809a0dte070-lw-1974-qa-1`..`bla-2966adte070-method-1979-qa`, `bla-591bcdte070-bc70-method-lecture-1a`..`bla-609bcdte070-bc70-method-lecture-10b`, `bla-9991adte080-lw-1982-qa-1`..`bla-9993bdte080-lw-1982-qa-4`, `bla-96000dte070-response-to-william-dych`, `bla-47501dte070-interview-with-william-ryan`.
+- **Archival Notes (`corpus/notes/`, 7 works):**
+  - Representative IDs: `bla-9a000d0e040-types-of-economic-law`, `bla-8730adte060-mediation-notes`, `bla-8630adte060-history-notes`, `bla-52700dtel60-two-apprehensions-of-man`, `bla-472a0dte060-method-internal-problem-rejected-page`, `bla-35100dte050-practical-value-of-insight-fragment`, `bla-38100dte050-insight-ch10-s8-deleted-fragment`.
+- See [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json) and [`corpus/CATALOG.md`](../corpus/CATALOG.md) for the complete list of all 57 indexed IDs.
 
 ### Subcommands
 
