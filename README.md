@@ -4,10 +4,10 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
 
 ## Structure
 
-- [`corpus/`](corpus/CATALOG.md) — Primary expressions of Bernard Lonergan, preserved as unmodified source texts, cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md), and structurally indexed in [`corpus/structure.json`](corpus/structure.json) (Schema v2; 92 indexed works total: 4 books, 1 essay, 79 lectures & Q&As, 8 archival notes).
+- [`corpus/`](corpus/CATALOG.md) — Primary expressions of Bernard Lonergan, preserved as unmodified source texts, cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md), and structurally indexed in [`corpus/structure.json`](corpus/structure.json) (Schema v2; 99 indexed works total: 4 books, 3 essays, 79 lectures & Q&As, 13 archival notes).
   - `corpus/books/` — Initial 4-book subset of Bernard Lonergan's broader oeuvre (the 25-volume *Collected Works*, standalone editions, essays, lectures, and archival manuscripts cataloged in [`corpus/CATALOG.md`](corpus/CATALOG.md)), strictly read-only.
-  - `corpus/essays/`, `corpus/lectures/`, & `corpus/notes/` — Promoted Bernard Lonergan Archive texts (88 archival works total: 1 essay, 79 lecture, interview, and Q&A transcripts, and 8 archival notes/drafts across the pilot, Waves 1–4, and Tier 2 QC pilot batches), strictly read-only.
-  - `corpus/manifests/` — Git-tracked, metadata-only acquisition manifests ([`corpus/manifests/pilot-v1.json`](corpus/manifests/pilot-v1.json), [`corpus/manifests/wave-1.json`](corpus/manifests/wave-1.json), [`corpus/manifests/wave-2.json`](corpus/manifests/wave-2.json), [`corpus/manifests/wave-3.json`](corpus/manifests/wave-3.json), [`corpus/manifests/wave-4.json`](corpus/manifests/wave-4.json), [`corpus/manifests/tier2-qc-pilot.json`](corpus/manifests/tier2-qc-pilot.json)) and the archival indexing registry ([`corpus/manifests/indexed_works.json`](corpus/manifests/indexed_works.json)).
+  - `corpus/essays/`, `corpus/lectures/`, & `corpus/notes/` — Promoted Bernard Lonergan Archive texts (95 archival works total: 3 essays, 79 lecture, interview, and Q&A transcripts, and 13 archival notes/drafts across the pilot, Waves 1–4, Tier 2 QC pilot, and Tier 2 QC Wave 1 batches), strictly read-only.
+  - `corpus/manifests/` — Git-tracked, metadata-only acquisition manifests ([`corpus/manifests/pilot-v1.json`](corpus/manifests/pilot-v1.json), [`corpus/manifests/wave-1.json`](corpus/manifests/wave-1.json), [`corpus/manifests/wave-2.json`](corpus/manifests/wave-2.json), [`corpus/manifests/wave-3.json`](corpus/manifests/wave-3.json), [`corpus/manifests/wave-4.json`](corpus/manifests/wave-4.json), [`corpus/manifests/tier2-qc-pilot.json`](corpus/manifests/tier2-qc-pilot.json), [`corpus/manifests/tier2-qc-wave1.json`](corpus/manifests/tier2-qc-wave1.json)) and the archival indexing registry ([`corpus/manifests/indexed_works.json`](corpus/manifests/indexed_works.json)).
   - `corpus/_raw/` & `corpus/_qc/` — Gitignored local staging directories for unmodified downloaded archive PDFs/receipts (`corpus/_raw/`) and Tier 2 pixel-QC working rasters, strips, bands, and ledgers (`corpus/_qc/`).
 - `docs/` — Operating contract, methodological discipline, and corpus expansion notes:
   - [`AGENTS.md`](AGENTS.md) — Workspace boundaries, citation/provenance rules, empirical hygiene, and verification discipline.
@@ -18,7 +18,7 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
 - `scripts/` — Deterministic local corpus indexing ([`scripts/index_corpus.py`](scripts/index_corpus.py)), search/citation verification ([`scripts/cite.py`](scripts/cite.py)), Bernard Lonergan Archive Tier 1A ingestion ([`scripts/ingest_archive.py`](scripts/ingest_archive.py)), and Tier 2A/2B pixel-QC ([`scripts/qc_tier2.py`](scripts/qc_tier2.py)) utilities (see [`scripts/README.md`](scripts/README.md)).
 - `tests/` — Automated `unittest` suite (`tests/test_corpus_tools.py`) validating corpus structure, SHA-256 integrity, citation CLI behavior, and workspace link/citation/register invariants.
 - `interpretations/` — Close readings, explanatory analyses, and the integration spine:
-  - [`interpretations/register.md`](interpretations/register.md) — Shared Explanatory Register mapping 19 canonical `register_id` systems of mutually defining terms and relations across the 92 indexed works.
+  - [`interpretations/register.md`](interpretations/register.md) — Shared Explanatory Register mapping 19 canonical `register_id` systems of mutually defining terms and relations across the indexed corpus.
   - [`interpretations/space-time-and-invariance.md`](interpretations/space-time-and-invariance.md) — Space, Time, Reference Frames, and Invariant vs. Relative Expression in *Insight* Chapter 5 and Archival Witnesses.
   - [`interpretations/implicit-definition-and-pure-conjugates.md`](interpretations/implicit-definition-and-pure-conjugates.md) — Implicit Definition and Systems of Pure Conjugates Across the Currently Ingested Works (integrating *General Character of Mathematical Logic* `bla-18420dte050`, *Interview on Mathematics* `bla-94700dte070`, *Insight Revisited* `bla-23640dte070`, and the *Insight* Ch. 5 invariance cross-bridge).
   - [`interpretations/cognitional-structure-and-verbum.md`](interpretations/cognitional-structure-and-verbum.md) — Cognitional Structure, Inner Word, and Four-Level Intentionality Across *Verbum*, *Insight*, *Method*, and Archival Witnesses (integrating the *Insight Revisited* retrospective, 1950s deleted/pre-publication drafts, and 1969/1970/1975/1979 spoken witnesses).
@@ -34,7 +34,7 @@ An integrated workspace for interpreting the expressions of Bernard Lonergan—b
 ## Quick Start & Verification
 
 ```bash
-# Verify corpus/structure.json (Schema v2) and SHA-256 integrity across all 92 indexed works
+# Verify corpus/structure.json (Schema v2) and SHA-256 integrity across all 99 indexed works
 python3 scripts/index_corpus.py --check
 
 # Inspect work zones and structural hierarchy

@@ -55,6 +55,7 @@ python3 scripts/qc_tier2.py diff --sku 23640DTE070
 python3 scripts/qc_tier2.py adjudicate-check --sku 23640DTE070
 
 # Stage 6: promote verified text into gitignored corpus/{essays,lectures,notes}/ & update metadata-only manifest
+# (e.g., corpus/manifests/tier2-qc-pilot.json or corpus/manifests/tier2-qc-wave1.json)
 python3 scripts/qc_tier2.py promote --sku 23640DTE070 --manifest corpus/manifests/tier2-qc-pilot.json
 ```
 
@@ -79,19 +80,19 @@ Optional overrides: `--corpus-dir <path>`, `--registry <path>`, `--output <path>
 
 Queries [`corpus/structure.json`](../corpus/structure.json) and the local primary texts (`corpus/books/`, `corpus/essays/`, `corpus/lectures/`, `corpus/notes/`) for outlines, zone- and collection-filtered searches, exact passage excerpts, and citation verification.
 
-### Currently indexed `book_id` values (92 works; authoritative registry in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json) and [`corpus/CATALOG.md`](../corpus/CATALOG.md))
+### Currently indexed `book_id` values (99 works; authoritative registry in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json) and [`corpus/CATALOG.md`](../corpus/CATALOG.md))
 - **Books (`corpus/books/`, 4 works):**
   - `cwl-02-verbum` — *Verbum: Word and Idea in Aquinas* (CWL Vol. 2)
   - `cwl-03-insight` — *Insight: A Study of Human Understanding* (CWL Vol. 3)
   - `cwl-15-macroeconomic-dynamics` — *Macroeconomic Dynamics: An Essay in Circulation Analysis* (CWL Vol. 15)
   - `method-in-theology-1973` — *Method in Theology* (2nd ed., 1973)
-- **Essays (`corpus/essays/`, 1 work):**
-  - `bla-23640dte070-insight-revisited` (*Insight Revisited*, Tier 2A pixel-QC pilot).
+- **Essays (`corpus/essays/`, 3 works):**
+  - `bla-23640dte070-insight-revisited` (*Insight Revisited*, Tier 2A pilot), `bla-28690dte070-natural-right-and-historical-mindedness` (*Natural Right and Historical Mindedness*, Tier 2A Wave 1), `bla-23680dte070-dialectic-of-authority` (*Dialectic of Authority*, Tier 2A Wave 1).
 - **Lectures & Q&As (`corpus/lectures/`, 79 works):**
   - Representative IDs: `bla-85300dte070-healing-and-creating-in-history`, `bla-86700dte070-religious-experience`, `bla-86900dte070-religious-knowledge`, `bla-87100dte070-ongoing-genesis-of-methods`, `bla-814a0dte070-sacralization-and-secularization`, `bla-94700dte070-interview-on-mathematics`, `bla-43200dte060-qa-dimensions-of-meaning`, `bla-809a0dte070-lw-1974-qa-1`..`bla-2966adte070-method-1979-qa`, `bla-591bcdte070-bc70-method-lecture-1a`..`bla-609bcdte070-bc70-method-lecture-10b`, `bla-9991adte080-lw-1982-qa-1`..`bla-9993bdte080-lw-1982-qa-4`, `bla-96000dte070-response-to-william-dych`, `bla-47501dte070-interview-with-william-ryan`, `bla-51500dte060-regis69-method-lecture-1a`..`bla-533r0dte060-regis69-extra-qa`, `bla-2958adte070-method-1979-lecture-1a`..`bla-1910adte070-method-1979-qa-dec6`.
-- **Archival Notes (`corpus/notes/`, 8 works):**
-  - Representative IDs: `bla-9a000d0e040-types-of-economic-law`, `bla-8730adte060-mediation-notes`, `bla-8630adte060-history-notes`, `bla-52700dtel60-two-apprehensions-of-man`, `bla-472a0dte060-method-internal-problem-rejected-page`, `bla-35100dte050-practical-value-of-insight-fragment`, `bla-38100dte050-insight-ch10-s8-deleted-fragment`, `bla-18420dte050-general-character-of-mathematical-logic` (Tier 2B pixel-QC pilot).
-- See [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json) and [`corpus/CATALOG.md`](../corpus/CATALOG.md) for the complete list of all 92 indexed IDs (4 books + 88 archival works).
+- **Archival Notes (`corpus/notes/`, 13 works):**
+  - Representative IDs: `bla-9a000d0e040-types-of-economic-law`, `bla-8730adte060-mediation-notes`, `bla-8630adte060-history-notes`, `bla-52700dtel60-two-apprehensions-of-man`, `bla-472a0dte060-method-internal-problem-rejected-page`, `bla-35100dte050-practical-value-of-insight-fragment`, `bla-38100dte050-insight-ch10-s8-deleted-fragment`, `bla-18420dte050-general-character-of-mathematical-logic` (Tier 2B pilot), `bla-34930dte070-intro-to-1979-macroeconomics-course` (Tier 2A Wave 1), `bla-33980dte080-circulation-analysis-gpke-references` (Tier 2A Wave 1), `bla-13120dte070-functional-specialties-1312` (Tier 2B Wave 1), `bla-18440dte050-development-of-mathematical-logic` (Tier 2B Wave 1), `bla-18430dte050-mathematical-logic-last-four-days` (Tier 2B Wave 1).
+- See [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json) and [`corpus/CATALOG.md`](../corpus/CATALOG.md) for the complete list of all 99 indexed IDs (4 books + 95 archival works).
 
 ### Subcommands
 

@@ -2,7 +2,7 @@
 id: conventions
 title: Workspace Conventions & Note Schema
 status: working
-updated: 2026-12-12
+updated: 2026-12-17
 ---
 
 # Workspace Conventions & Note Schema
@@ -63,19 +63,19 @@ All primary references to Lonergan's ingested works MUST match [`scripts/cite.py
 - **Structural accompaniment:** Pair the code-formatted reference with its verified structural breadcrumb (Part / Chapter / Section, or Preface / Appendix / archival section name) as reported by `scripts/cite.py show` or `scripts/cite.py verify-ref`.
   - Example: `cwl-03-insight:L1625-L1629` (*Insight*, Part One, Ch. 3, §4.1 "Classical Laws").
 
-### Currently Ingested Work IDs (92 Works; Registry-Backed)
+### Currently Ingested Work IDs (99 Works; Registry-Backed)
 The canonical list of locally ingested texts is governed by [`corpus/CATALOG.md`](../corpus/CATALOG.md), registered in [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json), and indexed in [`corpus/structure.json`](../corpus/structure.json) (Schema v2). Currently ingested:
 - **Books (`corpus/books/`, 4 works):**
   - `cwl-02-verbum` — *Verbum: Word and Idea in Aquinas* (CWL Vol. 2, 1997/2005)
   - `cwl-03-insight` — *Insight: A Study of Human Understanding* (CWL Vol. 3, 5th ed., 1992/2005)
   - `cwl-15-macroeconomic-dynamics` — *Macroeconomic Dynamics: An Essay in Circulation Analysis* (CWL Vol. 15, 1999/2005)
   - `method-in-theology-1973` — *Method in Theology* (2nd ed., 1973/2007 — pre-CWL, distinct from CWL Vol. 14)
-- **Promoted Bernard Lonergan Archive works (`bla-<sku>-<slug>`, 88 works: 1 in `corpus/essays/`, 79 in `corpus/lectures/`, 8 in `corpus/notes/`):**
-  - Acquired across [`corpus/manifests/pilot-v1.json`](../corpus/manifests/pilot-v1.json) (4 works), [`corpus/manifests/wave-1.json`](../corpus/manifests/wave-1.json) (23 promoted `PASS_TIER1A` works), [`corpus/manifests/wave-2.json`](../corpus/manifests/wave-2.json) (26 promoted `PASS_TIER1A` works, including all 19 1970 BC Institute lectures, 1982 LW Q&As, `96000DTE070`, `47501DTE070`, and `8630ADTE060`), [`corpus/manifests/wave-3.json`](../corpus/manifests/wave-3.json) (19 promoted `PASS_TIER1A` works covering the complete July 1969 Regis College Institute on Method), [`corpus/manifests/wave-4.json`](../corpus/manifests/wave-4.json) (14 promoted `PASS_TIER1A` works completing the 15-part Fall 1979 Boston College *Method* course alongside Wave 1's `2966ADTE070`), and [`corpus/manifests/tier2-qc-pilot.json`](../corpus/manifests/tier2-qc-pilot.json) (2 promoted Tier 2A/2B pixel-QC works: `23640DTE070` and `18420DTE050`).
-  - Representative `corpus/essays/` ID: `bla-23640dte070-insight-revisited`.
+- **Promoted Bernard Lonergan Archive works (`bla-<sku>-<slug>`, 95 works: 3 in `corpus/essays/`, 79 in `corpus/lectures/`, 13 in `corpus/notes/`):**
+  - Acquired across [`corpus/manifests/pilot-v1.json`](../corpus/manifests/pilot-v1.json) (4 works), [`corpus/manifests/wave-1.json`](../corpus/manifests/wave-1.json) (23 promoted `PASS_TIER1A` works), [`corpus/manifests/wave-2.json`](../corpus/manifests/wave-2.json) (26 promoted `PASS_TIER1A` works, including all 19 1970 BC Institute lectures, 1982 LW Q&As, `96000DTE070`, `47501DTE070`, and `8630ADTE060`), [`corpus/manifests/wave-3.json`](../corpus/manifests/wave-3.json) (19 promoted `PASS_TIER1A` works covering the complete July 1969 Regis College Institute on Method), [`corpus/manifests/wave-4.json`](../corpus/manifests/wave-4.json) (14 promoted `PASS_TIER1A` works completing the 15-part Fall 1979 Boston College *Method* course alongside Wave 1's `2966ADTE070`), [`corpus/manifests/tier2-qc-pilot.json`](../corpus/manifests/tier2-qc-pilot.json) (2 promoted Tier 2A/2B pixel-QC works: `23640DTE070` and `18420DTE050`), and [`corpus/manifests/tier2-qc-wave1.json`](../corpus/manifests/tier2-qc-wave1.json) (7 promoted Tier 2A/2B pixel-QC Wave 1 works: `28690DTE070`, `23680DTE070`, `34930DTE070`, `33980DTE080`, `13120DTE070`, `18440DTE050`, and `18430DTE050`).
+  - `corpus/essays/` IDs: `bla-23640dte070-insight-revisited`, `bla-28690dte070-natural-right-and-historical-mindedness`, `bla-23680dte070-dialectic-of-authority`.
   - Representative `corpus/lectures/` IDs: `bla-85300dte070-healing-and-creating-in-history`, `bla-86700dte070-religious-experience`, `bla-87100dte070-ongoing-genesis-of-methods`, `bla-94700dte070-interview-on-mathematics`, `bla-43200dte060-qa-dimensions-of-meaning`, `bla-809a0dte070-lw-1974-qa-1`, `bla-591bcdte070-bc70-method-lecture-1a`, `bla-47501dte070-interview-with-william-ryan`, `bla-51500dte060-regis69-method-lecture-1a`, `bla-53100dte060-regis69-method-lecture-9`, `bla-2958adte070-method-1979-lecture-1a`, `bla-1910adte070-method-1979-qa-dec6`.
-  - Representative `corpus/notes/` IDs: `bla-9a000d0e040-types-of-economic-law`, `bla-8730adte060-mediation-notes`, `bla-8630adte060-history-notes`, `bla-35100dte050-practical-value-of-insight-fragment`, `bla-38100dte050-insight-ch10-s8-deleted-fragment`, `bla-472a0dte060-method-internal-problem-rejected-page`, `bla-18420dte050-general-character-of-mathematical-logic`.
-  - Use [`corpus/CATALOG.md`](../corpus/CATALOG.md) and [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json) as the authoritative registry for all 88 archival IDs rather than duplicating them across notes.
+  - Representative `corpus/notes/` IDs: `bla-9a000d0e040-types-of-economic-law`, `bla-8730adte060-mediation-notes`, `bla-8630adte060-history-notes`, `bla-35100dte050-practical-value-of-insight-fragment`, `bla-38100dte050-insight-ch10-s8-deleted-fragment`, `bla-472a0dte060-method-internal-problem-rejected-page`, `bla-18420dte050-general-character-of-mathematical-logic`, `bla-34930dte070-intro-to-1979-macroeconomics-course`, `bla-33980dte080-circulation-analysis-gpke-references`, `bla-13120dte070-functional-specialties-1312`, `bla-18440dte050-development-of-mathematical-logic`, `bla-18430dte050-mathematical-logic-last-four-days`.
+  - Use [`corpus/CATALOG.md`](../corpus/CATALOG.md) and [`corpus/manifests/indexed_works.json`](../corpus/manifests/indexed_works.json) as the authoritative registry for all 95 archival IDs rather than duplicating them across notes.
 
 ### Referencing Uningested Lonergan Works
 - Explicitly tag references to Lonergan works not yet ingested into `corpus/` as `[not yet locally ingested]`.
@@ -93,7 +93,8 @@ The canonical list of locally ingested texts is governed by [`corpus/CATALOG.md`
    - **Pre-publication spoken-draft and deleted archival draft witnesses:** Drafts, rejected pages, deleted typescript sheaves (`bla-35100dte050-practical-value-of-insight-fragment`, `bla-38100dte050-insight-ch10-s8-deleted-fragment`, `bla-472a0dte060-method-internal-problem-rejected-page`), the **1969 Regis College Institute on Method** pre-publication spoken drafts (`bla-51500dte060-regis69-method-lecture-1a` through `bla-533r0dte060-regis69-extra-qa`, spoken July 7–18, 1969), and the **1970 Boston College Institute on Method** lectures (`591BCDTE070`–`609BCDTE070`, spoken June 14–25, 1970 prior to *Method in Theology*'s 1972/1973 publication) must always be cited explicitly as pre-publication spoken-draft or archival draft witnesses and **never conflated with published editions (`method-in-theology-1973`, `cwl-03-insight`, or CWL 14 `[not yet locally ingested]`)**.
      - *1969 Regis College Institute specifics:* Treat page-bottom numbered archive transcriber footnotes embedded inside `body` as editorial apparatus, verify speaker identity in unlabelled alternating Q&A paragraphs (Part B sessions, Lecture 9, and `bla-533r0dte060-regis69-extra-qa`), and observe the reconstruction boundary in Lecture 9: `bla-53100dte060-regis69-method-lecture-9:L18-L580` (Part 1, Sections 1–5) is a reconstructed textual witness assembled from archival manuscript material after audio loss, whereas `bla-53100dte060-regis69-method-lecture-9:L581-L1300` (Part 2, Sections 6–8, plus evening Q&A) are verbatim audio transcripts.
    - **1979 Boston College *Method* course series (`bla-2958adte070-method-1979-lecture-1a` through `bla-1910adte070-method-1979-qa-dec6`, plus Wave 1's `bla-2966adte070-method-1979-qa`):** Preserve strict speaker-turn attribution across the twelve Q&A transcripts (`Question:`, `Questioner:`, `Question (someone else):`, `Question repeated:`, `Lonergan:`, `Response:`, and continuation turns), never attributing student prompts or embedded transcriber notes to Lonergan. Occasional upstream PDF header SKU/date typos (such as `2958ADTE060` in `2958ADTE070` or `20 September 2011` / `2959ADTE060` in `2960ADTE070`) are preserved verbatim and cleanly isolated in `editors_preface`; rely on `frontmatter` and [`corpus/CATALOG.md`](../corpus/CATALOG.md) for canonical SKU and session dates.
-   - **Tier 2 pixel-QC'd archival typescripts (`bla_tier2a_qc`, `bla_tier2b_reocr_qc`):** Cite strictly as archival typescript witnesses with zero silent conformance to published CWL editions (e.g., CWL 13 or CWL 18 `[not yet locally ingested]`). Preserve diplomatic revision and uncertainty markers (`[ms insertion: ...]`, `[deleted: ...]`, `[illegible]`) verbatim when quoting; never strip or silently resolve them. Consult the `[Archival Provenance]` `Notation Note:` for verified 1957 symbolic conventions (e.g., `Pᵢa → aQᵢ`) and respect isolated `editors_preface` filing stamps such as `bla-18420dte050-general-character-of-mathematical-logic` (`L19-L22`, `editors_preface`, never cited as Lonergan's body text). In `bla-23640dte070-insight-revisited`, preserve the typescript's handwritten endnote renumbering verbatim rather than conforming note numbers to published CWL 13 pagination or numbering.
+   - **Tier 2 pixel-QC'd archival typescripts (`bla_tier2a_qc`, `bla_tier2b_reocr_qc`):** Cite strictly as archival typescript witnesses with zero silent conformance to published CWL editions (e.g., CWL 13, CWL 16, or CWL 18 `[not yet locally ingested]`). Preserve diplomatic revision and uncertainty markers (`[ms insertion: ...]`, `[deleted: ...]`, `[illegible]`) verbatim when quoting; never strip or silently resolve them. Consult the `[Archival Provenance]` `Notation Note:` for verified 1957 symbolic conventions (e.g., `Pᵢa → aQᵢ`) and respect isolated `editors_preface` filing stamps such as `bla-18420dte050-general-character-of-mathematical-logic` (`L19-L22`, `editors_preface`, never cited as Lonergan's body text). In `bla-23640dte070-insight-revisited`, preserve the typescript's handwritten endnote renumbering verbatim rather than conforming note numbers to published CWL 13 pagination or numbering.
+     - *Wave 1 diplomatic guardrails (`tier2-qc-wave1.json`):* Maintain strict **witness independence** between overlapping 1957 mimeographs (`bla-18440dte050-development-of-mathematical-logic` vs. `bla-18430dte050-mathematical-logic-last-four-days` pp. 1–3)—each witness is transcribed solely from its own scan pixels and must never be silently harmonized against the other. Preserve **raw physical scan edge-clip and vanished-ink `[illegible]` spans** verbatim without conjectural completion (specifically the `2` raw scan edge clips in `bla-34930dte070-intro-to-1979-macroeconomics-course`, the `4` illegible spans including raw scan clip `doctri[illegible]` in `bla-13120dte070-functional-specialties-1312`, and the `2` vanished-ink spans on p. 7 of `bla-18430dte050-mathematical-logic-last-four-days`).
    - **Our interpretive synthesis:** Clearly separate workspace reconstruction, paraphrase, and contemporary application from primary quotations and verified citations.
 
 ### Verification Commands
@@ -134,7 +135,7 @@ id: implicit-definition-and-pure-conjugates
 kind: interpretation
 title: Implicit Definition and Pure Conjugates in Insight
 status: draft
-updated: 2026-12-12
+updated: 2026-12-17
 register_terms:
   - implicit-definition-conjugates
   - heuristic-structures
@@ -172,7 +173,7 @@ id: example-contemporary-phenomenon
 kind: phenomenon
 title: Empirical Dossier on a Contemporary Phenomenon
 status: draft
-updated: 2026-12-12
+updated: 2026-12-17
 register_terms: []
 corpus_refs: []
 external_refs:
@@ -203,7 +204,7 @@ id: example-explanatory-correlation
 kind: correlation
 title: Bidirectional Correlation Between [Lonergan Structure] and [Phenomenon]
 status: draft
-updated: 2026-12-12
+updated: 2026-12-17
 register_terms:
   - emergent-probability
   - bias-and-decline
