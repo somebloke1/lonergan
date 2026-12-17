@@ -28,6 +28,7 @@ import qc_tier2  # noqa: E402
 MANIFEST_PATH = REPO_ROOT / "corpus" / "manifests" / "pilot-v1.json"
 WAVE1_MANIFEST_PATH = REPO_ROOT / "corpus" / "manifests" / "wave-1.json"
 TIER2_MANIFEST_PATH = REPO_ROOT / "corpus" / "manifests" / "tier2-qc-pilot.json"
+TIER2_WAVE1_MANIFEST_PATH = REPO_ROOT / "corpus" / "manifests" / "tier2-qc-wave1.json"
 REGISTRY_PATH = REPO_ROOT / "corpus" / "manifests" / "indexed_works.json"
 PILOT_PROMOTED_IDS = (
     "bla-85300dte070-healing-and-creating-in-history",
@@ -282,6 +283,196 @@ class CorpusStructureTests(unittest.TestCase):
             rej = run_cli(CITE_SCRIPT, "verify-ref", f"{cid}:L1-L5", "--body-only")
             self.assertNotEqual(rej.returncode, 0)
             self.assertIn("non-body zone", rej.stderr)
+
+    def test_tier2_qc_wave1_manifest_hygiene_and_promotion_boundary(self) -> None:
+        self.assertTrue(
+            TIER2_WAVE1_MANIFEST_PATH.is_file(), f"Missing {TIER2_WAVE1_MANIFEST_PATH}"
+        )
+        manifest_text = TIER2_WAVE1_MANIFEST_PATH.read_text(encoding="utf-8")
+        manifest_lower = manifest_text.lower()
+        for notice in qc_tier2.DORAN_COPYRIGHT_SUBSTRINGS:
+            self.assertNotIn(
+                notice,
+                manifest_lower,
+                f"Doran copyright text leaked in {TIER2_WAVE1_MANIFEST_PATH.name}",
+            )
+
+        manifest = json.loads(manifest_text)
+        self.assertEqual(manifest["wave"], "tier2-qc-wave1")
+        items = manifest["items"]
+        self.assertEqual(len(items), 7)
+
+        tier_counts: dict[str, int] = {}
+        for item in items:
+            tier_counts[item["source_tier"]] = tier_counts.get(item["source_tier"], 0) + 1
+        self.assertEqual(
+            tier_counts,
+            {"bla_tier2a_qc": 4, "bla_tier2b_reocr_qc": 3},
+        )
+
+        items_by_sku = {item["sku"]: item for item in items}
+        forbidden_keys = set(qc_tier2.FORBIDDEN_MANIFEST_ITEM_KEYS) | {
+            "full_text",
+            "body_text",
+            "raw_ocr_text",
+        }
+        for item in items:
+            self.assertTrue(
+                set(item.keys()).isdisjoint(forbidden_keys),
+                f"Forbidden text/snippet key in {item.get('sku')}: {set(item.keys()) & forbidden_keys}",
+            )
+
+        # Corpus and registry total counts after Tier 2 QC Wave 1 (99 total; 95 archival)
+        self.assertEqual(len(self.structure["books"]), 99)
+        col_counts: dict[str, int] = {}
+        for work in self.structure["books"]:
+            col_counts[work["collection"]] = col_counts.get(work["collection"], 0) + 1
+        self.assertEqual(
+            col_counts,
+            {"books": 4, "essays": 3, "lectures": 79, "notes": 13},
+        )
+
+        registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(len(registry["works"]), 95)
+        reg_by_id = {w["book_id"]: w for w in registry["works"]}
+
+        expected_specs = (
+            (
+                "28690DTE070",
+                "bla-28690dte070-natural-right-and-historical-mindedness",
+                "bla_tier2a_qc",
+                "essays",
+                "corpus/essays/bla-28690dte070-natural-right-and-historical-mindedness.txt",
+                ["frontmatter", "body"],
+            ),
+            (
+                "23680DTE070",
+                "bla-23680dte070-dialectic-of-authority",
+                "bla_tier2a_qc",
+                "essays",
+                "corpus/essays/bla-23680dte070-dialectic-of-authority.txt",
+                ["frontmatter", "body"],
+            ),
+            (
+                "34930DTE070",
+                "bla-34930dte070-intro-to-1979-macroeconomics-course",
+                "bla_tier2a_qc",
+                "notes",
+                "corpus/notes/bla-34930dte070-intro-to-1979-macroeconomics-course.txt",
+                ["frontmatter", "editors_preface", "body"],
+            ),
+            (
+                "33980DTE080",
+                "bla-33980dte080-circulation-analysis-gpke-references",
+                "bla_tier2a_qc",
+                "notes",
+                "corpus/notes/bla-33980dte080-circulation-analysis-gpke-references.txt",
+                ["frontmatter", "editors_preface", "body"],
+            ),
+            (
+                "13120DTE070",
+                "bla-13120dte070-functional-specialties-1312",
+                "bla_tier2b_reocr_qc",
+                "notes",
+                "corpus/notes/bla-13120dte070-functional-specialties-1312.txt",
+                ["frontmatter", "editors_preface", "body"],
+            ),
+            (
+                "18440DTE050",
+                "bla-18440dte050-development-of-mathematical-logic",
+                "bla_tier2b_reocr_qc",
+                "notes",
+                "corpus/notes/bla-18440dte050-development-of-mathematical-logic.txt",
+                ["frontmatter", "editors_preface", "body"],
+            ),
+            (
+                "18430DTE050",
+                "bla-18430dte050-mathematical-logic-last-four-days",
+                "bla_tier2b_reocr_qc",
+                "notes",
+                "corpus/notes/bla-18430dte050-mathematical-logic-last-four-days.txt",
+                ["frontmatter", "editors_preface", "body"],
+            ),
+        )
+
+        for sku, cid, tier, collection, expected_rel, expected_zones in expected_specs:
+            self.assertIn(sku, items_by_sku)
+            item = items_by_sku[sku]
+            self.assertEqual(item["corpus_id"], cid)
+            self.assertEqual(item["source_tier"], tier)
+            self.assertEqual(item["collection"], collection)
+            self.assertEqual(item["license_status"], "copyrighted_local_only")
+            self.assertEqual(item["ingest_status"], "promoted")
+            self.assertTrue(item["qc_summary"]["second_pass_verified"])
+            self.assertEqual(item["qc_summary"]["post_qc_artifact_hits"], 0)
+
+            self.assertIn(cid, reg_by_id)
+            reg_entry = reg_by_id[cid]
+            self.assertEqual(reg_entry["rel_path"], expected_rel)
+            self.assertEqual(reg_entry["collection"], collection)
+            self.assertEqual(reg_entry["source_tier"], tier)
+            self.assertEqual(reg_entry["archive_sku"], sku)
+            self.assertEqual(reg_entry["raw_sha256"], item["raw_sha256"])
+
+            self.assertIn(cid, self.books_by_id)
+            struct_entry = self.books_by_id[cid]
+            self.assertEqual(struct_entry["rel_path"], expected_rel)
+            self.assertEqual(struct_entry["collection"], collection)
+            self.assertEqual(struct_entry["source_tier"], tier)
+            self.assertEqual(struct_entry["sha256"], item["text_sha256"])
+            self.assertEqual([z["name"] for z in struct_entry["zones"]], expected_zones)
+
+            local_path = REPO_ROOT / expected_rel
+            if local_path.is_file():
+                self.assertEqual(
+                    hashlib.sha256(local_path.read_bytes()).hexdigest(),
+                    item["text_sha256"],
+                )
+
+            ledger_path = REPO_ROOT / "corpus" / "_qc" / "bla" / sku / "qc_ledger.json"
+            if ledger_path.is_file():
+                self.assertEqual(
+                    hashlib.sha256(ledger_path.read_bytes()).hexdigest(),
+                    item["qc_ledger_sha256"],
+                )
+                ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
+                audit = ledger["second_pass_audit"]
+                self.assertTrue(audit["verified"])
+                self.assertEqual(audit["discrepancies_reopened"], 0)
+                pass2_reviewer = str(audit["reviewer"]).strip()
+                self.assertTrue(pass2_reviewer)
+                for hs in ledger["hotspots"]:
+                    adjudicator = str(hs.get("adjudicator") or "").strip()
+                    hs_reviewer = str(hs.get("second_pass_reviewer") or "").strip()
+                    self.assertTrue(adjudicator)
+                    self.assertNotEqual(adjudicator, pass2_reviewer)
+                    if hs_reviewer:
+                        self.assertNotEqual(adjudicator, hs_reviewer)
+
+            zones_by_name = {z["name"]: z for z in struct_entry["zones"]}
+            body_start = zones_by_name["body"]["start_line"]
+            ok = run_cli(
+                CITE_SCRIPT,
+                "verify-ref",
+                f"{cid}:L{body_start}-L{body_start + 3}",
+                "--body-only",
+            )
+            self.assertEqual(ok.returncode, 0, ok.stderr)
+            self.assertIn(f"OK: {cid} | body |", ok.stdout)
+
+            rej_fm = run_cli(CITE_SCRIPT, "verify-ref", f"{cid}:L1-L5", "--body-only")
+            self.assertNotEqual(rej_fm.returncode, 0)
+            self.assertIn("non-body zone", rej_fm.stderr)
+            self.assertIn("frontmatter", rej_fm.stderr)
+
+            if "editors_preface" in zones_by_name:
+                ep_start = zones_by_name["editors_preface"]["start_line"]
+                rej_ep = run_cli(
+                    CITE_SCRIPT, "verify-ref", f"{cid}:L{ep_start}", "--body-only"
+                )
+                self.assertNotEqual(rej_ep.returncode, 0)
+                self.assertIn("non-body zone", rej_ep.stderr)
+                self.assertIn("editors_preface", rej_ep.stderr)
 
     def test_wave_manifests_hygiene_and_promotion_boundary(self) -> None:
         wave_paths = sorted((REPO_ROOT / "corpus" / "manifests").glob("wave-*.json"))

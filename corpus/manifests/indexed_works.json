@@ -1144,6 +1144,97 @@
       "archive_url": "https://bernardlonergan.com/archive/18420dte050/",
       "raw_sha256": "23ea13e5d1aeadb0b4cc22e19aafe8135501f797035961e539b96e787b21d44e",
       "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-28690dte070-natural-right-and-historical-mindedness",
+      "filename": "bla-28690dte070-natural-right-and-historical-mindedness.txt",
+      "rel_path": "corpus/essays/bla-28690dte070-natural-right-and-historical-mindedness.txt",
+      "collection": "essays",
+      "title": "Natural Right and Historical Mindedness",
+      "edition": "Bernard Lonergan Archive typescript (A2869; Tier 2 QC)",
+      "source_tier": "bla_tier2a_qc",
+      "archive_sku": "28690DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/28690dte070/",
+      "raw_sha256": "66063bd83847d9e0adb35f72f69b5bed0df389a02b4c29820c52f333b5be4b7d",
+      "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-23680dte070-dialectic-of-authority",
+      "filename": "bla-23680dte070-dialectic-of-authority.txt",
+      "rel_path": "corpus/essays/bla-23680dte070-dialectic-of-authority.txt",
+      "collection": "essays",
+      "title": "Dialectic of Authority",
+      "edition": "Bernard Lonergan Archive typescript (A2368; Tier 2 QC)",
+      "source_tier": "bla_tier2a_qc",
+      "archive_sku": "23680DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/23680dte070/",
+      "raw_sha256": "7790e34d093fc518e4513998b148dc4496fe31fcbac9102632650626ca15ef31",
+      "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-34930dte070-intro-to-1979-macroeconomics-course",
+      "filename": "bla-34930dte070-intro-to-1979-macroeconomics-course.txt",
+      "rel_path": "corpus/notes/bla-34930dte070-intro-to-1979-macroeconomics-course.txt",
+      "collection": "notes",
+      "title": "Intro to 1979 Macroeconomics Course",
+      "edition": "Bernard Lonergan Archive typescript (A3493; Tier 2 QC)",
+      "source_tier": "bla_tier2a_qc",
+      "archive_sku": "34930DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/34930dte070/",
+      "raw_sha256": "5f0f6219529e75cec55249335e794711c4d4b81e3bff562f22e6485bd19b5d86",
+      "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-33980dte080-circulation-analysis-gpke-references",
+      "filename": "bla-33980dte080-circulation-analysis-gpke-references.txt",
+      "rel_path": "corpus/notes/bla-33980dte080-circulation-analysis-gpke-references.txt",
+      "collection": "notes",
+      "title": "References for Integration of Circulation Analysis with GPKE",
+      "edition": "Bernard Lonergan Archive typescript (A3398; Tier 2 QC)",
+      "source_tier": "bla_tier2a_qc",
+      "archive_sku": "33980DTE080",
+      "archive_url": "https://bernardlonergan.com/archive/33980dte080/",
+      "raw_sha256": "d5b5b226139e489cb979e6aa90e83af3533ad94447880f0c8ad5116278a93ff8",
+      "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-13120dte070-functional-specialties-1312",
+      "filename": "bla-13120dte070-functional-specialties-1312.txt",
+      "rel_path": "corpus/notes/bla-13120dte070-functional-specialties-1312.txt",
+      "collection": "notes",
+      "title": "Functional Specialties 1312",
+      "edition": "Bernard Lonergan Archive typescript (A1312; Tier 2 QC)",
+      "source_tier": "bla_tier2b_reocr_qc",
+      "archive_sku": "13120DTE070",
+      "archive_url": "https://bernardlonergan.com/archive/13120dte070/",
+      "raw_sha256": "a37e6fd731094a58cf5184a8e65a5b698ac59c711bbeb154230ff96a5ed8fe0d",
+      "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-18440dte050-development-of-mathematical-logic",
+      "filename": "bla-18440dte050-development-of-mathematical-logic.txt",
+      "rel_path": "corpus/notes/bla-18440dte050-development-of-mathematical-logic.txt",
+      "collection": "notes",
+      "title": "The Development of Mathematical Logic",
+      "edition": "Bernard Lonergan Archive typescript (A1844; Tier 2 QC)",
+      "source_tier": "bla_tier2b_reocr_qc",
+      "archive_sku": "18440DTE050",
+      "archive_url": "https://bernardlonergan.com/archive/18440dte050/",
+      "raw_sha256": "f1f4c510af3ece72f3754b7d6ee99e8afa614f13558583b54d9fc010090077f4",
+      "parser": "archival_document"
+    },
+    {
+      "book_id": "bla-18430dte050-mathematical-logic-last-four-days",
+      "filename": "bla-18430dte050-mathematical-logic-last-four-days.txt",
+      "rel_path": "corpus/notes/bla-18430dte050-mathematical-logic-last-four-days.txt",
+      "collection": "notes",
+      "title": "Notes for Last Four Days of Lectures on Mathematical Logic",
+      "edition": "Bernard Lonergan Archive typescript (A1843; Tier 2 QC)",
+      "source_tier": "bla_tier2b_reocr_qc",
+      "archive_sku": "18430DTE050",
+      "archive_url": "https://bernardlonergan.com/archive/18430dte050/",
+      "raw_sha256": "29fbab5bc4252843e7da70db60b0af7392a25b4253f1c43f285c72c90d2c2429",
+      "parser": "archival_document"
     }
   ]
 }
